@@ -8,7 +8,7 @@ ______________________________________________________________________
 
 ### Premium Extensions
 
-The following extensions are available for purchase at [DevCRM Marketplace](https://devcrm.it/marketplace/).
+The following extensions are available for purchase at [DevCRM Marketplace](https://dubas.pro/link/marketplace).
 
 - [Cal.com Integration](https://docs.dubas.pro/extensions/calcom/index.md)
 - [DAV Integration](https://docs.dubas.pro/extensions/dav/index.md)
