@@ -4,7 +4,7 @@
 Time Tracker ist eine kostenpflichtige Erweiterung für EspoCRM, die Ihrer Anwendung Zeiterfassungsfunktionen in Modulen wie Fällen, Aufgaben oder Verkaufschancen hinzufügt. Mit der Erweiterung können Sie die Zeiterfassung starten und stoppen, ohne eine externe Anwendung zu verwenden. Alles passiert direkt in EspoCRM. Die Erweiterung ermöglicht es Ihnen nicht nur, Zeit zu erfassen, sondern auch alle Zeiteinträge anzuzeigen, zu prüfen, wie viel Zeit für eine bestimmte Aufgabe erfasst wurde, usw.
 
 !!! tip "Jetzt bestellen"
-    Sie können diese Erweiterung in unserem [Marketplace](https://devcrm.it/product/time-tracker/) kaufen.
+    Sie können diese Erweiterung in unserem [Marketplace](https://dubas.pro/link/time-tracker) kaufen.
 
 ## :material-cube-scan: Demo-Instanz
 Sie können die Time-Tracker-Erweiterung in unserer Demo testen. Melden Sie sich bei [demo.devcrm.it](https://demo.devcrm.it) mit folgenden Zugangsdaten an:
@@ -22,4 +22,4 @@ Wenn Sie Time Tracker in einer benutzerdefinierten Entität aktivieren möchten,
 Aktualisieren Sie danach die Seite der Entität und nutzen Sie Time Tracker.
 
 ## Unsere Pläne
-Sie können unsere aktuellen Pläne für diese Erweiterung auf [unserer Website](https://devcrm.it/time-tracker#issues) ansehen.
+Sie können unsere aktuellen Pläne für diese Erweiterung auf [unserer Website](https://dubas.pro/link/time-tracker#issues) ansehen.

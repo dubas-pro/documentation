@@ -14,7 +14,7 @@ authors:
 **Dubas Send** ist eine professionelle Erweiterung für EspoCRM zur sicheren und kontrollierten Freigabe von Dateien und Textnotizen an Kunden und Geschäftspartner. Über eindeutige, geschützte URLs können Sie Ablaufdaten, Download-Limits und Zugriffsrechte präzise festlegen.
 
 !!! info "Produktseite"
-    Weitere Informationen und Kaufoptionen finden Sie unter: [devcrm.it/send](https://devcrm.it/send)
+    Weitere Informationen und Kaufoptionen finden Sie unter: [devcrm.it/send](https://dubas.pro/link/send)
 
 ---
 

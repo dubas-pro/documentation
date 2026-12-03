@@ -14,7 +14,7 @@ authors:
 **Dubas Send** is a powerful extension for EspoCRM designed to securely share files and text notes with customers and external partners. It generates secure, unique public URLs while allowing administrators and users to configure expiration dates, download limits, and strict access controls.
 
 !!! info "Product Page"
-    Official product page and commercial details: [devcrm.it/send](https://devcrm.it/send)
+    Official product page and commercial details: [devcrm.it/send](https://dubas.pro/link/send)
 
 ---
 
