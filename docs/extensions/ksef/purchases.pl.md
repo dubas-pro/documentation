@@ -130,7 +130,7 @@ Tytuły przelewów ustawiasz w profilu KSeF, w sekcji **Tytuły przelewów**:
 | Tytuł przelewu – inne dokumenty | pozostałe wydatki, np. ZUS, podatki, paragony | `{name}[ {number}]` |
 | Tytuł przelewu – kilka faktur | płatność za kilka faktur z identyfikatorem zbiorczym | `Rozliczenie faktur, IZ KSeF: {collectiveIdentifier}` |
 
-Dostępne zmienne: `{ksefNumber}` (numer KSeF), `{invoiceNumber}` (numer faktury dostawcy), `{number}` (wewnętrzny numer wydatku), `{name}` (nazwa), `{supplier}` (dostawca), `{date}`, `{dueDate}`, `{amount}`. W szablonie dla kilku faktur: `{collectiveIdentifier}`, `{supplier}`, `{count}`, `{invoiceNumbers}`, `{amount}`.
+Dostępne zmienne: `{ksefNumber}` (numer KSeF), `{invoiceNumber}` (numer faktury dostawcy), `{number}` (wewnętrzny numer wydatku, a gdy tytuł tworzysz z płatności – numer płatności), `{name}` (nazwa), `{supplier}` (dostawca), `{date}`, `{dueDate}`, `{amount}`. W szablonie dla kilku faktur: `{collectiveIdentifier}`, `{number}` (numer płatności), `{supplier}`, `{count}`, `{invoiceNumbers}`, `{amount}`.
 
 Tekst w nawiasach kwadratowych `[...]` jest pomijany, gdy zmienna w środku jest pusta. Dzięki temu jeden szablon działa dla faktur z numerem KSeF i bez niego. Numer KSeF i identyfikator zbiorczy są zawsze dodawane do tytułu, nawet jeśli szablon ich nie zawiera, a tytuł jest skracany do 140 znaków bez obcinania tych numerów.
 
@@ -139,7 +139,7 @@ Tekst w nawiasach kwadratowych `[...]` jest pomijany, gdy zmienna w środku jest
 Identyfikator zbiorczy obejmuje co najmniej dwie faktury od tego samego dostawcy. Możesz go wygenerować na dwa sposoby:
 
 - **z listy wydatków** – zaznacz wydatki i wybierz z menu akcji **Zapłać jednym przelewem (identyfikator zbiorczy KSeF)**. Przed wysłaniem do KSeF zobaczysz potwierdzenie,
-- **z płatności** – utwórz płatność wychodzącą, rozlicz ją z wydatkami i kliknij **Tytuł przelewu** na płatności. Przy jednym rozliczonym wydatku dostaniesz jego numer KSeF, przy kilku – identyfikator zbiorczy. Kolejne kliknięcie dla tych samych wydatków pokazuje ten sam identyfikator.
+- **z płatności** – utwórz płatność wychodzącą, rozlicz ją z wydatkami i kliknij **Tytuł przelewu** na płatności. Przy jednym rozliczonym wydatku dostaniesz jego numer KSeF, przy kilku – identyfikator zbiorczy. Przed utworzeniem identyfikatora w KSeF zobaczysz potwierdzenie. Kolejne kliknięcie dla tych samych wydatków od razu pokazuje ten sam identyfikator, bez pytania.
 
 Wszystkie wydatki muszą mieć numer KSeF, pochodzić od jednego dostawcy, należeć do jednego profilu KSeF i mieć tę samą walutę. Szkice i anulowane wydatki są pomijane z błędem.
 

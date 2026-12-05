@@ -130,7 +130,7 @@ Transfer titles are set in the KSeF profile, section **Transfer Titles**:
 | Other Document Transfer Title | other bills, e.g. social insurance, taxes, receipts | `{name}[ {number}]` |
 | Collective Transfer Title | one payment for several invoices with a collective identifier | `Rozliczenie faktur, IZ KSeF: {collectiveIdentifier}` |
 
-Placeholders: `{ksefNumber}`, `{invoiceNumber}` (supplier invoice number), `{number}` (internal bill number), `{name}`, `{supplier}`, `{date}`, `{dueDate}`, `{amount}`. In the collective template: `{collectiveIdentifier}`, `{supplier}`, `{count}`, `{invoiceNumbers}`, `{amount}`.
+Placeholders: `{ksefNumber}`, `{invoiceNumber}` (supplier invoice number), `{number}` (internal bill number, or the payment number when the title is created from a payment), `{name}`, `{supplier}`, `{date}`, `{dueDate}`, `{amount}`. In the collective template: `{collectiveIdentifier}`, `{number}` (payment number), `{supplier}`, `{count}`, `{invoiceNumbers}`, `{amount}`.
 
 Text in square brackets `[...]` is left out when a placeholder inside it is empty, so one template works for invoices with and without a KSeF number. The KSeF number and the collective identifier are always added to the title, even when the template does not contain them, and the title is shortened to 140 characters without cutting these numbers.
 
@@ -139,7 +139,7 @@ Text in square brackets `[...]` is left out when a placeholder inside it is empt
 A collective identifier covers at least two invoices from the same supplier. You can generate it in two ways:
 
 - **from the list of supplier bills** – select the bills and choose **Pay with One Transfer (KSeF Collective Identifier)** from the actions menu. You confirm before anything is sent to KSeF,
-- **from a payment** – create an outbound payment, allocate it to the bills and click **Transfer Title** on the payment. With one allocated bill you get its KSeF number, with several – a collective identifier. Clicking again for the same bills shows the same identifier.
+- **from a payment** – create an outbound payment, allocate it to the bills and click **Transfer Title** on the payment. With one allocated bill you get its KSeF number, with several – a collective identifier. You confirm before the identifier is created in KSeF. Clicking again for the same bills shows the same identifier right away, without asking.
 
 All bills must have a KSeF number, come from one supplier, belong to one KSeF profile and use the same currency. Drafts and canceled bills are rejected with an error.
 
