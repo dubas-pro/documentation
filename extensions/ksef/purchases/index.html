@@ -1109,6 +1109,15 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#rejecting-a-bill-or-credit" class="md-nav__link">
+    <span class="md-ellipsis">
+       Rejecting a bill or credit
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#pro-forma-invoices" class="md-nav__link">
     <span class="md-ellipsis">
        Pro forma invoices
@@ -2974,6 +2983,15 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#rejecting-a-bill-or-credit" class="md-nav__link">
+    <span class="md-ellipsis">
+       Rejecting a bill or credit
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#pro-forma-invoices" class="md-nav__link">
     <span class="md-ellipsis">
        Pro forma invoices
@@ -3180,20 +3198,30 @@
 </tr>
 </tbody>
 </table>
-<p>Placeholders: <code>{ksefNumber}</code>, <code>{invoiceNumber}</code> (supplier invoice number), <code>{number}</code> (internal bill number), <code>{paymentNumber}</code> (payment number – filled only when the title is created from a payment), <code>{name}</code>, <code>{supplier}</code>, <code>{date}</code>, <code>{dueDate}</code>, <code>{amount}</code>. In the collective template: <code>{collectiveIdentifier}</code>, <code>{paymentNumber}</code>, <code>{supplier}</code>, <code>{count}</code>, <code>{invoiceNumbers}</code>, <code>{amount}</code>.</p>
+<p>Placeholders: <code>{ksefNumber}</code>, <code>{invoiceNumber}</code> (supplier invoice number), <code>{number}</code> (internal bill number), <code>{paymentNumber}</code> (payment number – filled when the title is created from a payment, or when the bill is allocated to exactly one payment), <code>{name}</code>, <code>{supplier}</code>, <code>{date}</code>, <code>{dueDate}</code>, <code>{amount}</code>. In the collective template: <code>{collectiveIdentifier}</code>, <code>{paymentNumber}</code>, <code>{supplier}</code>, <code>{count}</code>, <code>{invoiceNumbers}</code>, <code>{amount}</code>.</p>
 <p>Text in square brackets <code>[...]</code> is left out when a placeholder inside it is empty, so one template works for invoices with and without a KSeF number. The KSeF number and the collective identifier are always added to the title, even when the template does not contain them, and the title is shortened to 140 characters without cutting these numbers.</p>
 <h3 id="several-invoices-with-one-transfer">Several invoices with one transfer<a class="headerlink" href="#several-invoices-with-one-transfer" title="Permanent link">¶</a></h3>
 <p>A collective identifier covers at least two invoices from the same supplier. You can generate it in two ways:</p>
 <ul>
-<li><strong>from the list of supplier bills</strong> – select the bills and choose <strong>Pay with One Transfer (KSeF Collective Identifier)</strong> from the actions menu. You confirm before anything is sent to KSeF,</li>
+<li><strong>from the list of supplier bills</strong> – select the bills and choose <strong>Pay with One Transfer</strong> from the actions menu. In the window that opens choose:
+    - <strong>Create the payment and the transfer title</strong> – creates one outbound payment (with the payment date and method you choose) allocated to the selected bills, which become <strong>Paid</strong>. When all bills have a KSeF number, a collective identifier is generated too and the payment number is added to the title.
+    - <strong>Only the KSeF collective identifier</strong> – only creates the identifier in KSeF; you register the payment later.
+  Nothing is sent to KSeF before you confirm,</li>
 <li><strong>from a payment</strong> – create an outbound payment, allocate it to the bills and click <strong>Transfer Title</strong> on the payment. With one allocated bill you get its KSeF number, with several – a collective identifier. You confirm before the identifier is created in KSeF. Clicking again for the same bills shows the same identifier right away, without asking.</li>
 </ul>
-<p>All bills must have a KSeF number, come from one supplier, belong to one KSeF profile and use the same currency. Drafts and canceled bills are rejected with an error.</p>
+<p>All bills must come from one supplier and use the same currency. For a collective identifier they also need a KSeF number and one KSeF profile; a payment can be created only for issued bills with an amount due. For bills in a foreign currency the payment is created without allocations – open it and allocate it to the bills, so that Sales Pack calculates the exchange rate difference. Drafts, rejected and canceled bills are refused with an error.</p>
 <p>Generated identifiers are stored in <strong>KSeF Collective Identifiers</strong> with the supplier, amount and list of bills, and each bill shows a panel with its identifiers.</p>
 <div class="admonition note">
 <p class="admonition-title">Permissions</p>
 <p>To generate collective identifiers, the user's role needs access to <strong>KSeF Collective Identifiers</strong> (at least create and read).</p>
 </div>
+<h2 id="rejecting-a-bill-or-credit"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 24 24"><path d="M12 2c5.5 0 10 4.5 10 10s-4.5 10-10 10S2 17.5 2 12 6.5 2 12 2m0 2c-1.9 0-3.6.6-4.9 1.7l11.2 11.2c1-1.4 1.7-3.1 1.7-4.9 0-4.4-3.6-8-8-8m4.9 14.3L5.7 7.1C4.6 8.4 4 10.1 4 12c0 4.4 3.6 8 8 8 1.9 0 3.6-.6 4.9-1.7Z"></path></svg></span> Rejecting a bill or credit<a class="headerlink" href="#rejecting-a-bill-or-credit" title="Permanent link">¶</a></h2>
+<p>When an invoice should not be paid (e.g. issued by mistake, a duplicate or a disputed invoice), set it to <strong>Rejected</strong>:</p>
+<ul>
+<li>on the bill: <strong>⋯ → Reject</strong>,</li>
+<li>in the list: select bills and choose <strong>Reject</strong> from the actions menu, or use <strong>Reject</strong> in the row menu.</li>
+</ul>
+<p>Supplier credits are rejected the same way. Only drafts and issued documents without allocations can be rejected. Rejected bills are left out of the finance dashlets, the document package, transfer titles and the <strong>Open</strong> filter; use the <strong>Rejected</strong> filter to see them. <strong>⋯ → Restore</strong> brings a bill back to <strong>Issued</strong> (or <strong>Draft</strong> if it has no KSeF number).</p>
 <h2 id="pro-forma-invoices"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 24 24"><path d="M6 2c-1.11 0-2 .89-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6H6m7 1.5L18.5 9H13V3.5M12 11a3 3 0 0 1 3 3c0 1.88-2.25 2.06-2.25 3.75h-1.5c0-2.44 2.25-2.25 2.25-3.75a1.5 1.5 0 0 0-1.5-1.5 1.5 1.5 0 0 0-1.5 1.5H9a3 3 0 0 1 3-3m-.75 7.5h1.5V20h-1.5v-1.5Z"></path></svg></span> Pro forma invoices<a class="headerlink" href="#pro-forma-invoices" title="Permanent link">¶</a></h2>
 <p>A pro forma is not an invoice and is not sent to KSeF, so it should not be entered as a Supplier Bill:</p>
 <ul>
@@ -3280,7 +3308,7 @@
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1-2.1-2M12.5 7v5.2l4 2.4-1 1L11 13V7h1.5M11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2v1.8Z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 5, 2026 16:34:01 UTC">December 5, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 5, 2026 18:37:44 UTC">December 5, 2026</span>
   </span>
 
     
