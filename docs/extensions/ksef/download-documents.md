@@ -18,7 +18,7 @@ The package is a ZIP file with up to three folders:
 
 | Folder | Contents |
 |---|---|
-| `Przychodzace` | [Expenses](./expenses.md) – invoices and corrections fetched from KSeF, and expenses added manually with a file attached. |
+| `Przychodzace` | [Supplier Bills and Supplier Credits](./purchases.md) – invoices and corrections fetched from KSeF, and documents added manually with a file attached. Expenses not moved to supplier bills are included too. |
 | `Wychodzace` | Documents you issued in KSeF – invoices and credit notes, as XML files. |
 | `UPO` | KSeF delivery confirmations (UPO) for the documents in `Wychodzace`. |
 
@@ -27,5 +27,5 @@ Which folders are included depends on the option you choose in step 4.
 !!! info "Which documents are included"
     * Outgoing documents: only those that already have a KSeF number. Invoices issued in [offline mode](./offline.md) appear in the package after they are delivered to KSeF.
     * Outgoing documents are selected by their issue date, not by the date they were received by KSeF.
-    * Expenses with the status Draft, Rejected or Canceled are skipped.
-    * An expense added manually is included when it is assigned to the exported KSeF profile and has a document in the **File** field. Files in **Attachments** are not included.
+    * Supplier bills and credits with the status Draft or Canceled are skipped.
+    * A document added manually is included when it is assigned to the exported KSeF profile and has a file in the **Document** field. Files in **Attachments** are not included.

@@ -1,102 +1,149 @@
 # Dokumenty zakupowe
 
-!!! warning "W następnej wersji"
-    Ta strona opisuje funkcję planowaną w następnej wersji. W obecnej wersji faktury przychodzące są zapisywane jako [Wydatki](./expenses.md).
+*Dostępne od wersji 4.0.0*
 
-    W następnej wersji faktury przychodzące z KSeF będą zapisywane jako **Faktury zakupowe** (Supplier Bills) i **Korekty zakupowe** (Bill Credits) z Sales Pack zamiast Wydatków. Dzięki temu będziesz mieć od razu płatności, rozliczenia i salda dostawców.
+Faktury zakupowe z KSeF są zapisywane jako **Rachunki dostawców** i **Korekty rachunków** z Sales Pack. Płatności, rozliczenia i salda dostawców działają od razu. Przed wersją 4.0.0 faktury zakupowe były zapisywane jako [Wydatki](./expenses.md). Po aktualizacji są automatycznie przenoszone do rachunków, zobacz [Przeniesienie wydatków do rachunków](#przeniesienie-wydatkow-do-rachunkow).
 
-## :material-file-download: Jak zapisywane są dokumenty przychodzące
+## :material-file-download: Jak zapisywane są dokumenty zakupowe
 
 Każdy dokument pobrany z KSeF jest automatycznie przydzielany:
 
 | Dokument w KSeF | Rekord w EspoCRM |
 |---|---|
-| Faktura (VAT, zaliczkowa, rozliczeniowa, uproszczona) | Faktura zakupowa |
-| Korekta zmniejszająca (zwrot, rabat) | Korekta zakupowa |
-| Korekta zwiększająca | Faktura zakupowa |
-| Korekta zerowa (np. zmiana adresu) | Korekta zakupowa na 0 zł |
+| Faktura (VAT, zaliczkowa, rozliczeniowa, uproszczona) | Rachunek dostawcy |
+| Korekta zmniejszająca kwotę (zwrot, rabat) | Korekta rachunku |
+| Korekta zwiększająca kwotę | Rachunek dostawcy |
+| Korekta zerowa (np. zmiana adresu) | Rachunek dostawcy z kwotą zero |
 
-Korekta zakupowa jest powiązana z korygowaną fakturą (pole **Faktura korygowana**), jeśli ta faktura jest już w EspoCRM. Wszystkie korekty danej faktury widać w panelu **Korekty zakupowe** na fakturze.
+Korekta rachunku jest powiązana z korygowanym rachunkiem (pole **Rachunek**). Rachunek utworzony z korekty zwiększającej kwotę jest powiązany z korygowanym rachunkiem polem **Korygowany rachunek**. Jeśli korekta przyjdzie przed korygowaną fakturą, powiązanie zostanie dodane zaraz po pobraniu faktury.
 
 Każdy dokument otrzymuje:
 
-- pozycje z kodami VAT i podatkiem wyliczonym przez Sales Pack,
+- status **Wystawiony**,
+- pozycje z kodami podatkowymi i VAT wyliczonym przez Sales Pack,
 - dostawcę (zobacz [Dostawcy](#dostawcy)),
-- oryginalny plik XML, numer KSeF i publiczny link do faktury w KSeF,
+- oryginalny plik XML, numer KSeF i publiczny link do KSeF,
+- numer faktury dostawcy w polach **Referencja** i **Numer faktury dostawcy**,
 - rachunki bankowe dostawcy i kod QR do płatności,
-- status **Wersja robocza** – sprawdź dokument i zmień status na **Zatwierdzona**, gdy go zaakceptujesz.
+- metodę płatności i termin płatności z faktury,
+- opisową nazwę, np. `FA Podstawowa FS/2026/11/0815` albo `Korekta in minus KOR/12/2026 (do FS/2026/11/0815)`.
+
+Wszystkie dane KSeF są widoczne w bocznym panelu **KSeF**. Przycisk **Podgląd KSeF** pokazuje dokument w takiej postaci, w jakiej jest zapisany w KSeF.
+
+!!! info "Kontrola sum"
+    Po imporcie sumy wyliczone przez Sales Pack są porównywane z sumami w pliku XML. Różnica (np. z powodu zaokrągleń po stronie dostawcy) jest zapisywana w logu. Źródłem prawnym zawsze jest plik XML.
 
 ## :material-cog: Konfiguracja
 
 Otwórz profil KSeF i przejdź do zakładki **Przychodzące**:
 
-- **Pobieraj faktury przychodzące** – włącza automatyczne pobieranie dla tego profilu.
-- **Pobieraj faktury od dnia** – najwcześniejsza data używana przy pierwszym pobraniu.
-- **Twórz konta dla nowych dostawców** – gdy dostawca nie zostanie znaleziony, razem z Dostawcą tworzone jest Konto. Gdy wyłączone, tworzony jest tylko Dostawca.
-- **Opiekun faktur przychodzących** i **Domyślny zespół** – przypisywane do każdego zaimportowanego dokumentu.
-- **Powiadamiaj o nowych fakturach** – opiekun dostaje po każdym pobraniu jedno powiadomienie z liczbą nowych dokumentów.
-- **Pobrano do** – tylko do odczytu. Pokazuje, do kiedy faktury zostały pobrane.
+- **Pobieraj faktury zakupowe z KSeF** – włącza automatyczne pobieranie dla tego profilu.
+- **Pobieraj faktury zakupowe od** – najwcześniejsza data używana przy pierwszym pobraniu.
+- **Twórz konta dla nowych dostawców** – gdy dostawca nie zostanie znaleziony, razem z Dostawcą tworzone jest Konto. Gdy opcja jest wyłączona, tworzony jest tylko Dostawca.
+- **Przypisz faktury zakupowe do** i **Domyślny zespół** – przypisywane do każdego pobranego dokumentu.
 
 ## :material-sync: Jak działa pobieranie
 
-Pobieranie jest przyrostowe. Każde uruchomienie zaczyna od momentu, w którym skończyło poprzednie, według daty **przyjęcia faktury w KSeF** (a nie daty wystawienia). Dzięki temu:
+Pobieranie jest przyrostowe. Każde uruchomienie zaczyna od momentu, w którym skończyło się poprzednie, według daty **przyjęcia faktury w KSeF** (nie daty wystawienia). Dzięki temu:
 
-- faktury wystawione wcześniej, a wysłane do KSeF później (np. w trybie offline), nie są pomijane,
+- faktury wystawione wcześniej, ale wysłane do KSeF później (np. w trybie offline), nie są pomijane,
 - pominięte lub nieudane uruchomienie crona nie tworzy luk,
-- jedna błędna faktura nie blokuje pozostałych. Jest pomijana, zapisywana w logu, a opiekun dostaje powiadomienie z numerem KSeF i przyczyną.
+- jedna błędna faktura nie zatrzymuje pozostałych. Jest pomijana i zapisywana w logu, a właściciel dostaje powiadomienie z numerem KSeF i przyczyną.
 
-Aby pobrać faktury ręcznie, otwórz **Faktury zakupowe** i kliknij **Pobierz faktury z KSeF**. Zakres dat w tym oknie dotyczy daty przyjęcia faktury w KSeF. Aby pobrać pojedynczy dokument, użyj **Pobierz fakturę z KSeF** i wpisz jej numer KSeF.
+Aby pobrać ręcznie, otwórz **Rachunki dostawców** i kliknij **Pobierz zbiorczo z KSeF**. Zakres dat w tym oknie dotyczy daty przyjęcia faktury w KSeF. Aby pobrać jeden dokument, użyj **Pobierz fakturę z KSeF** i podaj jej numer KSeF.
 
 !!!warning "Uwaga!"
-    Nie pobieraj ręcznie zbyt często, ponieważ możesz osiągnąć limity KSeF i zostać tymczasowo zablokowany.
+    Nie pobieraj ręcznie zbyt często, bo możesz przekroczyć limity KSeF i zostać czasowo zablokowany.
 
 ## :material-account-tie: Dostawcy
 
-Dostawcy są dopasowywani po NIP:
+Dostawcy są dopasowywani po numerze NIP:
 
-1. Używany jest istniejący Dostawca z tym samym NIP.
-2. W przeciwnym razie wyszukiwane jest Konto z tym samym NIP i używany (lub tworzony) jest jego Dostawca.
-3. W przeciwnym razie tworzony jest nowy Dostawca – razem z Kontem, jeśli włączono **Twórz konta dla nowych dostawców**.
+1. Wyszukiwane jest Konto z tym samym NIP-em i używany jest jego Dostawca.
+2. Jeśli Konto nie ma jeszcze Dostawcy, Dostawca jest dla niego tworzony.
+3. Jeśli Konto nie zostanie znalezione, tworzone jest nowe Konto (gdy włączono **Twórz konta dla nowych dostawców**) razem z Dostawcą.
 
 ## :material-content-duplicate: Ochrona przed duplikatami
 
-Nie można zapisać faktury (ani korekty) zakupowej, jeśli inny dokument od tego samego dostawcy ma ten sam numer. Porównanie ignoruje spacje i wielkość liter, więc `FV 1/2026` i `fv1/2026` są traktowane jako ten sam numer. Dokumenty anulowane są pomijane.
+Przy zapisie rachunku EspoCRM ostrzega, jeśli istnieje już rachunek z tą samą **Referencją** od dostawcy z tym samym NIP-em.
 
-Jeśli wprowadzisz fakturę ręcznie, a później przyjdzie ona z KSeF, duplikat nie powstanie. Integracja dopisze numer KSeF, plik XML i rachunki bankowe do istniejącego rekordu.
+Jeśli faktura została wprowadzona ręcznie, a później przyjdzie z KSeF, duplikat nie powstanie. Integracja znajdzie rachunek po referencji (lub numerze faktury dostawcy) i NIP-ie dostawcy i uzupełni go o numer KSeF, plik XML, pozycje i rachunki bankowe. Nazwa, osoba przypisana, zespoły i dostawca pozostają bez zmian. Anulowane rachunki i rachunki, które mają już numer KSeF, nie są uzupełniane.
+
+## :material-form-textbox: Nazwa i numer
+
+W Sales Pack **Nazwa** rachunku dostawcy jest zawsze równa jego **Numerowi** i nie można jej edytować. To rozszerzenie zmienia oba ustawienia:
+
+- **Nazwa** jest edytowalna i nie jest już synchronizowana z **Numerem**. Dotyczy to rachunków, korekt rachunków i ich pozycji.
+- Dokumenty pobrane z KSeF dostają opisową nazwę (rodzaj dokumentu, numer faktury dostawcy, a w korektach numery korygowanych faktur).
+- Gdy zostawisz pustą **Nazwę**, zostanie uzupełniona **Referencją**, a gdy jej brak – **Numerem**.
+
+Skutki:
+
+- **Numer** (np. `B-00042`) nadal jest nadawany przez Sales Pack i pozostaje wewnętrznym numerem w rejestrze.
+- Zmiana **Numeru** nie zmienia już **Nazwy**. Istniejące rachunki zachowują obecne nazwy.
+- Listy, wyszukiwarka i powiązania pokazują nazwę, więc do wyszukiwania po numerze używaj kolumny lub filtra **Numer**.
+
+Nie musisz zmieniać tych pól w Menedżerze encji. Jeśli zrobiłeś to przed instalacją wersji 4.0.0, ustawienia są takie same i nie trzeba niczego cofać.
+
+## :material-tag: Rodzaje kosztów
+
+Rachunki dostawców mają pole **Rodzaj kosztu**: Faktura, Paragon, Podatki, ZUS, Inne. Dokumenty pobrane z KSeF dostają rodzaj **Faktura**. Pozostałych rodzajów używaj dla dokumentów, które nie są fakturami, np. podatków czy składek ZUS:
+
+1. Utwórz dostawcę, np. „Zakład Ubezpieczeń Społecznych” albo „Urząd Skarbowy”.
+2. Utwórz rachunek dostawcy z numerem deklaracji jako **Referencja** (np. `DRA 10/2026`) i wybierz rodzaj kosztu.
+3. Użyj kodu podatkowego „poza VAT”, aby dokument nie wpływał na rozliczenie VAT.
+4. Opłać go jak każdy inny rachunek.
 
 ## :material-cash-check: Płatności i rozliczenia
 
-Faktury zakupowe opłacasz płatnością wychodzącą rozliczoną z fakturą. Gdy rozliczenia pokryją całą kwotę, status zmienia się automatycznie:
+Rachunki dostawców opłacasz płatnością wychodzącą rozliczoną z rachunkiem. Gdy rozliczenia pokryją całą kwotę, status zmienia się automatycznie:
 
-| Dokument | Rozliczony w całości | Usunięte rozliczenie |
+| Dokument | W pełni rozliczony | Usunięte rozliczenie |
 |---|---|---|
-| Faktura, faktura zakupowa | Opłacona | powrót do Zatwierdzona |
-| Faktura korygująca, korekta zakupowa | Rozliczona | powrót do Zatwierdzona |
+| Rachunek dostawcy | Opłacony | z powrotem Wystawiony |
+| Korekta rachunku | Rozliczona | z powrotem Wystawiona |
 
-Automatycznie zmieniane są tylko dokumenty w statusie **Zatwierdzona**. Wersje robocze i dokumenty anulowane pozostają bez zmian.
+Automatycznie zmieniane są tylko dokumenty ze statusem **Wystawiony**. Wersje robocze i anulowane dokumenty pozostają bez zmian.
 
-Korektę zakupową rozliczasz na jeden z dwóch sposobów:
+Korektę rachunku rozliczasz na jeden z dwóch sposobów:
 
-- **faktura nie jest jeszcze opłacona** – rozlicz korektę z fakturą zakupową, a potem zapłać pozostałą kwotę,
-- **faktura była już opłacona** – zarejestruj zwrot od dostawcy jako płatność przychodzącą i rozlicz ją z korektą.
+- **rachunek nie jest jeszcze opłacony** – rozlicz korektę z rachunkiem, a potem zapłać pozostałą kwotę,
+- **rachunek został już opłacony** – zarejestruj zwrot od dostawcy jako płatność przychodzącą i rozlicz go z korektą.
 
-## :material-tag: Kategorie kosztów
-
-Faktury zakupowe mają pole **Kategoria kosztu**: Faktura, Paragon, Podatek, ZUS, Inne. Używaj go dla dokumentów, które nie są fakturami, np. składek ZUS lub płatności podatków:
-
-1. Utwórz dostawcę, np. „Zakład Ubezpieczeń Społecznych” albo „Urząd Skarbowy”.
-2. Utwórz fakturę zakupową z numerem deklaracji jako numerem dokumentu dostawcy (np. `DRA 10/2026`).
-3. Użyj kodu podatkowego **Poza VAT**, aby dokument nie wpływał na raporty VAT.
-4. Opłać go jak każdą inną fakturę.
+Pole **Data zapłaty** w panelu KSeF przechowuje datę zapłaty przeniesioną z wydatków. Dla nowych rachunków używaj płatności i rozliczeń.
 
 ## :material-file-question: Faktury pro forma
 
-Pro forma nie jest fakturą i nie trafia do KSeF, dlatego nie należy wprowadzać jej jako faktury zakupowej:
+Pro forma nie jest fakturą i nie trafia do KSeF, więc nie wprowadzaj jej jako rachunku dostawcy:
 
-- **otrzymana pro forma** – utwórz Zamówienie zakupu i załącz PDF pro formy. Zarejestruj płatność do dostawcy bez rozliczenia, a rozlicz ją, gdy z KSeF przyjdzie właściwa faktura.
-- **wystawiona pro forma** – użyj Oferty lub Zamówienia sprzedaży z szablonem PDF „Faktura pro forma”. Po otrzymaniu wpłaty wystaw fakturę zaliczkową lub końcową i rozlicz z nią płatność.
+- **otrzymana pro forma** – utwórz Zamówienie zakupu i dołącz PDF pro formy. Zarejestruj płatność do dostawcy bez rozliczenia, a rozlicz ją, gdy z KSeF przyjdzie właściwa faktura.
+- **wystawiona pro forma** – użyj Oferty lub Zamówienia z szablonem PDF pro formy. Po otrzymaniu płatności wystaw fakturę zaliczkową lub końcową i rozlicz z nią płatność.
+
+## :material-swap-horizontal: Przeniesienie wydatków do rachunków
+
+Po instalacji wersji 4.0.0 wszystkie istniejące Wydatki są przenoszone do rachunków i korekt rachunków przez zadanie w tle **KSeF: move expenses to supplier bills**. Zadanie uruchamia się raz, działa partiami i wymaga działającego crona. Wydatki nie są usuwane. Pozostają do wglądu i wskazują nowy dokument w polu **Przeniesiono do**.
+
+| Wydatek | Wynik |
+|---|---|
+| Pobrany z KSeF (z plikiem XML) | Plik XML jest importowany ponownie, tak jak nowy dokument z KSeF. |
+| Wprowadzony ręcznie | Z pozycji wydatku tworzony jest rachunek dostawcy (lub korekta rachunku przy ujemnej kwocie). Gdy wydatek nie ma pozycji, tworzona jest jedna pozycja z kwotą wydatku. |
+
+Z wydatku kopiowane są: osoba przypisana, zespoły, opis, termin płatności, data zapłaty, plik (jako **Oryginalny dokument**) i załączniki. Typ wydatku staje się rodzajem kosztu (Zamówienie → Inne, Korekta → Faktura).
+
+| Status wydatku | Status rachunku |
+|---|---|
+| Szkic, Oczekuje, Weryfikacja | Wersja robocza (tylko wydatki ręczne, dokumenty z KSeF pozostają Wystawione) |
+| Zatwierdzono, Zaksięgowano | Wystawiony |
+| Opłacono | Opłacony (Rozliczona dla korekt rachunków) |
+| Odrzucono, Anulowano | Anulowany |
+
+!!! warning "Opłacone wydatki"
+    Wydatki nie miały płatności, więc rachunek przeniesiony ze statusem **Opłacony** nie ma rozliczeń. Jeśli potrzebujesz poprawnych sald dostawców, zarejestruj płatności i rozlicz je z rachunkami.
+
+Gdy wydatku nie da się przenieść, zostaje oznaczony polem **Błąd przeniesienia do rachunków**, a przyczyna trafia do logu. Popraw wydatek i uruchom [`migrate-expenses-to-bills`](./console-commands.md#migrate-expenses-to-bills). Polecenie ponawia nieudane wydatki i przenosi pozostałe. Ponowne uruchomienie jest bezpieczne: przeniesione wydatki są pomijane.
 
 ## Powiązane artykuły
 
-* [Faktury korygujące w KSeF](./credit-notes.md)
-* [Migracja z Wydatków](./migration-3.md)
+* [Korekty w KSeF](./credit-notes.md)
+* [Wydatki](./expenses.md)
+* [Dashlety finansowe](./finance-dashlets.md)

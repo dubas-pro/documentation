@@ -137,3 +137,28 @@ Polecenie obsługuje encje `Invoice` i `Expense`. Jeśli podano `--entityId`, pr
 - Rekordy bez hasha KSeF lub publicznego adresu URL są pomijane.
 - Zaktualizowane encje są zapisywane bez wywoływania hooków.
 
+    ---
+
+### `migrate-expenses-to-bills`
+
+*Dostępne od wersji 4.0.0*
+
+Polecenie przenosi Wydatki do rachunków i korekt rachunków z Sales Pack. To samo przeniesienie uruchamia się automatycznie jako zadanie w tle po instalacji wersji 4.0.0, więc polecenie jest potrzebne tylko do ponowienia nieudanych wydatków albo do przeniesienia bez czekania na cron.
+
+#### Opis
+
+Wydatki pobrane z KSeF są importowane ponownie z pliku XML. Wydatki wprowadzone ręcznie są przenoszone na podstawie ich pozycji. Kopiowane są dane obiegu (osoba przypisana, zespoły, opis, termin płatności, data zapłaty, status, pliki). Zobacz [Przeniesienie wydatków do rachunków](./purchases.md#przeniesienie-wydatkow-do-rachunkow).
+
+Przeniesione wydatki są pomijane, więc polecenie można uruchamiać wiele razy. Wydatki oznaczone polem **Błąd przeniesienia do rachunków** są przenoszone ponownie.
+
+#### Przykłady użycia
+
+!!! example "Przeniesienie pozostałych wydatków"
+    ```bash
+    bin/command migrate-expenses-to-bills
+    ```
+
+#### Uwagi
+
+- Wymagany jest Sales Pack z rachunkami dostawców.
+- Błędy trafiają do logu EspoCRM z ID wydatku i przyczyną.

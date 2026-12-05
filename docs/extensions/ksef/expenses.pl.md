@@ -1,7 +1,7 @@
 # Zarządzanie wydatkami
 
-!!! info "W następnej wersji"
-    W następnej wersji faktury przychodzące będą zapisywane jako faktury i korekty zakupowe z Sales Pack. Do tego czasu wszystkie faktury przychodzące trafiają do Wydatków, tak jak opisano poniżej.
+!!! warning "Zastąpione w 4.0.0"
+    Od wersji 4.0.0 faktury zakupowe są zapisywane jako [rachunki i korekty rachunków](./purchases.md). Istniejące wydatki są [przenoszone automatycznie](./purchases.md#przeniesienie-wydatkow-do-rachunkow) i pozostają tylko do wglądu. Ta strona opisuje wersje sprzed 4.0.0.
 
 W ramach integracji z KSeF utworzono nową encję o nazwie `Expenses`. Wszystkie przychodzące faktury są pobierane i automatycznie dodawane do encji Expenses. Możesz też używać jej ręcznie do zarządzania dokumentami przychodzącymi, które nie są obsługiwane przez KSeF.
 

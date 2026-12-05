@@ -137,3 +137,28 @@ The command supports `Invoice` and `Expense` entities. If `--entityId` is provid
 - Records without a KSeF hash or public URL are skipped.
 - Updated entities are saved silently without hooks.
 
+    ---
+
+### `migrate-expenses-to-bills`
+
+*Availability: Since version 4.0.0*
+
+This command moves Expenses to Sales Pack Supplier Bills and Supplier Credits. The same migration runs automatically as a background job after installing version 4.0.0, so you only need the command to retry expenses that failed or to run the migration without waiting for cron.
+
+#### Overview
+
+Expenses fetched from KSeF are imported again from their XML file. Manually entered expenses are converted using their items. Workflow data (assigned user, teams, description, due date, payment date, status, files) is copied. See [Moving expenses to Supplier Bills](./purchases.md#moving-expenses-to-supplier-bills).
+
+Expenses that were already moved are skipped, so the command can be run many times. Expenses marked with **Move to Bills Failed** are tried again.
+
+#### Usage Examples
+
+!!! example "Move all remaining expenses"
+    ```bash
+    bin/command migrate-expenses-to-bills
+    ```
+
+#### Notes
+
+- Sales Pack with Supplier Bills must be installed.
+- Errors are written to the EspoCRM log with the expense ID and the reason.

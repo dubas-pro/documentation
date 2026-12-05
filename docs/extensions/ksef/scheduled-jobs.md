@@ -49,3 +49,7 @@ This job gathers all active profiles and schedules fetching expenses for each on
 ### `GetInvoicesFromSingleKsefProfile`
 
 This job fetches invoices from a specific single KSeF profile, allowing targeted synchronization when needed.
+
+### `MigrateExpensesToBills`
+
+*Since version 4.0.0.* Queued once after installation. Moves existing Expenses to Supplier Bills and Supplier Credits in batches and queues itself again until all expenses are moved. It does not need its own schedule. See [Moving expenses to Supplier Bills](./purchases.md#moving-expenses-to-supplier-bills).

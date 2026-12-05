@@ -1,7 +1,7 @@
 # Expenses Management
 
-!!! info "Coming in the next version"
-    In the next version incoming invoices will be stored as Sales Pack Supplier Bills and Bill Credits. Until then, all incoming invoices are stored as Expenses, as described below.
+!!! warning "Replaced in 4.0.0"
+    Since version 4.0.0 incoming invoices are stored as [Supplier Bills and Supplier Credits](./purchases.md). Existing expenses are [moved automatically](./purchases.md#moving-expenses-to-supplier-bills) and stay available for reference only. This page describes versions before 4.0.0.
 
 For KSeF integration, a new entity called `Expenses` has been created. All incoming invoices are fetched and automatically added to the Expenses entity. You can also use it manually to manage incoming documents that are not handled by KSeF.
 

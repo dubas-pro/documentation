@@ -49,3 +49,7 @@ To zadanie zbiera wszystkie aktywne profile i planuje pobieranie wydatków dla k
 ### `GetInvoicesFromSingleKsefProfile`
 
 To zadanie pobiera faktury z pojedynczego, określonego profilu KSeF, umożliwiając w razie potrzeby synchronizację celowaną.
+
+### `MigrateExpensesToBills`
+
+*Od wersji 4.0.0.* Dodawane do kolejki raz po instalacji. Przenosi istniejące Wydatki do rachunków i korekt rachunków partiami i ponownie dodaje się do kolejki, dopóki wszystkie wydatki nie zostaną przeniesione. Nie wymaga własnego harmonogramu. Zobacz [Przeniesienie wydatków do rachunków](./purchases.md#przeniesienie-wydatkow-do-rachunkow).

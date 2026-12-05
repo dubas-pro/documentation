@@ -1,9 +1,8 @@
 # Purchase Documents
 
-!!! warning "Coming in the next version"
-    This page describes a feature planned for the next version. In the current version incoming invoices are stored as [Expenses](./expenses.md).
+*Availability: Since version 4.0.0*
 
-    In the next version incoming invoices from KSeF will be stored as Sales Pack **Supplier Bills** and **Bill Credits** instead of Expenses. This gives you payments, allocations and supplier balances out of the box.
+Incoming invoices from KSeF are stored as Sales Pack **Supplier Bills** and **Supplier Credits**. Payments, allocations and supplier balances work out of the box. Before version 4.0.0 incoming invoices were stored as [Expenses](./expenses.md). They are moved to Supplier Bills automatically after the upgrade, see [Moving expenses to Supplier Bills](#moving-expenses-to-supplier-bills).
 
 ## :material-file-download: How incoming documents are stored
 
@@ -12,30 +11,36 @@ Every document fetched from KSeF is sorted automatically:
 | Document in KSeF | Record in EspoCRM |
 |---|---|
 | Invoice (VAT, advance, settlement, simplified) | Supplier Bill |
-| Correction decreasing the amount (return, discount) | Bill Credit |
+| Correction decreasing the amount (return, discount) | Supplier Credit |
 | Correction increasing the amount | Supplier Bill |
-| Zero-value correction (e.g. address change) | Bill Credit with zero amount |
+| Zero-value correction (e.g. address change) | Supplier Bill with zero amount |
 
-A Bill Credit is linked to the corrected Supplier Bill (field **Bill**) when that bill already exists in EspoCRM. You can see all corrections of an invoice in the **Bill Credits** panel of the Supplier Bill.
+A Supplier Credit is linked to the corrected Supplier Bill (field **Supplier Bill**). A Supplier Bill created from a correction increasing the amount is linked to the corrected bill with the **Corrected Bill** field. When the correction arrives before the corrected invoice, the link is added as soon as the invoice is fetched.
 
 Each document gets:
 
+- status **Issued**,
 - items with tax codes and VAT calculated by Sales Pack,
 - the supplier (see [Suppliers](#suppliers)),
 - the original XML file, KSeF number and public KSeF link,
+- the supplier invoice number in **Reference** and **Supplier Invoice Number**,
 - supplier bank accounts and a payment QR code,
-- status **Draft** – review the document and change its status to **Issued** when it is approved.
+- payment method and due date from the invoice,
+- a descriptive name, e.g. `FA Podstawowa FS/2026/11/0815` or `Korekta in minus KOR/12/2026 (do FS/2026/11/0815)`.
+
+All KSeF data is shown in the **KSeF** side panel. Use the **KSeF Preview** button to see the document as it is stored in KSeF.
+
+!!! info "Totals check"
+    After import the totals calculated by Sales Pack are compared with the totals in the XML file. A difference (e.g. caused by rounding on the supplier side) is written to the log. The XML file is always the legal source.
 
 ## :material-cog: Configuration
 
 Open the KSeF profile and go to the **Incoming** tab:
 
-- **Fetch incoming invoices** – enables automatic fetching for this profile.
-- **Fetch since** – the earliest date used on the first run.
-- **Create accounts for new suppliers** – when a supplier is not found, an Account is created together with the Supplier. When disabled, only the Supplier is created.
-- **Incoming invoices owner** and **Default team** – assigned to every imported document.
-- **Notify about new invoices** – the owner receives one notification after each fetch with the number of new documents.
-- **Fetched until** – read only. Shows how far invoices have been fetched.
+- **Fetch Incoming Invoices** – enables automatic fetching for this profile.
+- **Fetch Incoming Invoices Since** – the earliest date used on the first run.
+- **Create Accounts for New Suppliers** – when a supplier is not found, an Account is created together with the Supplier. When disabled, only the Supplier is created.
+- **Assign incoming invoices to** and **Default Team** – assigned to every imported document.
 
 ## :material-sync: How fetching works
 
@@ -54,15 +59,40 @@ To fetch manually, open **Supplier Bills** and click **Fetch Invoices From KSeF*
 
 Suppliers are matched by tax ID (NIP):
 
-1. An existing Supplier with the same tax ID is used.
-2. Otherwise an Account with the same tax ID is looked up and its Supplier is used or created.
-3. Otherwise a new Supplier is created – together with an Account if **Create accounts for new suppliers** is enabled.
+1. An Account with the same tax ID is looked up and its Supplier is used.
+2. When the Account has no Supplier yet, a Supplier is created for it.
+3. When no Account is found, a new Account is created (if **Create Accounts for New Suppliers** is enabled) together with its Supplier.
 
 ## :material-content-duplicate: Duplicate protection
 
-A Supplier Bill (or Bill Credit) cannot be saved when another document from the same supplier has the same number. The comparison ignores spaces and letter case, so `FV 1/2026` and `fv1/2026` are treated as the same number. Canceled documents are ignored.
+When you save a Supplier Bill, EspoCRM warns you if another bill with the same **Reference** exists for a supplier with the same tax ID.
 
-If you entered an invoice manually and it later arrives from KSeF, no duplicate is created. The integration adds the KSeF number, XML file and bank accounts to your existing record.
+If you entered an invoice manually and it later arrives from KSeF, no duplicate is created. The integration finds your bill by its reference (or supplier invoice number) and the supplier's tax ID, and completes it with the KSeF number, XML file, items and bank accounts. Your name, assigned user, teams and supplier are kept. Canceled bills and bills that already have a KSeF number are not completed.
+
+## :material-form-textbox: Name and number
+
+In Sales Pack the **Name** of a Supplier Bill always equals its **Number** and cannot be edited. This extension changes both fields:
+
+- **Name** is editable and is no longer synchronized with **Number**. This applies to Supplier Bills, Supplier Credits and their items.
+- Documents imported from KSeF get a descriptive name (document type, supplier invoice number and, for corrections, the corrected invoice numbers).
+- When you leave **Name** empty, it is filled with **Reference** or, when there is no reference, with **Number**.
+
+Consequences:
+
+- **Number** (e.g. `B-00042`) is still generated by Sales Pack and remains the internal register number.
+- Changing **Number** no longer changes **Name**. Existing bills keep their current names.
+- Lists, search and links show the name, so search by number uses the **Number** column or filter.
+
+You do not need to change these fields in the Entity Manager. If you did it before installing version 4.0.0, the settings are the same and nothing needs to be reverted.
+
+## :material-tag: Cost types
+
+Supplier Bills have a **Cost Type** field: Invoice, Receipt, Taxes, Social Insurance, Other. Imported documents get **Invoice**. Use the other types for documents that are not invoices, such as tax payments or social insurance contributions (ZUS):
+
+1. Create a supplier, e.g. "Zakład Ubezpieczeń Społecznych" or "Urząd Skarbowy".
+2. Create a Supplier Bill with the declaration number as **Reference** (e.g. `DRA 10/2026`) and select the cost type.
+3. Use a tax code outside the scope of VAT so the document does not affect VAT reports.
+4. Pay it like any other bill.
 
 ## :material-cash-check: Payments and settlement
 
@@ -70,24 +100,17 @@ Pay Supplier Bills with an outbound payment allocated to the bill. When the allo
 
 | Document | Fully settled | Allocation removed |
 |---|---|---|
-| Invoice, Supplier Bill | Paid | back to Issued |
-| Credit Note, Bill Credit | Resolved | back to Issued |
+| Supplier Bill | Paid | back to Issued |
+| Supplier Credit | Resolved | back to Issued |
 
 Only documents with status **Issued** are changed automatically. Drafts and canceled documents are not touched.
 
-A Bill Credit is settled in one of two ways:
+A Supplier Credit is settled in one of two ways:
 
-- **the bill is not paid yet** – allocate the Bill Credit to the Supplier Bill, then pay the remaining amount,
-- **the bill was already paid** – register the refund from the supplier as an inbound payment and allocate it to the Bill Credit.
+- **the bill is not paid yet** – allocate the Supplier Credit to the Supplier Bill, then pay the remaining amount,
+- **the bill was already paid** – register the refund from the supplier as an inbound payment and allocate it to the Supplier Credit.
 
-## :material-tag: Expense categories
-
-Supplier Bills have an **Expense Category** field: Invoice, Receipt, Tax, Social Security, Other. Use it for documents that are not invoices, such as social security contributions (ZUS) or tax payments:
-
-1. Create a supplier, e.g. "Zakład Ubezpieczeń Społecznych" or "Urząd Skarbowy".
-2. Create a Supplier Bill with the declaration number as reference (e.g. `DRA 10/2026`).
-3. Use the **Poza VAT** tax code so the document does not affect VAT reports.
-4. Pay it like any other bill.
+The **Payment Date** field in the KSeF panel stores the payment date moved from Expenses. For new bills use payments and allocations.
 
 ## :material-file-question: Pro forma invoices
 
@@ -96,7 +119,31 @@ A pro forma is not an invoice and is not sent to KSeF, so it should not be enter
 - **pro forma received** – create a Purchase Order and attach the pro forma PDF. Register your payment to the supplier without allocation, and allocate it once the real invoice arrives from KSeF.
 - **pro forma issued** – use a Quote or Sales Order with a pro forma PDF template. After receiving the payment, issue an advance or final invoice and allocate the payment to it.
 
+## :material-swap-horizontal: Moving expenses to Supplier Bills
+
+After installing version 4.0.0 all existing Expenses are moved to Supplier Bills and Supplier Credits by the background job **KSeF: move expenses to supplier bills**. It runs once, in batches, and needs a working cron. Expenses are not deleted. They stay available for reference and link to the new document in the **Moved To** field.
+
+| Expense | Result |
+|---|---|
+| Fetched from KSeF (with XML file) | The XML file is imported again, exactly like a new document from KSeF. |
+| Entered manually | A Supplier Bill (or a Supplier Credit for a negative amount) is created from the expense items. When there are no items, one item with the expense amount is created. |
+
+The following data is copied from the expense: assigned user, teams, description, due date, payment date, file (as **Document**) and attachments. Expense type becomes the cost type (Order becomes Other, Correction becomes Invoice).
+
+| Expense status | Bill status |
+|---|---|
+| Draft, Pending, In Review | Draft (manual expenses only, imported documents stay Issued) |
+| Confirmed, Booked | Issued |
+| Paid | Paid (Resolved for Supplier Credits) |
+| Rejected, Canceled | Canceled |
+
+!!! warning "Paid expenses"
+    Expenses never had payments, so a bill moved with status **Paid** has no allocations. If you want correct supplier balances, register the payments and allocate them to the bills.
+
+When an expense cannot be moved, it is marked with **Move to Bills Failed** and the reason is written to the log. Fix the expense and run [`migrate-expenses-to-bills`](./console-commands.md#migrate-expenses-to-bills). The command tries failed expenses again and moves the remaining ones. Running it again is safe: expenses that were already moved are skipped.
+
 ## Related articles
 
 * [Credit notes in KSeF](./credit-notes.md)
-* [Migrating from Expenses](./migration-3.md)
+* [Expenses](./expenses.md)
+* [Finance dashlets](./finance-dashlets.md)

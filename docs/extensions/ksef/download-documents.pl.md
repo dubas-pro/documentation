@@ -18,7 +18,7 @@ Pakiet to plik ZIP z maksymalnie trzema folderami:
 
 | Folder | Zawartość |
 |---|---|
-| `Przychodzace` | [Wydatki](./expenses.md) – faktury i korekty pobrane z KSeF oraz wydatki dodane ręcznie z załączonym plikiem. |
+| `Przychodzace` | [Rachunki i korekty rachunków](./purchases.md) – faktury i korekty pobrane z KSeF oraz dokumenty dodane ręcznie z załączonym plikiem. Trafiają tu też wydatki nieprzeniesione do rachunków. |
 | `Wychodzace` | Dokumenty wystawione przez Ciebie w KSeF – faktury i faktury korygujące, w formacie XML. |
 | `UPO` | Urzędowe Poświadczenia Odbioru (UPO) z KSeF dla dokumentów z folderu `Wychodzace`. |
 
@@ -27,5 +27,5 @@ To, które foldery znajdą się w pakiecie, zależy od opcji wybranej w kroku 4.
 !!! info "Jakie dokumenty trafiają do pakietu"
     * Dokumenty wychodzące: tylko te, które mają już numer KSeF. Faktury wystawione w [trybie offline](./offline.md) pojawią się w pakiecie po dosłaniu ich do KSeF.
     * Dokumenty wychodzące są wybierane według daty wystawienia, a nie daty przyjęcia w KSeF.
-    * Wydatki ze statusem Wersja robocza, Odrzucony lub Anulowany są pomijane.
-    * Wydatek dodany ręcznie trafia do pakietu, gdy jest przypisany do eksportowanego profilu KSeF i ma dokument w polu **Załącznik**. Pliki z pola **Załączniki** nie są dołączane.
+    * Rachunki i korekty ze statusem Wersja robocza lub Anulowany są pomijane.
+    * Dokument dodany ręcznie trafia do pakietu, gdy jest przypisany do eksportowanego profilu KSeF i ma plik w polu **Oryginalny dokument**. Pliki z pola **Załączniki** nie są dołączane.
