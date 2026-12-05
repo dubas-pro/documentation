@@ -183,12 +183,13 @@ Z wydatku kopiowane są: osoba przypisana, zespoły, opis, termin płatności, d
 | Szkic, Oczekuje, Weryfikacja | Wersja robocza (tylko wydatki ręczne, dokumenty z KSeF pozostają Wystawione) |
 | Zatwierdzono, Zaksięgowano | Wystawiony |
 | Opłacono | Opłacony (Rozliczona dla korekt wydatków) |
-| Odrzucono, Anulowano | Anulowany |
+| Odrzucono | Odrzucony |
+| Anulowano | Anulowany |
 
 !!! warning "Opłacone wydatki"
     Wydatki nie miały płatności, więc wydatek przeniesiony ze statusem **Opłacony** nie ma rozliczeń. Jeśli potrzebujesz poprawnych sald dostawców, zarejestruj płatności i rozlicz je z wydatkami.
 
-Gdy wydatku nie da się przenieść, zostaje oznaczony polem **Błąd przeniesienia do nowych wydatków**, a przyczyna trafia do logu. Popraw wydatek i uruchom [`migrate-expenses-to-bills`](./console-commands.md#migrate-expenses-to-bills). Polecenie ponawia nieudane wydatki i przenosi pozostałe. Ponowne uruchomienie jest bezpieczne: przeniesione wydatki są pomijane.
+Gdy wydatku nie da się przenieść, zostaje oznaczony polem **Błąd przeniesienia do nowych wydatków**, a przyczyna trafia do logu. Popraw wydatek i uruchom [`migrate-expenses-to-bills`](./console-commands.md#migrate-expenses-to-bills). Polecenie ponawia nieudane wydatki i przenosi pozostałe. Ponowne uruchomienie jest bezpieczne: przeniesione wydatki są pomijane. Na końcu polecenie (i zadanie w tle) synchronizuje też statusy: nowy wydatek lub korekta, która ma jeszcze status **Wersja robocza** albo **Wystawiony**, dostaje status wynikający ze starego wydatku, np. **Opłacony** albo **Odrzucony**.
 
 ## Powiązane artykuły
 
