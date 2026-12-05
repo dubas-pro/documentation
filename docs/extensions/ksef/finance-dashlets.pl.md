@@ -21,7 +21,7 @@ Każdy kafelek pokazuje zmianę względem poprzedniego okresu o tej samej długo
 | Pokaż | Przychody i koszty, tylko przychody albo tylko koszty. |
 | Kwoty | Netto albo brutto. |
 | Pokaż VAT | Pokazuje lub ukrywa kafelek VAT. |
-| Profil KSeF | Ogranicza dane do jednej firmy. Pozostaw puste, aby uwzględnić wszystkie. |
+| Profil KSeF | Ogranicza dane do jednej firmy. Pozostaw puste, aby uwzględnić wszystkie firmy, także dokumenty bez profilu KSeF. |
 | Tylko dokumenty zarejestrowane w KSeF | Liczy tylko faktury i korekty zarejestrowane w KSeF. Wydatki są liczone zawsze. |
 
 !!! note
@@ -40,13 +40,15 @@ Otwarte kwoty po obu stronach:
 
 Dla każdej strony widać łączną otwartą kwotę, kwotę po terminie i listę dokumentów najdłużej po terminie z odnośnikiem do każdego z nich. Liczbę dokumentów na liście ustawisz w opcjach – wartość 0 pokazuje tylko sumy.
 
+Opcja **Pokazywane dokumenty** decyduje, co trafia na listę: **Nieopłacone** (domyślnie, najdłużej po terminie na górze), **Tylko przeterminowane** albo **Wszystkie, także opłacone** (najpierw nieopłacone, potem opłacone z oznaczeniem). Sumy zawsze pokazują kwoty nieopłacone i przeterminowane.
+
 ## Które dokumenty są liczone
 
 | Dokument | Według daty | Nie są liczone |
 |---|---|---|
 | Faktury i noty obciążeniowe | Data wystawienia | Wersja robocza, Anulowana |
 | Faktury korygujące | Data wystawienia (odejmowane od przychodów) | Wersja robocza, Anulowana |
-| Wydatki | Data wystawienia | Wersja robocza, Anulowany |
+| Wydatki | Data wystawienia | Wersja robocza, Odrzucony, Anulowany |
 | Korekty wydatków | Data wystawienia (odejmowane od kosztów) | Wersja robocza, Anulowana |
 | Stare wydatki nieprzeniesione | Data | Szkic, Odrzucono, Anulowano |
 

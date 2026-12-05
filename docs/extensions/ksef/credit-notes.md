@@ -36,13 +36,16 @@ Below you will find what to fill in for the most common changes. In every case y
 !!! tip "Several changes at once"
     You can tick more than one option in the **Changes** field, for example a new number and a new due date in one credit note.
 
+!!! info "Fields appear when you tick a change"
+    Each option in **Changes** shows its own field: **Invoice Number** – the correct number, **Issue Date of the Invoice** – the correct issue date of the corrected invoice, **Delivery / Sale Date** – the sale date section, **Due Date** – the due date. Unticked options keep their fields hidden.
+
 ### Wrong invoice number
 
 The invoice was sent with a wrong number, e.g. `FV/12/2026` instead of `FV/21/2026`.
 
 | Field | Value |
 |---|---|
-| Changes | **Number** only (untick **Items**) |
+| Changes | **Invoice Number** only (untick **Items**) |
 | Correct number of the corrected invoice | `FV/21/2026` |
 | Items | none |
 | Reason | Wrong invoice number |
@@ -55,11 +58,11 @@ The correction is sent with a total of **0.00**. Amounts and VAT do not change.
 
 | Field | Value |
 |---|---|
-| Changes | **Date Invoiced** only (untick **Items**) |
-| Correct issue date | the right date |
+| Changes | **Issue Date of the Invoice** only (untick **Items**) |
+| Correct Issue Date of the Corrected Invoice | the date the original invoice should have had |
 | Items | none |
 
-The correct date is added to the reason of the correction, because KSeF has no separate field for it. Total **0.00**.
+Do not change **Date Issued** for this – it is the issue date of the correction itself. The correct date is added to the reason of the correction, because KSeF has no separate field for it. Total **0.00**.
 
 **New due date**
 
@@ -75,7 +78,7 @@ Total **0.00**, the new due date is sent to KSeF.
 
 | Field | Value |
 |---|---|
-| Changes | **Delivery Date** only (untick **Items**) |
+| Changes | **Delivery / Sale Date** only (untick **Items**) |
 | KSeF relevant period | **Relevant date** with the correct date of delivery or service, or **Period** with the correct start and end |
 | Items | none |
 

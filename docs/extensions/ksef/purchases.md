@@ -130,7 +130,7 @@ Transfer titles are set in the KSeF profile, section **Transfer Titles**:
 | Other Document Transfer Title | other bills, e.g. social insurance, taxes, receipts | `{name}[ {number}][ - płatność {paymentNumber}]` |
 | Collective Transfer Title | one payment for several invoices with a collective identifier | `Rozliczenie faktur, IZ KSeF: {collectiveIdentifier}[ - płatność {paymentNumber}]` |
 
-Placeholders: `{ksefNumber}`, `{invoiceNumber}` (supplier invoice number), `{number}` (internal bill number), `{paymentNumber}` (payment number – filled only when the title is created from a payment), `{name}`, `{supplier}`, `{date}`, `{dueDate}`, `{amount}`. In the collective template: `{collectiveIdentifier}`, `{paymentNumber}`, `{supplier}`, `{count}`, `{invoiceNumbers}`, `{amount}`.
+Placeholders: `{ksefNumber}`, `{invoiceNumber}` (supplier invoice number), `{number}` (internal bill number), `{paymentNumber}` (payment number – filled when the title is created from a payment, or when the bill is allocated to exactly one payment), `{name}`, `{supplier}`, `{date}`, `{dueDate}`, `{amount}`. In the collective template: `{collectiveIdentifier}`, `{paymentNumber}`, `{supplier}`, `{count}`, `{invoiceNumbers}`, `{amount}`.
 
 Text in square brackets `[...]` is left out when a placeholder inside it is empty, so one template works for invoices with and without a KSeF number. The KSeF number and the collective identifier are always added to the title, even when the template does not contain them, and the title is shortened to 140 characters without cutting these numbers.
 
@@ -138,15 +138,27 @@ Text in square brackets `[...]` is left out when a placeholder inside it is empt
 
 A collective identifier covers at least two invoices from the same supplier. You can generate it in two ways:
 
-- **from the list of supplier bills** – select the bills and choose **Pay with One Transfer (KSeF Collective Identifier)** from the actions menu. You confirm before anything is sent to KSeF,
+- **from the list of supplier bills** – select the bills and choose **Pay with One Transfer** from the actions menu. In the window that opens choose:
+    - **Create the payment and the transfer title** – creates one outbound payment (with the payment date and method you choose) allocated to the selected bills, which become **Paid**. When all bills have a KSeF number, a collective identifier is generated too and the payment number is added to the title.
+    - **Only the KSeF collective identifier** – only creates the identifier in KSeF; you register the payment later.
+  Nothing is sent to KSeF before you confirm,
 - **from a payment** – create an outbound payment, allocate it to the bills and click **Transfer Title** on the payment. With one allocated bill you get its KSeF number, with several – a collective identifier. You confirm before the identifier is created in KSeF. Clicking again for the same bills shows the same identifier right away, without asking.
 
-All bills must have a KSeF number, come from one supplier, belong to one KSeF profile and use the same currency. Drafts and canceled bills are rejected with an error.
+All bills must come from one supplier and use the same currency. For a collective identifier they also need a KSeF number and one KSeF profile; a payment can be created only for issued bills with an amount due. For bills in a foreign currency the payment is created without allocations – open it and allocate it to the bills, so that Sales Pack calculates the exchange rate difference. Drafts, rejected and canceled bills are refused with an error.
 
 Generated identifiers are stored in **KSeF Collective Identifiers** with the supplier, amount and list of bills, and each bill shows a panel with its identifiers.
 
 !!! note "Permissions"
     To generate collective identifiers, the user's role needs access to **KSeF Collective Identifiers** (at least create and read).
+
+## :material-cancel: Rejecting a bill or credit
+
+When an invoice should not be paid (e.g. issued by mistake, a duplicate or a disputed invoice), set it to **Rejected**:
+
+- on the bill: **⋯ → Reject**,
+- in the list: select bills and choose **Reject** from the actions menu, or use **Reject** in the row menu.
+
+Supplier credits are rejected the same way. Only drafts and issued documents without allocations can be rejected. Rejected bills are left out of the finance dashlets, the document package, transfer titles and the **Open** filter; use the **Rejected** filter to see them. **⋯ → Restore** brings a bill back to **Issued** (or **Draft** if it has no KSeF number).
 
 ## :material-file-question: Pro forma invoices
 

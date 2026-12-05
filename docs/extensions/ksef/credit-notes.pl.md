@@ -36,6 +36,9 @@ Poniżej znajdziesz, co wypełnić przy najczęstszych zmianach. Za każdym raze
 !!! tip "Kilka zmian naraz"
     W polu **Zmiany** możesz zaznaczyć więcej niż jedną opcję, np. nowy numer i nowy termin płatności w jednej korekcie.
 
+!!! info "Pola pojawiają się po zaznaczeniu zmiany"
+    Każda opcja w polu **Zmiany** pokazuje swoje pole: **Numer faktury** – prawidłowy numer, **Data wystawienia faktury** – prawidłową datę wystawienia faktury korygowanej, **Data dostawy / sprzedaży** – sekcję z datą sprzedaży, **Termin płatności** – termin płatności. Pola niezaznaczonych opcji są ukryte.
+
 ### Błędny numer faktury
 
 Faktura poszła z błędnym numerem, np. `FV/12/2026` zamiast `FV/21/2026`.
@@ -43,7 +46,7 @@ Faktura poszła z błędnym numerem, np. `FV/12/2026` zamiast `FV/21/2026`.
 | Pole | Wartość |
 |---|---|
 | Zmiany | tylko **Numer faktury** (odznacz **Pozycje**) |
-| Poprawny numer faktury korygowanej | `FV/21/2026` |
+| Prawidłowy numer faktury korygowanej | `FV/21/2026` |
 | Pozycje | brak |
 | Powód korekty | Błędny numer faktury |
 
@@ -55,11 +58,11 @@ Korekta jest wysyłana na kwotę **0,00**. Kwoty i VAT się nie zmieniają.
 
 | Pole | Wartość |
 |---|---|
-| Zmiany | tylko **Data wystawienia** (odznacz **Pozycje**) |
-| Prawidłowa data wystawienia | właściwa data |
+| Zmiany | tylko **Data wystawienia faktury** (odznacz **Pozycje**) |
+| Prawidłowa data wystawienia faktury korygowanej | data, którą powinna mieć pierwotna faktura |
 | Pozycje | brak |
 
-Poprawna data trafia do opisu przyczyny korekty, bo KSeF nie ma na nią osobnego pola. Kwota **0,00**.
+Nie zmieniaj w tym celu pola **Data wystawienia** – to data wystawienia samej korekty. Poprawna data trafia do opisu przyczyny korekty, bo KSeF nie ma na nią osobnego pola. Kwota **0,00**.
 
 **Nowy termin płatności**
 

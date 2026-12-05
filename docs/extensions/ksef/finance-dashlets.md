@@ -21,7 +21,7 @@ Each tile shows the change compared to the previous period of the same length, f
 | Show | Revenue and costs, revenue only, or costs only. |
 | Amounts | Net or gross. |
 | Show VAT | Shows or hides the VAT tile. |
-| KSeF Profile | Limits the figures to one company. Leave empty to include all. |
+| KSeF Profile | Limits the figures to one company. Leave empty to include all companies, also documents without a KSeF profile. |
 | Only Documents Registered in KSeF | Counts only invoices and credit notes registered in KSeF. Supplier bills are always counted. |
 
 !!! note
@@ -40,13 +40,15 @@ Open amounts on both sides:
 
 For each side you see the total open amount, the overdue amount and a list of the most overdue documents with a link to each one. Choose how many documents to list in the options, or set it to 0 to show only the totals.
 
+The **Listed Documents** option decides which documents appear in the list: **Unpaid** (default, most overdue first), **Overdue only**, or **All, including paid** (unpaid first, then paid documents marked as paid). The totals always show the unpaid and overdue amounts.
+
 ## Which documents are counted
 
 | Document | Counted by | Not counted |
 |---|---|---|
 | Invoices and debit notes | Date invoiced | Draft, Canceled |
 | Credit notes | Date issued (subtracted from revenue) | Draft, Canceled |
-| Supplier bills | Date invoiced | Draft, Canceled |
+| Supplier bills | Date invoiced | Draft, Rejected, Canceled |
 | Supplier credits | Date issued (subtracted from costs) | Draft, Canceled |
 | Expenses not moved to supplier bills | Date | Draft, Rejected, Canceled |
 

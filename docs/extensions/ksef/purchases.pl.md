@@ -130,7 +130,7 @@ Tytuły przelewów ustawiasz w profilu KSeF, w sekcji **Tytuły przelewów**:
 | Tytuł przelewu – inne dokumenty | pozostałe wydatki, np. ZUS, podatki, paragony | `{name}[ {number}][ - płatność {paymentNumber}]` |
 | Tytuł przelewu – kilka faktur | płatność za kilka faktur z identyfikatorem zbiorczym | `Rozliczenie faktur, IZ KSeF: {collectiveIdentifier}[ - płatność {paymentNumber}]` |
 
-Dostępne zmienne: `{ksefNumber}` (numer KSeF), `{invoiceNumber}` (numer faktury dostawcy), `{number}` (wewnętrzny numer wydatku), `{paymentNumber}` (numer płatności – wypełniany tylko, gdy tytuł tworzysz z płatności), `{name}` (nazwa), `{supplier}` (dostawca), `{date}`, `{dueDate}`, `{amount}`. W szablonie dla kilku faktur: `{collectiveIdentifier}`, `{paymentNumber}`, `{supplier}`, `{count}`, `{invoiceNumbers}`, `{amount}`.
+Dostępne zmienne: `{ksefNumber}` (numer KSeF), `{invoiceNumber}` (numer faktury dostawcy), `{number}` (wewnętrzny numer wydatku), `{paymentNumber}` (numer płatności – wypełniany, gdy tytuł tworzysz z płatności albo gdy wydatek jest rozliczony z dokładnie jedną płatnością), `{name}` (nazwa), `{supplier}` (dostawca), `{date}`, `{dueDate}`, `{amount}`. W szablonie dla kilku faktur: `{collectiveIdentifier}`, `{paymentNumber}`, `{supplier}`, `{count}`, `{invoiceNumbers}`, `{amount}`.
 
 Tekst w nawiasach kwadratowych `[...]` jest pomijany, gdy zmienna w środku jest pusta. Dzięki temu jeden szablon działa dla faktur z numerem KSeF i bez niego. Numer KSeF i identyfikator zbiorczy są zawsze dodawane do tytułu, nawet jeśli szablon ich nie zawiera, a tytuł jest skracany do 140 znaków bez obcinania tych numerów.
 
@@ -138,15 +138,27 @@ Tekst w nawiasach kwadratowych `[...]` jest pomijany, gdy zmienna w środku jest
 
 Identyfikator zbiorczy obejmuje co najmniej dwie faktury od tego samego dostawcy. Możesz go wygenerować na dwa sposoby:
 
-- **z listy wydatków** – zaznacz wydatki i wybierz z menu akcji **Zapłać jednym przelewem (identyfikator zbiorczy KSeF)**. Przed wysłaniem do KSeF zobaczysz potwierdzenie,
+- **z listy wydatków** – zaznacz wydatki i wybierz z menu akcji **Zapłać jednym przelewem**. W oknie wybierz:
+    - **Utwórz płatność i tytuł przelewu** – tworzy jedną płatność wychodzącą (z wybraną datą i metodą płatności) rozliczoną z zaznaczonymi wydatkami, które stają się **Opłacone**. Gdy wszystkie wydatki mają numer KSeF, tworzony jest też identyfikator zbiorczy, a do tytułu trafia numer płatności.
+    - **Tylko identyfikator zbiorczy KSeF** – tworzy tylko identyfikator w KSeF; płatność zarejestrujesz później.
+  Nic nie trafia do KSeF przed potwierdzeniem,
 - **z płatności** – utwórz płatność wychodzącą, rozlicz ją z wydatkami i kliknij **Tytuł przelewu** na płatności. Przy jednym rozliczonym wydatku dostaniesz jego numer KSeF, przy kilku – identyfikator zbiorczy. Przed utworzeniem identyfikatora w KSeF zobaczysz potwierdzenie. Kolejne kliknięcie dla tych samych wydatków od razu pokazuje ten sam identyfikator, bez pytania.
 
-Wszystkie wydatki muszą mieć numer KSeF, pochodzić od jednego dostawcy, należeć do jednego profilu KSeF i mieć tę samą walutę. Szkice i anulowane wydatki są pomijane z błędem.
+Wszystkie wydatki muszą pochodzić od jednego dostawcy i mieć tę samą walutę. Do identyfikatora zbiorczego potrzebny jest też numer KSeF i jeden profil KSeF; płatność można utworzyć tylko dla wystawionych wydatków z kwotą do zapłaty. Dla wydatków w obcej walucie płatność jest tworzona bez rozliczeń – otwórz ją i rozlicz z wydatkami, żeby Sales Pack wyliczył różnice kursowe. Szkice, odrzucone i anulowane wydatki są odrzucane z błędem.
 
 Wygenerowane identyfikatory są zapisywane w **Identyfikatory zbiorcze KSeF** razem z dostawcą, kwotą i listą wydatków, a na każdym wydatku widać panel z jego identyfikatorami.
 
 !!! note "Uprawnienia"
     Aby generować identyfikatory zbiorcze, rola użytkownika musi mieć dostęp do **Identyfikatory zbiorcze KSeF** (co najmniej tworzenie i odczyt).
+
+## :material-cancel: Odrzucanie wydatku lub korekty
+
+Gdy faktury nie należy płacić (np. wystawiona omyłkowo, duplikat albo sporna), ustaw jej status **Odrzucony**:
+
+- na wydatku: **⋯ → Odrzuć**,
+- na liście: zaznacz wydatki i wybierz **Odrzuć** z menu akcji albo użyj **Odrzuć** w menu wiersza.
+
+Korekty wydatków odrzucasz tak samo. Odrzucić można tylko szkic albo wystawiony dokument bez rozliczeń. Odrzucone wydatki nie są liczone w dashletach finansowych, paczce dokumentów, tytułach przelewów ani w filtrze **Otwarte**; zobaczysz je w filtrze **Odrzucone**. **⋯ → Przywróć** przywraca status **Wystawiony** (albo **Wersja robocza**, gdy wydatek nie ma numeru KSeF).
 
 ## :material-file-question: Faktury pro forma
 
