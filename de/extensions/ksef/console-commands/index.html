@@ -1291,6 +1291,48 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#migrate-expenses-to-bills" class="md-nav__link">
+    <span class="md-ellipsis">
+      migrate-expenses-to-bills
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="migrate-expenses-to-bills">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#overview_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      Overview
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#usage-examples_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      Usage Examples
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#notes_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      Notes
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -3025,6 +3067,48 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#migrate-expenses-to-bills" class="md-nav__link">
+    <span class="md-ellipsis">
+      migrate-expenses-to-bills
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="migrate-expenses-to-bills">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#overview_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      Overview
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#usage-examples_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      Usage Examples
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#notes_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      Notes
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -3215,7 +3299,25 @@ If <code>--ksefProfileId</code> is provided, only that profile is used. If not p
 <li><code>--entityType</code> is mandatory and must be either <code>Invoice</code> or <code>Expense</code>.</li>
 <li>If <code>--entityId</code> is not provided, the command processes up to 1000 records for the selected entity type.</li>
 <li>Records without a KSeF hash or public URL are skipped.</li>
-<li>Updated entities are saved silently without hooks.</li>
+<li>Updated entities are saved silently without hooks.<hr>
+</li>
+</ul>
+<h3 id="migrate-expenses-to-bills"><code>migrate-expenses-to-bills</code><a class="headerlink" href="#migrate-expenses-to-bills" title="Permanent link">¶</a></h3>
+<p><em>Availability: Since version 4.0.0</em></p>
+<p>This command moves Expenses to Sales Pack Supplier Bills and Supplier Credits. The same migration runs automatically as a background job after installing version 4.0.0, so you only need the command to retry expenses that failed or to run the migration without waiting for cron.</p>
+<h4 id="overview_3">Overview<a class="headerlink" href="#overview_3" title="Permanent link">¶</a></h4>
+<p>Expenses fetched from KSeF are imported again from their XML file. Manually entered expenses are converted using their items. Workflow data (assigned user, teams, description, due date, payment date, status, files) is copied. See <a href="../purchases/#moving-expenses-to-supplier-bills">Moving expenses to Supplier Bills</a>.</p>
+<p>Expenses that were already moved are skipped, so the command can be run many times. Expenses marked with <strong>Move to Bills Failed</strong> are tried again.</p>
+<h4 id="usage-examples_3">Usage Examples<a class="headerlink" href="#usage-examples_3" title="Permanent link">¶</a></h4>
+<div class="admonition example">
+<p class="admonition-title">Move all remaining expenses</p>
+<div class="highlight"><pre><span></span><code>bin/command<span class="w"> </span>migrate-expenses-to-bills
+</code></pre></div>
+</div>
+<h4 id="notes_2">Notes<a class="headerlink" href="#notes_2" title="Permanent link">¶</a></h4>
+<ul>
+<li>Sales Pack with Supplier Bills must be installed.</li>
+<li>Errors are written to the EspoCRM log with the expense ID and the reason.</li>
 </ul></div>
 
 
@@ -3239,7 +3341,7 @@ If <code>--ksefProfileId</code> is provided, only that profile is used. If not p
     <span class="md-icon" title="Letztes Update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1-2.1-2M12.5 7v5.2l4 2.4-1 1L11 13V7h1.5M11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2v1.8Z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="May 5, 2026 13:03:54 UTC">May 5, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 5, 2026 14:54:34 UTC">December 5, 2026</span>
   </span>
 
     

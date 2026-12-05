@@ -1040,6 +1040,24 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#name-and-number" class="md-nav__link">
+    <span class="md-ellipsis">
+       Name and number
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cost-types" class="md-nav__link">
+    <span class="md-ellipsis">
+       Cost types
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#payments-and-settlement" class="md-nav__link">
     <span class="md-ellipsis">
        Payments and settlement
@@ -1049,18 +1067,18 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#expense-categories" class="md-nav__link">
+  <a href="#pro-forma-invoices" class="md-nav__link">
     <span class="md-ellipsis">
-       Expense categories
+       Pro forma invoices
     </span>
   </a>
   
 </li>
       
         <li class="md-nav__item">
-  <a href="#pro-forma-invoices" class="md-nav__link">
+  <a href="#moving-expenses-to-supplier-bills" class="md-nav__link">
     <span class="md-ellipsis">
-       Pro forma invoices
+       Moving expenses to Supplier Bills
     </span>
   </a>
   
@@ -2845,6 +2863,24 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#name-and-number" class="md-nav__link">
+    <span class="md-ellipsis">
+       Name and number
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cost-types" class="md-nav__link">
+    <span class="md-ellipsis">
+       Cost types
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#payments-and-settlement" class="md-nav__link">
     <span class="md-ellipsis">
        Payments and settlement
@@ -2854,18 +2890,18 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#expense-categories" class="md-nav__link">
+  <a href="#pro-forma-invoices" class="md-nav__link">
     <span class="md-ellipsis">
-       Expense categories
+       Pro forma invoices
     </span>
   </a>
   
 </li>
       
         <li class="md-nav__item">
-  <a href="#pro-forma-invoices" class="md-nav__link">
+  <a href="#moving-expenses-to-supplier-bills" class="md-nav__link">
     <span class="md-ellipsis">
-       Pro forma invoices
+       Moving expenses to Supplier Bills
     </span>
   </a>
   
@@ -2899,11 +2935,8 @@
 
 
 <div><h1 id="purchase-documents">Purchase Documents<a class="headerlink" href="#purchase-documents" title="Permanent link">¶</a></h1>
-<div class="admonition warning">
-<p class="admonition-title">Coming in the next version</p>
-<p>This page describes a feature planned for the next version. In the current version incoming invoices are stored as <a href="../expenses/">Expenses</a>.</p>
-<p>In the next version incoming invoices from KSeF will be stored as Sales Pack <strong>Supplier Bills</strong> and <strong>Bill Credits</strong> instead of Expenses. This gives you payments, allocations and supplier balances out of the box.</p>
-</div>
+<p><em>Availability: Since version 4.0.0</em></p>
+<p>Incoming invoices from KSeF are stored as Sales Pack <strong>Supplier Bills</strong> and <strong>Supplier Credits</strong>. Payments, allocations and supplier balances work out of the box. Before version 4.0.0 incoming invoices were stored as <a href="../expenses/">Expenses</a>. They are moved to Supplier Bills automatically after the upgrade, see <a href="#moving-expenses-to-supplier-bills">Moving expenses to Supplier Bills</a>.</p>
 <h2 id="how-incoming-documents-are-stored"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 24 24"><path d="M14 2H6c-1.11 0-2 .89-2 2v16c0 1.11.89 2 2 2h12c1.11 0 2-.89 2-2V8l-6-6m-2 17-4-4h2.5v-3h3v3H16l-4 4m1-10V3.5L18.5 9H13Z"></path></svg></span> How incoming documents are stored<a class="headerlink" href="#how-incoming-documents-are-stored" title="Permanent link">¶</a></h2>
 <p>Every document fetched from KSeF is sorted automatically:</p>
 <table>
@@ -2920,7 +2953,7 @@
 </tr>
 <tr>
 <td>Correction decreasing the amount (return, discount)</td>
-<td>Bill Credit</td>
+<td>Supplier Credit</td>
 </tr>
 <tr>
 <td>Correction increasing the amount</td>
@@ -2928,28 +2961,34 @@
 </tr>
 <tr>
 <td>Zero-value correction (e.g. address change)</td>
-<td>Bill Credit with zero amount</td>
+<td>Supplier Bill with zero amount</td>
 </tr>
 </tbody>
 </table>
-<p>A Bill Credit is linked to the corrected Supplier Bill (field <strong>Bill</strong>) when that bill already exists in EspoCRM. You can see all corrections of an invoice in the <strong>Bill Credits</strong> panel of the Supplier Bill.</p>
+<p>A Supplier Credit is linked to the corrected Supplier Bill (field <strong>Supplier Bill</strong>). A Supplier Bill created from a correction increasing the amount is linked to the corrected bill with the <strong>Corrected Bill</strong> field. When the correction arrives before the corrected invoice, the link is added as soon as the invoice is fetched.</p>
 <p>Each document gets:</p>
 <ul>
+<li>status <strong>Issued</strong>,</li>
 <li>items with tax codes and VAT calculated by Sales Pack,</li>
 <li>the supplier (see <a href="#suppliers">Suppliers</a>),</li>
 <li>the original XML file, KSeF number and public KSeF link,</li>
+<li>the supplier invoice number in <strong>Reference</strong> and <strong>Supplier Invoice Number</strong>,</li>
 <li>supplier bank accounts and a payment QR code,</li>
-<li>status <strong>Draft</strong> – review the document and change its status to <strong>Issued</strong> when it is approved.</li>
+<li>payment method and due date from the invoice,</li>
+<li>a descriptive name, e.g. <code>FA Podstawowa FS/2026/11/0815</code> or <code>Korekta in minus KOR/12/2026 (do FS/2026/11/0815)</code>.</li>
 </ul>
+<p>All KSeF data is shown in the <strong>KSeF</strong> side panel. Use the <strong>KSeF Preview</strong> button to see the document as it is stored in KSeF.</p>
+<div class="admonition info">
+<p class="admonition-title">Totals check</p>
+<p>After import the totals calculated by Sales Pack are compared with the totals in the XML file. A difference (e.g. caused by rounding on the supplier side) is written to the log. The XML file is always the legal source.</p>
+</div>
 <h2 id="configuration"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 24 24"><path d="M12 15.5A3.5 3.5 0 0 1 8.5 12 3.5 3.5 0 0 1 12 8.5a3.5 3.5 0 0 1 3.5 3.5 3.5 3.5 0 0 1-3.5 3.5m7.43-2.53c.04-.32.07-.64.07-.97 0-.33-.03-.66-.07-1l2.11-1.63c.19-.15.24-.42.12-.64l-2-3.46c-.12-.22-.39-.31-.61-.22l-2.49 1c-.52-.39-1.06-.73-1.69-.98l-.37-2.65A.506.506 0 0 0 14 2h-4c-.25 0-.46.18-.5.42l-.37 2.65c-.63.25-1.17.59-1.69.98l-2.49-1c-.22-.09-.49 0-.61.22l-2 3.46c-.13.22-.07.49.12.64L4.57 11c-.04.34-.07.67-.07 1 0 .33.03.65.07.97l-2.11 1.66c-.19.15-.25.42-.12.64l2 3.46c.12.22.39.3.61.22l2.49-1.01c.52.4 1.06.74 1.69.99l.37 2.65c.04.24.25.42.5.42h4c.25 0 .46-.18.5-.42l.37-2.65c.63-.26 1.17-.59 1.69-.99l2.49 1.01c.22.08.49 0 .61-.22l2-3.46c.12-.22.07-.49-.12-.64l-2.11-1.66Z"></path></svg></span> Configuration<a class="headerlink" href="#configuration" title="Permanent link">¶</a></h2>
 <p>Open the KSeF profile and go to the <strong>Incoming</strong> tab:</p>
 <ul>
-<li><strong>Fetch incoming invoices</strong> – enables automatic fetching for this profile.</li>
-<li><strong>Fetch since</strong> – the earliest date used on the first run.</li>
-<li><strong>Create accounts for new suppliers</strong> – when a supplier is not found, an Account is created together with the Supplier. When disabled, only the Supplier is created.</li>
-<li><strong>Incoming invoices owner</strong> and <strong>Default team</strong> – assigned to every imported document.</li>
-<li><strong>Notify about new invoices</strong> – the owner receives one notification after each fetch with the number of new documents.</li>
-<li><strong>Fetched until</strong> – read only. Shows how far invoices have been fetched.</li>
+<li><strong>Fetch Incoming Invoices</strong> – enables automatic fetching for this profile.</li>
+<li><strong>Fetch Incoming Invoices Since</strong> – the earliest date used on the first run.</li>
+<li><strong>Create Accounts for New Suppliers</strong> – when a supplier is not found, an Account is created together with the Supplier. When disabled, only the Supplier is created.</li>
+<li><strong>Assign incoming invoices to</strong> and <strong>Default Team</strong> – assigned to every imported document.</li>
 </ul>
 <h2 id="how-fetching-works"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 24 24"><path d="M12 18a6 6 0 0 1-6-6c0-1 .25-1.97.7-2.8L5.24 7.74A7.93 7.93 0 0 0 4 12a8 8 0 0 0 8 8v3l4-4-4-4m0-11V1L8 5l4 4V6a6 6 0 0 1 6 6c0 1-.25 1.97-.7 2.8l1.46 1.46A7.93 7.93 0 0 0 20 12a8 8 0 0 0-8-8Z"></path></svg></span> How fetching works<a class="headerlink" href="#how-fetching-works" title="Permanent link">¶</a></h2>
 <p>Fetching is incremental. Each run continues from the moment the previous run finished, based on the date the invoice was <strong>received by KSeF</strong> (not the issue date). This means:</p>
@@ -2966,13 +3005,35 @@
 <h2 id="suppliers"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 24 24"><path d="M12 3c2.21 0 4 1.79 4 4s-1.79 4-4 4-4-1.79-4-4 1.79-4 4-4m4 10.54c0 1.06-.28 3.53-2.19 6.29L13 15l.94-1.88c-.62-.07-1.27-.12-1.94-.12s-1.32.05-1.94.12L11 15l-.81 4.83C8.28 17.07 8 14.6 8 13.54c-2.39.7-4 1.96-4 3.46v4h16v-4c0-1.5-1.6-2.76-4-3.46Z"></path></svg></span> Suppliers<a class="headerlink" href="#suppliers" title="Permanent link">¶</a></h2>
 <p>Suppliers are matched by tax ID (NIP):</p>
 <ol>
-<li>An existing Supplier with the same tax ID is used.</li>
-<li>Otherwise an Account with the same tax ID is looked up and its Supplier is used or created.</li>
-<li>Otherwise a new Supplier is created – together with an Account if <strong>Create accounts for new suppliers</strong> is enabled.</li>
+<li>An Account with the same tax ID is looked up and its Supplier is used.</li>
+<li>When the Account has no Supplier yet, a Supplier is created for it.</li>
+<li>When no Account is found, a new Account is created (if <strong>Create Accounts for New Suppliers</strong> is enabled) together with its Supplier.</li>
 </ol>
 <h2 id="duplicate-protection"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 24 24"><path d="M11 17H4a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2h12v2H4v12h7v-2l4 3-4 3v-2m8 4V7H8v6H6V7a2 2 0 0 1 2-2h11a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2v-2h2v2h11Z"></path></svg></span> Duplicate protection<a class="headerlink" href="#duplicate-protection" title="Permanent link">¶</a></h2>
-<p>A Supplier Bill (or Bill Credit) cannot be saved when another document from the same supplier has the same number. The comparison ignores spaces and letter case, so <code>FV 1/2026</code> and <code>fv1/2026</code> are treated as the same number. Canceled documents are ignored.</p>
-<p>If you entered an invoice manually and it later arrives from KSeF, no duplicate is created. The integration adds the KSeF number, XML file and bank accounts to your existing record.</p>
+<p>When you save a Supplier Bill, EspoCRM warns you if another bill with the same <strong>Reference</strong> exists for a supplier with the same tax ID.</p>
+<p>If you entered an invoice manually and it later arrives from KSeF, no duplicate is created. The integration finds your bill by its reference (or supplier invoice number) and the supplier's tax ID, and completes it with the KSeF number, XML file, items and bank accounts. Your name, assigned user, teams and supplier are kept. Canceled bills and bills that already have a KSeF number are not completed.</p>
+<h2 id="name-and-number"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 24 24"><path d="M17 7h5v10h-5v2a1 1 0 0 0 1 1h2v2h-2.5c-.55 0-1.5-.45-1.5-1 0 .55-.95 1-1.5 1H12v-2h2a1 1 0 0 0 1-1V5a1 1 0 0 0-1-1h-2V2h2.5c.55 0 1.5.45 1.5 1 0-.55.95-1 1.5-1H20v2h-2a1 1 0 0 0-1 1v2M2 7h11v2H4v6h9v2H2V7m18 8V9h-3v6h3Z"></path></svg></span> Name and number<a class="headerlink" href="#name-and-number" title="Permanent link">¶</a></h2>
+<p>In Sales Pack the <strong>Name</strong> of a Supplier Bill always equals its <strong>Number</strong> and cannot be edited. This extension changes both fields:</p>
+<ul>
+<li><strong>Name</strong> is editable and is no longer synchronized with <strong>Number</strong>. This applies to Supplier Bills, Supplier Credits and their items.</li>
+<li>Documents imported from KSeF get a descriptive name (document type, supplier invoice number and, for corrections, the corrected invoice numbers).</li>
+<li>When you leave <strong>Name</strong> empty, it is filled with <strong>Reference</strong> or, when there is no reference, with <strong>Number</strong>.</li>
+</ul>
+<p>Consequences:</p>
+<ul>
+<li><strong>Number</strong> (e.g. <code>B-00042</code>) is still generated by Sales Pack and remains the internal register number.</li>
+<li>Changing <strong>Number</strong> no longer changes <strong>Name</strong>. Existing bills keep their current names.</li>
+<li>Lists, search and links show the name, so search by number uses the <strong>Number</strong> column or filter.</li>
+</ul>
+<p>You do not need to change these fields in the Entity Manager. If you did it before installing version 4.0.0, the settings are the same and nothing needs to be reverted.</p>
+<h2 id="cost-types"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 24 24"><path d="M5.5 7A1.5 1.5 0 0 1 4 5.5 1.5 1.5 0 0 1 5.5 4 1.5 1.5 0 0 1 7 5.5 1.5 1.5 0 0 1 5.5 7m15.91 4.58-9-9C12.05 2.22 11.55 2 11 2H4c-1.11 0-2 .89-2 2v7c0 .55.22 1.05.59 1.41l8.99 9c.37.36.87.59 1.42.59.55 0 1.05-.23 1.41-.59l7-7c.37-.36.59-.86.59-1.41 0-.56-.23-1.06-.59-1.42Z"></path></svg></span> Cost types<a class="headerlink" href="#cost-types" title="Permanent link">¶</a></h2>
+<p>Supplier Bills have a <strong>Cost Type</strong> field: Invoice, Receipt, Taxes, Social Insurance, Other. Imported documents get <strong>Invoice</strong>. Use the other types for documents that are not invoices, such as tax payments or social insurance contributions (ZUS):</p>
+<ol>
+<li>Create a supplier, e.g. "Zakład Ubezpieczeń Społecznych" or "Urząd Skarbowy".</li>
+<li>Create a Supplier Bill with the declaration number as <strong>Reference</strong> (e.g. <code>DRA 10/2026</code>) and select the cost type.</li>
+<li>Use a tax code outside the scope of VAT so the document does not affect VAT reports.</li>
+<li>Pay it like any other bill.</li>
+</ol>
 <h2 id="payments-and-settlement"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 24 24"><path d="M3 6v12h10.32a6.38 6.38 0 0 1-.32-2H7a2 2 0 0 0-2-2v-4c1.11 0 2-.89 2-2h10a2 2 0 0 0 2 2v.06c.67 0 1.34.12 2 .34V6H3m9 3c-1.7.03-3 1.3-3 3s1.3 2.94 3 3c.38 0 .77-.08 1.14-.23.27-1.1.72-2.14 1.83-3.16C14.85 10.28 13.59 8.97 12 9m9.63 3.27-3.87 3.9-1.35-1.37L15 16.22 17.75 19l5.28-5.32-1.4-1.41Z"></path></svg></span> Payments and settlement<a class="headerlink" href="#payments-and-settlement" title="Permanent link">¶</a></h2>
 <p>Pay Supplier Bills with an outbound payment allocated to the bill. When the allocations cover the whole amount, the status changes automatically:</p>
 <table>
@@ -2985,41 +3046,87 @@
 </thead>
 <tbody>
 <tr>
-<td>Invoice, Supplier Bill</td>
+<td>Supplier Bill</td>
 <td>Paid</td>
 <td>back to Issued</td>
 </tr>
 <tr>
-<td>Credit Note, Bill Credit</td>
+<td>Supplier Credit</td>
 <td>Resolved</td>
 <td>back to Issued</td>
 </tr>
 </tbody>
 </table>
 <p>Only documents with status <strong>Issued</strong> are changed automatically. Drafts and canceled documents are not touched.</p>
-<p>A Bill Credit is settled in one of two ways:</p>
+<p>A Supplier Credit is settled in one of two ways:</p>
 <ul>
-<li><strong>the bill is not paid yet</strong> – allocate the Bill Credit to the Supplier Bill, then pay the remaining amount,</li>
-<li><strong>the bill was already paid</strong> – register the refund from the supplier as an inbound payment and allocate it to the Bill Credit.</li>
+<li><strong>the bill is not paid yet</strong> – allocate the Supplier Credit to the Supplier Bill, then pay the remaining amount,</li>
+<li><strong>the bill was already paid</strong> – register the refund from the supplier as an inbound payment and allocate it to the Supplier Credit.</li>
 </ul>
-<h2 id="expense-categories"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 24 24"><path d="M5.5 7A1.5 1.5 0 0 1 4 5.5 1.5 1.5 0 0 1 5.5 4 1.5 1.5 0 0 1 7 5.5 1.5 1.5 0 0 1 5.5 7m15.91 4.58-9-9C12.05 2.22 11.55 2 11 2H4c-1.11 0-2 .89-2 2v7c0 .55.22 1.05.59 1.41l8.99 9c.37.36.87.59 1.42.59.55 0 1.05-.23 1.41-.59l7-7c.37-.36.59-.86.59-1.41 0-.56-.23-1.06-.59-1.42Z"></path></svg></span> Expense categories<a class="headerlink" href="#expense-categories" title="Permanent link">¶</a></h2>
-<p>Supplier Bills have an <strong>Expense Category</strong> field: Invoice, Receipt, Tax, Social Security, Other. Use it for documents that are not invoices, such as social security contributions (ZUS) or tax payments:</p>
-<ol>
-<li>Create a supplier, e.g. "Zakład Ubezpieczeń Społecznych" or "Urząd Skarbowy".</li>
-<li>Create a Supplier Bill with the declaration number as reference (e.g. <code>DRA 10/2026</code>).</li>
-<li>Use the <strong>Poza VAT</strong> tax code so the document does not affect VAT reports.</li>
-<li>Pay it like any other bill.</li>
-</ol>
+<p>The <strong>Payment Date</strong> field in the KSeF panel stores the payment date moved from Expenses. For new bills use payments and allocations.</p>
 <h2 id="pro-forma-invoices"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 24 24"><path d="M6 2c-1.11 0-2 .89-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6H6m7 1.5L18.5 9H13V3.5M12 11a3 3 0 0 1 3 3c0 1.88-2.25 2.06-2.25 3.75h-1.5c0-2.44 2.25-2.25 2.25-3.75a1.5 1.5 0 0 0-1.5-1.5 1.5 1.5 0 0 0-1.5 1.5H9a3 3 0 0 1 3-3m-.75 7.5h1.5V20h-1.5v-1.5Z"></path></svg></span> Pro forma invoices<a class="headerlink" href="#pro-forma-invoices" title="Permanent link">¶</a></h2>
 <p>A pro forma is not an invoice and is not sent to KSeF, so it should not be entered as a Supplier Bill:</p>
 <ul>
 <li><strong>pro forma received</strong> – create a Purchase Order and attach the pro forma PDF. Register your payment to the supplier without allocation, and allocate it once the real invoice arrives from KSeF.</li>
 <li><strong>pro forma issued</strong> – use a Quote or Sales Order with a pro forma PDF template. After receiving the payment, issue an advance or final invoice and allocate the payment to it.</li>
 </ul>
+<h2 id="moving-expenses-to-supplier-bills"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 24 24"><path d="m21 9-4-4v3h-7v2h7v3M7 11l-4 4 4 4v-3h7v-2H7v-3Z"></path></svg></span> Moving expenses to Supplier Bills<a class="headerlink" href="#moving-expenses-to-supplier-bills" title="Permanent link">¶</a></h2>
+<p>After installing version 4.0.0 all existing Expenses are moved to Supplier Bills and Supplier Credits by the background job <strong>KSeF: move expenses to supplier bills</strong>. It runs once, in batches, and needs a working cron. Expenses are not deleted. They stay available for reference and link to the new document in the <strong>Moved To</strong> field.</p>
+<table>
+<thead>
+<tr>
+<th>Expense</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fetched from KSeF (with XML file)</td>
+<td>The XML file is imported again, exactly like a new document from KSeF.</td>
+</tr>
+<tr>
+<td>Entered manually</td>
+<td>A Supplier Bill (or a Supplier Credit for a negative amount) is created from the expense items. When there are no items, one item with the expense amount is created.</td>
+</tr>
+</tbody>
+</table>
+<p>The following data is copied from the expense: assigned user, teams, description, due date, payment date, file (as <strong>Document</strong>) and attachments. Expense type becomes the cost type (Order becomes Other, Correction becomes Invoice).</p>
+<table>
+<thead>
+<tr>
+<th>Expense status</th>
+<th>Bill status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Draft, Pending, In Review</td>
+<td>Draft (manual expenses only, imported documents stay Issued)</td>
+</tr>
+<tr>
+<td>Confirmed, Booked</td>
+<td>Issued</td>
+</tr>
+<tr>
+<td>Paid</td>
+<td>Paid (Resolved for Supplier Credits)</td>
+</tr>
+<tr>
+<td>Rejected, Canceled</td>
+<td>Canceled</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition warning">
+<p class="admonition-title">Paid expenses</p>
+<p>Expenses never had payments, so a bill moved with status <strong>Paid</strong> has no allocations. If you want correct supplier balances, register the payments and allocate them to the bills.</p>
+</div>
+<p>When an expense cannot be moved, it is marked with <strong>Move to Bills Failed</strong> and the reason is written to the log. Fix the expense and run <a href="../console-commands/#migrate-expenses-to-bills"><code>migrate-expenses-to-bills</code></a>. The command tries failed expenses again and moves the remaining ones. Running it again is safe: expenses that were already moved are skipped.</p>
 <h2 id="related-articles">Related articles<a class="headerlink" href="#related-articles" title="Permanent link">¶</a></h2>
 <ul>
 <li><a href="../credit-notes/">Credit notes in KSeF</a></li>
-<li><a href="../migration-3/">Migrating from Expenses</a></li>
+<li><a href="../expenses/">Expenses</a></li>
+<li><a href="../finance-dashlets/">Finance dashlets</a></li>
 </ul></div>
 
 
@@ -3043,7 +3150,7 @@
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1-2.1-2M12.5 7v5.2l4 2.4-1 1L11 13V7h1.5M11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2v1.8Z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="November 20, 2026 07:34:34 UTC">November 20, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 5, 2026 14:54:34 UTC">December 5, 2026</span>
   </span>
 
     
