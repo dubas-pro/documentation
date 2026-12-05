@@ -292,6 +292,7 @@ plugins:
       type: date
 
 extra_javascript:
+  - js/chat.js
   - js/matomo.js
 
 extra:
