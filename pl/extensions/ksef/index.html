@@ -2903,9 +2903,10 @@
 <div class="admonition info">
 <p class="admonition-title">Co nowego w 4.0.0</p>
 <ul>
-<li>Faktury zakupowe są zapisywane jako <a href="purchases/">rachunki i korekty rachunków</a> z Sales Pack, z płatnościami, rozliczeniami i saldami dostawców.</li>
-<li>Istniejące Wydatki są <a href="purchases/#przeniesienie-wydatkow-do-rachunkow">automatycznie przenoszone do rachunków</a> po aktualizacji.</li>
+<li>Faktury zakupowe są zapisywane jako <a href="purchases/">wydatki i korekty wydatków</a> z Sales Pack, z płatnościami, rozliczeniami i saldami dostawców.</li>
+<li>Stare Wydatki są <a href="purchases/#przeniesienie-starych-wydatkow">automatycznie przenoszone do nowych wydatków</a> po aktualizacji.</li>
 <li><a href="purchases/#rodzaje-kosztow">Rodzaje kosztów</a> dla paragonów, podatków i ZUS.</li>
+<li><a href="purchases/#numer-ksef-w-tytule-przelewu">Numer KSeF w tytule przelewu</a> i identyfikatory zbiorcze do płatności za kilka faktur.</li>
 <li><a href="finance-dashlets/">Dashlety finansowe</a> z przychodami, kosztami i otwartymi pozycjami.</li>
 </ul>
 </div>
@@ -2930,7 +2931,7 @@
 <ul>
 <li><strong>Pełne bezpieczeństwo danych:</strong> Wszystkie Twoje dane pozostają bezpieczne w instancji EspoCRM. Komunikacja odbywa się bezpośrednio między Twoim CRM a systemem KSeF. Nasza integracja nie przekazuje danych finansowych ani danych klientów do podmiotów trzecich.</li>
 <li><strong>Automatyczne pobieranie faktur:</strong> Integracja automatycznie pobiera z KSeF faktury wystawione przez Twoich kontrahentów zgodnie z ustawionym harmonogramem i preferencjami.</li>
-<li><strong>Dokumenty zakupowe:</strong> Pobrane faktury są zapisywane jako rachunki i korekty rachunków z Sales Pack, gotowe do płatności i rozliczeń. Paragony, podatki i inne koszty możesz też wprowadzać ręcznie.</li>
+<li><strong>Dokumenty zakupowe:</strong> Pobrane faktury są zapisywane jako wydatki i korekty wydatków z Sales Pack, gotowe do płatności i rozliczeń. Paragony, podatki i inne koszty możesz też wprowadzać ręcznie.</li>
 <li><strong>Ręczna synchronizacja:</strong> W każdej chwili możesz ręcznie uruchomić pobieranie faktur z KSeF.</li>
 <li><strong>Bezpośrednie wystawianie faktur:</strong> Wysyłaj faktury i faktury korygujące wystawione w Sales Pack EspoCRM bezpośrednio do systemu KSeF.</li>
 </ul>
@@ -2940,7 +2941,7 @@
 <li><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 24 24"><path d="M19 19H5V5h10V3H5c-1.11 0-2 .89-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-8h-2m-11.09-.92L6.5 11.5 11 16 21 6l-1.41-1.42L11 13.17l-3.09-3.09Z"></path></svg></span> Obsługa rachunków bankowych.</li>
 <li><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 24 24"><path d="M19 19H5V5h10V3H5c-1.11 0-2 .89-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-8h-2m-11.09-.92L6.5 11.5 11 16 21 6l-1.41-1.42L11 13.17l-3.09-3.09Z"></path></svg></span> Obsługa wielu schematów KSeF.</li>
 <li><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 24 24"><path d="M19 19H5V5h10V3H5c-1.11 0-2 .89-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-8h-2m-11.09-.92L6.5 11.5 11 16 21 6l-1.41-1.42L11 13.17l-3.09-3.09Z"></path></svg></span> Obsługa faktur korygujących.</li>
-<li><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 24 24"><path d="M19 19H5V5h10V3H5c-1.11 0-2 .89-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-8h-2m-11.09-.92L6.5 11.5 11 16 21 6l-1.41-1.42L11 13.17l-3.09-3.09Z"></path></svg></span> Faktury zakupowe jako rachunki dostawców Sales Pack.</li>
+<li><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 24 24"><path d="M19 19H5V5h10V3H5c-1.11 0-2 .89-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-8h-2m-11.09-.92L6.5 11.5 11 16 21 6l-1.41-1.42L11 13.17l-3.09-3.09Z"></path></svg></span> Faktury zakupowe jako wydatki (rachunki dostawców Sales Pack).</li>
 <li><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 24 24"><path d="M19 3H5c-1.11 0-2 .89-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2m0 2v14H5V5h14Z"></path></svg></span> Obsługa korekt zwiększających (Debit Notes).</li>
 <li><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 24 24"><path d="M19 3H5c-1.11 0-2 .89-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2m0 2v14H5V5h14Z"></path></svg></span> Korekty zbiorcze za okres.</li>
 <li><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 24 24"><path d="M19 19H5V5h10V3H5c-1.11 0-2 .89-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-8h-2m-11.09-.92L6.5 11.5 11 16 21 6l-1.41-1.42L11 13.17l-3.09-3.09Z"></path></svg></span> Tryb offline24 z automatycznym dosyłaniem do KSeF (wymaga certyfikatu Offline).</li>
@@ -2976,7 +2977,7 @@
 <p>Domyślnie to zadanie automatycznie pobiera faktury przychodzące z KSeF co <strong>5 minut</strong> dla wszystkich aktywnych profili.</p>
 <div class="admonition note">
 <p class="admonition-title">Codzienne sprawdzanie</p>
-<p>Zalecamy skonfigurowanie dodatkowego zaplanowanego zadania o nazwie <strong>Daily Fetch Of Expenses From KSeF</strong> (pobiera faktury zakupowe jako rachunki dostawców). Prawidłowy harmonogram to <code>0 0 * * *</code>, czyli o 00:00.</p>
+<p>Zalecamy skonfigurowanie dodatkowego zaplanowanego zadania o nazwie <strong>Daily Fetch Of Expenses From KSeF</strong> (pobiera faktury zakupowe jako wydatki). Prawidłowy harmonogram to <code>0 0 * * *</code>, czyli o 00:00.</p>
 </div>
 <hr>
 <h2 id="srodowiska-ksef"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 24 24"><path d="M13 19h1a1 1 0 0 1 1 1h7v2h-7a1 1 0 0 1-1 1h-4a1 1 0 0 1-1-1H2v-2h7a1 1 0 0 1 1-1h1v-2H4a1 1 0 0 1-1-1v-4a1 1 0 0 1 1-1h16a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1h-7v2M4 3h16a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1m5 4h1V5H9v2m0 8h1v-2H9v2M5 5v2h2V5H5m0 8v2h2v-2H5Z"></path></svg></span> Środowiska KSeF<a class="headerlink" href="#srodowiska-ksef" title="Permanent link">¶</a></h2>
@@ -2995,7 +2996,7 @@
 <li><a href="test-profile/">Jak skonfigurować profil dla środowiska testowego KSeF</a></li>
 <li><a href="accounts/">Jak zarządzać rachunkami i numerami NIP</a></li>
 <li><a href="purchases/">Dokumenty zakupowe</a></li>
-<li><a href="expenses/">Wydatki (przed 4.0.0)</a></li>
+<li><a href="expenses/">Wydatki (archiwum, przed 4.0.0)</a></li>
 </ul></div>
 
 
@@ -3019,7 +3020,7 @@
     <span class="md-icon" title="Ostatnia aktualizacja">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1-2.1-2M12.5 7v5.2l4 2.4-1 1L11 13V7h1.5M11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2v1.8Z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="5 grudnia 2026 14:54:34 UTC">5 grudnia 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="5 grudnia 2026 15:57:43 UTC">5 grudnia 2026</span>
   </span>
 
     
