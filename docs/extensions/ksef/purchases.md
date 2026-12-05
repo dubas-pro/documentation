@@ -189,7 +189,7 @@ The following data is copied from the expense: assigned user, teams, description
 !!! warning "Paid expenses"
     Expenses never had payments, so a bill moved with status **Paid** has no allocations. If you want correct supplier balances, register the payments and allocate them to the bills.
 
-When an expense cannot be moved, it is marked with **Move to Bills Failed** and the reason is written to the log. Fix the expense and run [`migrate-expenses-to-bills`](./console-commands.md#migrate-expenses-to-bills). The command tries failed expenses again and moves the remaining ones. Running it again is safe: expenses that were already moved are skipped. At the end the command (and the background job) also synchronizes statuses: a moved bill or credit that is still **Draft** or **Issued** gets the status that follows from its expense, e.g. **Paid** or **Rejected**.
+When an expense cannot be moved, it is marked with **Move to Bills Failed** and the reason is written to the log. Fix the expense and run [`migrate-expenses-to-bills`](./console-commands.md#migrate-expenses-to-bills). The command tries failed expenses again and moves the remaining ones. Running it again is safe: expenses that were already moved are skipped. At the end the command (and the background job) also recalculates manually entered expenses whose total in the bill differs from the expense (items are created again with the correct VAT rate, only when the bill has no allocations), and synchronizes statuses: a moved bill or credit that is still **Draft** or **Issued** gets the status that follows from its expense, e.g. **Paid** or **Rejected**.
 
 ## Related articles
 
