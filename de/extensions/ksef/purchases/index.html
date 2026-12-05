@@ -3180,13 +3180,13 @@
 </tr>
 </tbody>
 </table>
-<p>Placeholders: <code>{ksefNumber}</code>, <code>{invoiceNumber}</code> (supplier invoice number), <code>{number}</code> (internal bill number), <code>{name}</code>, <code>{supplier}</code>, <code>{date}</code>, <code>{dueDate}</code>, <code>{amount}</code>. In the collective template: <code>{collectiveIdentifier}</code>, <code>{supplier}</code>, <code>{count}</code>, <code>{invoiceNumbers}</code>, <code>{amount}</code>.</p>
+<p>Placeholders: <code>{ksefNumber}</code>, <code>{invoiceNumber}</code> (supplier invoice number), <code>{number}</code> (internal bill number, or the payment number when the title is created from a payment), <code>{name}</code>, <code>{supplier}</code>, <code>{date}</code>, <code>{dueDate}</code>, <code>{amount}</code>. In the collective template: <code>{collectiveIdentifier}</code>, <code>{number}</code> (payment number), <code>{supplier}</code>, <code>{count}</code>, <code>{invoiceNumbers}</code>, <code>{amount}</code>.</p>
 <p>Text in square brackets <code>[...]</code> is left out when a placeholder inside it is empty, so one template works for invoices with and without a KSeF number. The KSeF number and the collective identifier are always added to the title, even when the template does not contain them, and the title is shortened to 140 characters without cutting these numbers.</p>
 <h3 id="several-invoices-with-one-transfer">Several invoices with one transfer<a class="headerlink" href="#several-invoices-with-one-transfer" title="Permanent link">¶</a></h3>
 <p>A collective identifier covers at least two invoices from the same supplier. You can generate it in two ways:</p>
 <ul>
 <li><strong>from the list of supplier bills</strong> – select the bills and choose <strong>Pay with One Transfer (KSeF Collective Identifier)</strong> from the actions menu. You confirm before anything is sent to KSeF,</li>
-<li><strong>from a payment</strong> – create an outbound payment, allocate it to the bills and click <strong>Transfer Title</strong> on the payment. With one allocated bill you get its KSeF number, with several – a collective identifier. Clicking again for the same bills shows the same identifier.</li>
+<li><strong>from a payment</strong> – create an outbound payment, allocate it to the bills and click <strong>Transfer Title</strong> on the payment. With one allocated bill you get its KSeF number, with several – a collective identifier. You confirm before the identifier is created in KSeF. Clicking again for the same bills shows the same identifier right away, without asking.</li>
 </ul>
 <p>All bills must have a KSeF number, come from one supplier, belong to one KSeF profile and use the same currency. Drafts and canceled bills are rejected with an error.</p>
 <p>Generated identifiers are stored in <strong>KSeF Collective Identifiers</strong> with the supplier, amount and list of bills, and each bill shows a panel with its identifiers.</p>
@@ -3280,7 +3280,7 @@
     <span class="md-icon" title="Letztes Update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1-2.1-2M12.5 7v5.2l4 2.4-1 1L11 13V7h1.5M11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2v1.8Z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 5, 2026 15:57:43 UTC">December 5, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 5, 2026 16:19:42 UTC">December 5, 2026</span>
   </span>
 
     
