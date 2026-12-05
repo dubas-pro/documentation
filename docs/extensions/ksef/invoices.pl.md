@@ -97,8 +97,6 @@ Przejdź do menadżera layoutu i dodaj odpowiednie pola do widoku szczegółów:
 
 ## :material-format-list-bulleted: Dane pozycji wysyłane do KSeF
 
-![KSeF Items after correction](../../images/ksef/items-after-corrections.png "KSeF Items after correction")
-
 Oprócz nazwy, ilości i ceny każda pozycja faktury może zawierać dodatkowe dane. Część z nich jest wysyłana zawsze, gdy jest uzupełniona, a część tylko po włączeniu w profilu KSeF.
 
 | Dane | Gdzie je wpisać | Wysyłane do KSeF |

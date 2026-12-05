@@ -126,11 +126,11 @@ Tytuły przelewów ustawiasz w profilu KSeF, w sekcji **Tytuły przelewów**:
 
 | Szablon | Kiedy jest używany | Domyślnie |
 |---|---|---|
-| Tytuł przelewu – faktura | wydatek ma numer KSeF albo numer faktury (rodzaj kosztu Faktura) | `Rozliczenie faktury {invoiceNumber}[ - nr KSeF: {ksefNumber}]` |
-| Tytuł przelewu – inne dokumenty | pozostałe wydatki, np. ZUS, podatki, paragony | `{name}[ {number}]` |
-| Tytuł przelewu – kilka faktur | płatność za kilka faktur z identyfikatorem zbiorczym | `Rozliczenie faktur, IZ KSeF: {collectiveIdentifier}` |
+| Tytuł przelewu – faktura | wydatek ma numer KSeF albo numer faktury (rodzaj kosztu Faktura) | `Rozliczenie faktury {invoiceNumber}[ - nr KSeF: {ksefNumber}][ - płatność {paymentNumber}]` |
+| Tytuł przelewu – inne dokumenty | pozostałe wydatki, np. ZUS, podatki, paragony | `{name}[ {number}][ - płatność {paymentNumber}]` |
+| Tytuł przelewu – kilka faktur | płatność za kilka faktur z identyfikatorem zbiorczym | `Rozliczenie faktur, IZ KSeF: {collectiveIdentifier}[ - płatność {paymentNumber}]` |
 
-Dostępne zmienne: `{ksefNumber}` (numer KSeF), `{invoiceNumber}` (numer faktury dostawcy), `{number}` (wewnętrzny numer wydatku, a gdy tytuł tworzysz z płatności – numer płatności), `{name}` (nazwa), `{supplier}` (dostawca), `{date}`, `{dueDate}`, `{amount}`. W szablonie dla kilku faktur: `{collectiveIdentifier}`, `{number}` (numer płatności), `{supplier}`, `{count}`, `{invoiceNumbers}`, `{amount}`.
+Dostępne zmienne: `{ksefNumber}` (numer KSeF), `{invoiceNumber}` (numer faktury dostawcy), `{number}` (wewnętrzny numer wydatku), `{paymentNumber}` (numer płatności – wypełniany tylko, gdy tytuł tworzysz z płatności), `{name}` (nazwa), `{supplier}` (dostawca), `{date}`, `{dueDate}`, `{amount}`. W szablonie dla kilku faktur: `{collectiveIdentifier}`, `{paymentNumber}`, `{supplier}`, `{count}`, `{invoiceNumbers}`, `{amount}`.
 
 Tekst w nawiasach kwadratowych `[...]` jest pomijany, gdy zmienna w środku jest pusta. Dzięki temu jeden szablon działa dla faktur z numerem KSeF i bez niego. Numer KSeF i identyfikator zbiorczy są zawsze dodawane do tytułu, nawet jeśli szablon ich nie zawiera, a tytuł jest skracany do 140 znaków bez obcinania tych numerów.
 

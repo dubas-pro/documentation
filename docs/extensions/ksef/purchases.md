@@ -126,11 +126,11 @@ Transfer titles are set in the KSeF profile, section **Transfer Titles**:
 
 | Template | Used when | Default |
 |---|---|---|
-| Invoice Transfer Title | the bill has a KSeF number or an invoice number (cost type Invoice) | `Rozliczenie faktury {invoiceNumber}[ - nr KSeF: {ksefNumber}]` |
-| Other Document Transfer Title | other bills, e.g. social insurance, taxes, receipts | `{name}[ {number}]` |
-| Collective Transfer Title | one payment for several invoices with a collective identifier | `Rozliczenie faktur, IZ KSeF: {collectiveIdentifier}` |
+| Invoice Transfer Title | the bill has a KSeF number or an invoice number (cost type Invoice) | `Rozliczenie faktury {invoiceNumber}[ - nr KSeF: {ksefNumber}][ - płatność {paymentNumber}]` |
+| Other Document Transfer Title | other bills, e.g. social insurance, taxes, receipts | `{name}[ {number}][ - płatność {paymentNumber}]` |
+| Collective Transfer Title | one payment for several invoices with a collective identifier | `Rozliczenie faktur, IZ KSeF: {collectiveIdentifier}[ - płatność {paymentNumber}]` |
 
-Placeholders: `{ksefNumber}`, `{invoiceNumber}` (supplier invoice number), `{number}` (internal bill number, or the payment number when the title is created from a payment), `{name}`, `{supplier}`, `{date}`, `{dueDate}`, `{amount}`. In the collective template: `{collectiveIdentifier}`, `{number}` (payment number), `{supplier}`, `{count}`, `{invoiceNumbers}`, `{amount}`.
+Placeholders: `{ksefNumber}`, `{invoiceNumber}` (supplier invoice number), `{number}` (internal bill number), `{paymentNumber}` (payment number – filled only when the title is created from a payment), `{name}`, `{supplier}`, `{date}`, `{dueDate}`, `{amount}`. In the collective template: `{collectiveIdentifier}`, `{paymentNumber}`, `{supplier}`, `{count}`, `{invoiceNumbers}`, `{amount}`.
 
 Text in square brackets `[...]` is left out when a placeholder inside it is empty, so one template works for invoices with and without a KSeF number. The KSeF number and the collective identifier are always added to the title, even when the template does not contain them, and the title is shortened to 140 characters without cutting these numbers.
 

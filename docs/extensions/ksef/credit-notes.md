@@ -140,8 +140,6 @@ Each correction is independent and always refers to the original invoice. You ca
 
 ### :material-table-eye: Items after corrections
 
-![KSeF Items after correction](../../images/ksef/items-after-corrections.png "KSeF Items after correction")
-
 After a few corrections it is hard to tell how many units of each item and at what price are left. Open the invoice (or any of its credit notes or debit notes) and choose **Items After Corrections** from the dropdown next to the **Edit** button.
 
 The window shows every item of the invoice with:

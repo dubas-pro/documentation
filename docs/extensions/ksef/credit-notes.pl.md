@@ -140,8 +140,6 @@ Każda korekta jest niezależna i zawsze wskazuje fakturę pierwotną. Możesz w
 
 ### :material-table-eye: Pozycje po korektach
 
-![KSeF Items after correction](../../images/ksef/items-after-corrections.png "KSeF Items after correction")
-
 Po kilku korektach trudno się zorientować, ile sztuk każdej pozycji i po jakiej cenie zostało. Otwórz fakturę (albo dowolną jej korektę lub notę obciążeniową) i wybierz **Pozycje po korektach** z menu rozwijanego obok przycisku **Edytuj**.
 
 Okno pokazuje każdą pozycję faktury, a w niej:

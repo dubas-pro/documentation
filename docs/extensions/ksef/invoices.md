@@ -97,8 +97,6 @@ Go to Layout manager and add proper fields into the detail view:
 
 ## :material-format-list-bulleted: Item details sent to KSeF
 
-![KSeF Items after correction](../../images/ksef/items-after-corrections.png "KSeF Items after correction")
-
 Besides the name, quantity and price, each invoice item can carry additional details. Some are sent always when filled in, others only when enabled in the KSeF profile.
 
 | Detail | Where to enter it | Sent to KSeF |
