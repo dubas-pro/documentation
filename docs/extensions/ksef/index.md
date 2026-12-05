@@ -20,6 +20,7 @@ The Dubas KSeF Integration is a custom extension that enables seamless communica
     * Incoming invoices are stored as Sales Pack [Supplier Bills and Supplier Credits](./purchases.md) with payments, allocations and supplier balances.
     * Existing Expenses are [moved to Supplier Bills](./purchases.md#moving-expenses-to-supplier-bills) automatically after the upgrade.
     * [Cost types](./purchases.md#cost-types) for receipts, taxes and social insurance.
+    * [KSeF number in transfer titles](./purchases.md#ksef-number-in-the-transfer-title) and collective identifiers for paying several invoices.
     * [Finance dashlets](./finance-dashlets.md) with revenue, costs and open items.
 
 !!! info "What's new in 3.0.0"

@@ -17,9 +17,10 @@ Integracja Dubas KSeF to dedykowane rozszerzenie, które umożliwia płynną kom
     Skontaktuj się z nami [przez formularz](https://dubas.pro/form/contact), jeśli chcesz zamówić to rozszerzenie.
 
 !!! info "Co nowego w 4.0.0"
-    * Faktury zakupowe są zapisywane jako [rachunki i korekty rachunków](./purchases.md) z Sales Pack, z płatnościami, rozliczeniami i saldami dostawców.
-    * Istniejące Wydatki są [automatycznie przenoszone do rachunków](./purchases.md#przeniesienie-wydatkow-do-rachunkow) po aktualizacji.
+    * Faktury zakupowe są zapisywane jako [wydatki i korekty wydatków](./purchases.md) z Sales Pack, z płatnościami, rozliczeniami i saldami dostawców.
+    * Stare Wydatki są [automatycznie przenoszone do nowych wydatków](./purchases.md#przeniesienie-starych-wydatkow) po aktualizacji.
     * [Rodzaje kosztów](./purchases.md#rodzaje-kosztow) dla paragonów, podatków i ZUS.
+    * [Numer KSeF w tytule przelewu](./purchases.md#numer-ksef-w-tytule-przelewu) i identyfikatory zbiorcze do płatności za kilka faktur.
     * [Dashlety finansowe](./finance-dashlets.md) z przychodami, kosztami i otwartymi pozycjami.
 
 !!! info "Co nowego w 3.0.0"
@@ -39,7 +40,7 @@ Integracja Dubas KSeF to dedykowane rozszerzenie, które umożliwia płynną kom
 
 * **Pełne bezpieczeństwo danych:** Wszystkie Twoje dane pozostają bezpieczne w instancji EspoCRM. Komunikacja odbywa się bezpośrednio między Twoim CRM a systemem KSeF. Nasza integracja nie przekazuje danych finansowych ani danych klientów do podmiotów trzecich.
 * **Automatyczne pobieranie faktur:** Integracja automatycznie pobiera z KSeF faktury wystawione przez Twoich kontrahentów zgodnie z ustawionym harmonogramem i preferencjami.
-* **Dokumenty zakupowe:** Pobrane faktury są zapisywane jako rachunki i korekty rachunków z Sales Pack, gotowe do płatności i rozliczeń. Paragony, podatki i inne koszty możesz też wprowadzać ręcznie.
+* **Dokumenty zakupowe:** Pobrane faktury są zapisywane jako wydatki i korekty wydatków z Sales Pack, gotowe do płatności i rozliczeń. Paragony, podatki i inne koszty możesz też wprowadzać ręcznie.
 * **Ręczna synchronizacja:** W każdej chwili możesz ręcznie uruchomić pobieranie faktur z KSeF.
 * **Bezpośrednie wystawianie faktur:** Wysyłaj faktury i faktury korygujące wystawione w Sales Pack EspoCRM bezpośrednio do systemu KSeF.
 
@@ -49,7 +50,7 @@ Integracja Dubas KSeF to dedykowane rozszerzenie, które umożliwia płynną kom
 * :material-checkbox-marked-outline: Obsługa rachunków bankowych.
 * :material-checkbox-marked-outline: Obsługa wielu schematów KSeF.
 * :material-checkbox-marked-outline: Obsługa faktur korygujących.
-* :material-checkbox-marked-outline: Faktury zakupowe jako rachunki dostawców Sales Pack.
+* :material-checkbox-marked-outline: Faktury zakupowe jako wydatki (rachunki dostawców Sales Pack).
 * :material-checkbox-blank-outline: Obsługa korekt zwiększających (Debit Notes).
 * :material-checkbox-blank-outline: Korekty zbiorcze za okres.
 * :material-checkbox-marked-outline: Tryb offline24 z automatycznym dosyłaniem do KSeF (wymaga certyfikatu Offline).
@@ -88,7 +89,7 @@ Integracja Dubas KSeF to dedykowane rozszerzenie, które umożliwia płynną kom
 Domyślnie to zadanie automatycznie pobiera faktury przychodzące z KSeF co **5 minut** dla wszystkich aktywnych profili.
 
 !!! note "Codzienne sprawdzanie"
-    Zalecamy skonfigurowanie dodatkowego zaplanowanego zadania o nazwie **Daily Fetch Of Expenses From KSeF** (pobiera faktury zakupowe jako rachunki dostawców). Prawidłowy harmonogram to `0 0 * * *`, czyli o 00:00.
+    Zalecamy skonfigurowanie dodatkowego zaplanowanego zadania o nazwie **Daily Fetch Of Expenses From KSeF** (pobiera faktury zakupowe jako wydatki). Prawidłowy harmonogram to `0 0 * * *`, czyli o 00:00.
 
 ---
 
@@ -109,4 +110,4 @@ Domyślnie to zadanie automatycznie pobiera faktury przychodzące z KSeF co **5 
 * [Jak skonfigurować profil dla środowiska testowego KSeF](./test-profile.md)
 * [Jak zarządzać rachunkami i numerami NIP](./accounts.md)
 * [Dokumenty zakupowe](./purchases.md)
-* [Wydatki (przed 4.0.0)](./expenses.md)
+* [Wydatki (archiwum, przed 4.0.0)](./expenses.md)

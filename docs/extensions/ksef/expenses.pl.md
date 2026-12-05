@@ -1,7 +1,7 @@
-# Zarządzanie wydatkami
+# Wydatki (archiwum)
 
 !!! warning "Zastąpione w 4.0.0"
-    Od wersji 4.0.0 faktury zakupowe są zapisywane jako [rachunki i korekty rachunków](./purchases.md). Istniejące wydatki są [przenoszone automatycznie](./purchases.md#przeniesienie-wydatkow-do-rachunkow) i pozostają tylko do wglądu. Ta strona opisuje wersje sprzed 4.0.0.
+    Od wersji 4.0.0 faktury zakupowe są zapisywane jako [wydatki i korekty wydatków](./purchases.md). Istniejące wydatki są [przenoszone automatycznie](./purchases.md#przeniesienie-starych-wydatkow) i pozostają tylko do wglądu. Ta strona opisuje wersje sprzed 4.0.0.
 
 W ramach integracji z KSeF utworzono nową encję o nazwie `Expenses`. Wszystkie przychodzące faktury są pobierane i automatycznie dodawane do encji Expenses. Możesz też używać jej ręcznie do zarządzania dokumentami przychodzącymi, które nie są obsługiwane przez KSeF.
 
@@ -41,7 +41,7 @@ Możesz również wprowadzać wydatki ręcznie w EspoCRM.
 
 ### :material-file-download: Jak pobrać pojedynczą fakturę?
 
-1. Przejdź do encji **Wydatki**.
+1. Przejdź do encji **Wydatki (archiwum)**.
 2. Kliknij `Pobierz fakturę z KSeF`.
 3. Wpisz numer KSeF faktury.
 

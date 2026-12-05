@@ -2,7 +2,7 @@
 
 *Dostępne od wersji 4.0.0*
 
-Faktury zakupowe z KSeF są zapisywane jako **Rachunki dostawców** i **Korekty rachunków** z Sales Pack. Płatności, rozliczenia i salda dostawców działają od razu. Przed wersją 4.0.0 faktury zakupowe były zapisywane jako [Wydatki](./expenses.md). Po aktualizacji są automatycznie przenoszone do rachunków, zobacz [Przeniesienie wydatków do rachunków](#przeniesienie-wydatkow-do-rachunkow).
+Faktury zakupowe z KSeF są zapisywane jako **Wydatki** i **Korekty wydatków** z Sales Pack. Płatności, rozliczenia i salda dostawców działają od razu. Przed wersją 4.0.0 faktury zakupowe były zapisywane w starej encji [Wydatki (archiwum)](./expenses.md). Po aktualizacji są automatycznie przenoszone do nowych wydatków, zobacz [Przeniesienie starych wydatków](#przeniesienie-starych-wydatkow).
 
 ## :material-file-download: Jak zapisywane są dokumenty zakupowe
 
@@ -10,12 +10,12 @@ Każdy dokument pobrany z KSeF jest automatycznie przydzielany:
 
 | Dokument w KSeF | Rekord w EspoCRM |
 |---|---|
-| Faktura (VAT, zaliczkowa, rozliczeniowa, uproszczona) | Rachunek dostawcy |
-| Korekta zmniejszająca kwotę (zwrot, rabat) | Korekta rachunku |
-| Korekta zwiększająca kwotę | Rachunek dostawcy |
-| Korekta zerowa (np. zmiana adresu) | Rachunek dostawcy z kwotą zero |
+| Faktura (VAT, zaliczkowa, rozliczeniowa, uproszczona) | Wydatek |
+| Korekta zmniejszająca kwotę (zwrot, rabat) | Korekta wydatku |
+| Korekta zwiększająca kwotę | Wydatek |
+| Korekta zerowa (np. zmiana adresu) | Wydatek z kwotą zero |
 
-Korekta rachunku jest powiązana z korygowanym rachunkiem (pole **Rachunek**). Rachunek utworzony z korekty zwiększającej kwotę jest powiązany z korygowanym rachunkiem polem **Korygowany rachunek**. Jeśli korekta przyjdzie przed korygowaną fakturą, powiązanie zostanie dodane zaraz po pobraniu faktury.
+Korekta wydatku jest powiązana z korygowanym wydatkiem (pole **Wydatek**). Wydatek utworzony z korekty zwiększającej kwotę jest powiązany z korygowanym wydatkiem polem **Korygowany wydatek**. Jeśli korekta przyjdzie przed korygowaną fakturą, powiązanie zostanie dodane zaraz po pobraniu faktury.
 
 Każdy dokument otrzymuje:
 
@@ -28,7 +28,7 @@ Każdy dokument otrzymuje:
 - metodę płatności i termin płatności z faktury,
 - opisową nazwę, np. `FA Podstawowa FS/2026/11/0815` albo `Korekta in minus KOR/12/2026 (do FS/2026/11/0815)`.
 
-Wszystkie dane KSeF są widoczne w bocznym panelu **KSeF**. Przycisk **Podgląd KSeF** pokazuje dokument w takiej postaci, w jakiej jest zapisany w KSeF.
+Najważniejsze dane KSeF są w bocznym panelu **KSeF**. Dane płatności są w panelu **Płatność i dostawca**, a dane korekty w panelu **Korekta KSeF**, który pojawia się tylko przy korektach. Przycisk **Podgląd KSeF** pokazuje dokument w takiej postaci, w jakiej jest zapisany w KSeF.
 
 !!! info "Kontrola sum"
     Po imporcie sumy wyliczone przez Sales Pack są porównywane z sumami w pliku XML. Różnica (np. z powodu zaokrągleń po stronie dostawcy) jest zapisywana w logu. Źródłem prawnym zawsze jest plik XML.
@@ -50,7 +50,7 @@ Pobieranie jest przyrostowe. Każde uruchomienie zaczyna od momentu, w którym s
 - pominięte lub nieudane uruchomienie crona nie tworzy luk,
 - jedna błędna faktura nie zatrzymuje pozostałych. Jest pomijana i zapisywana w logu, a właściciel dostaje powiadomienie z numerem KSeF i przyczyną.
 
-Aby pobrać ręcznie, otwórz **Rachunki dostawców** i kliknij **Pobierz zbiorczo z KSeF**. Zakres dat w tym oknie dotyczy daty przyjęcia faktury w KSeF. Aby pobrać jeden dokument, użyj **Pobierz fakturę z KSeF** i podaj jej numer KSeF.
+Aby pobrać ręcznie, otwórz **Wydatki** i kliknij **Pobierz zbiorczo z KSeF**. Zakres dat w tym oknie dotyczy daty przyjęcia faktury w KSeF. Aby pobrać jeden dokument, użyj **Pobierz fakturę z KSeF** i podaj jej numer KSeF.
 
 !!!warning "Uwaga!"
     Nie pobieraj ręcznie zbyt często, bo możesz przekroczyć limity KSeF i zostać czasowo zablokowany.
@@ -65,85 +65,121 @@ Dostawcy są dopasowywani po numerze NIP:
 
 ## :material-content-duplicate: Ochrona przed duplikatami
 
-Przy zapisie rachunku EspoCRM ostrzega, jeśli istnieje już rachunek z tą samą **Referencją** od dostawcy z tym samym NIP-em.
+Przy zapisie wydatku EspoCRM ostrzega, jeśli istnieje już wydatek z tą samą **Referencją** od dostawcy z tym samym NIP-em.
 
-Jeśli faktura została wprowadzona ręcznie, a później przyjdzie z KSeF, duplikat nie powstanie. Integracja znajdzie rachunek po referencji (lub numerze faktury dostawcy) i NIP-ie dostawcy i uzupełni go o numer KSeF, plik XML, pozycje i rachunki bankowe. Nazwa, osoba przypisana, zespoły i dostawca pozostają bez zmian. Anulowane rachunki i rachunki, które mają już numer KSeF, nie są uzupełniane.
+Jeśli faktura została wprowadzona ręcznie, a później przyjdzie z KSeF, duplikat nie powstanie. Integracja znajdzie wydatek po referencji (lub numerze faktury dostawcy) i NIP-ie dostawcy i uzupełni go o numer KSeF, plik XML, pozycje i rachunki bankowe. Nazwa, osoba przypisana, zespoły i dostawca pozostają bez zmian. Anulowane wydatki i wydatki, które mają już numer KSeF, nie są uzupełniane.
 
 ## :material-form-textbox: Nazwa i numer
 
-W Sales Pack **Nazwa** rachunku dostawcy jest zawsze równa jego **Numerowi** i nie można jej edytować. To rozszerzenie zmienia oba ustawienia:
+W Sales Pack **Nazwa** rachunku dostawcy (wydatku) jest zawsze równa jego **Numerowi** i nie można jej edytować. To rozszerzenie zmienia oba ustawienia:
 
-- **Nazwa** jest edytowalna i nie jest już synchronizowana z **Numerem**. Dotyczy to rachunków, korekt rachunków i ich pozycji.
+- **Nazwa** jest edytowalna i nie jest już synchronizowana z **Numerem**. Dotyczy to wydatków, korekt wydatków i ich pozycji.
 - Dokumenty pobrane z KSeF dostają opisową nazwę (rodzaj dokumentu, numer faktury dostawcy, a w korektach numery korygowanych faktur).
 - Gdy zostawisz pustą **Nazwę**, zostanie uzupełniona **Referencją**, a gdy jej brak – **Numerem**.
 
 Skutki:
 
 - **Numer** (np. `B-00042`) nadal jest nadawany przez Sales Pack i pozostaje wewnętrznym numerem w rejestrze.
-- Zmiana **Numeru** nie zmienia już **Nazwy**. Istniejące rachunki zachowują obecne nazwy.
+- Zmiana **Numeru** nie zmienia już **Nazwy**. Istniejące wydatki zachowują obecne nazwy.
 - Listy, wyszukiwarka i powiązania pokazują nazwę, więc do wyszukiwania po numerze używaj kolumny lub filtra **Numer**.
 
 Nie musisz zmieniać tych pól w Menedżerze encji. Jeśli zrobiłeś to przed instalacją wersji 4.0.0, ustawienia są takie same i nie trzeba niczego cofać.
 
 ## :material-tag: Rodzaje kosztów
 
-Rachunki dostawców mają pole **Rodzaj kosztu**: Faktura, Paragon, Podatki, ZUS, Inne. Dokumenty pobrane z KSeF dostają rodzaj **Faktura**. Pozostałych rodzajów używaj dla dokumentów, które nie są fakturami, np. podatków czy składek ZUS:
+Wydatki mają pole **Rodzaj kosztu**: Faktura, Paragon, Podatki, ZUS, Inne. Dokumenty pobrane z KSeF dostają rodzaj **Faktura**. Pozostałych rodzajów używaj dla dokumentów, które nie są fakturami, np. podatków czy składek ZUS:
 
 1. Utwórz dostawcę, np. „Zakład Ubezpieczeń Społecznych” albo „Urząd Skarbowy”.
-2. Utwórz rachunek dostawcy z numerem deklaracji jako **Referencja** (np. `DRA 10/2026`) i wybierz rodzaj kosztu.
+2. Utwórz wydatek z numerem deklaracji jako **Referencja** (np. `DRA 10/2026`) i wybierz rodzaj kosztu.
 3. Użyj kodu podatkowego „poza VAT”, aby dokument nie wpływał na rozliczenie VAT.
-4. Opłać go jak każdy inny rachunek.
+4. Opłać go jak każdy inny wydatek.
 
 ## :material-cash-check: Płatności i rozliczenia
 
-Rachunki dostawców opłacasz płatnością wychodzącą rozliczoną z rachunkiem. Gdy rozliczenia pokryją całą kwotę, status zmienia się automatycznie:
+Wydatki opłacasz płatnością wychodzącą rozliczoną z wydatkiem. Gdy rozliczenia pokryją całą kwotę, status zmienia się automatycznie:
 
 | Dokument | W pełni rozliczony | Usunięte rozliczenie |
 |---|---|---|
-| Rachunek dostawcy | Opłacony | z powrotem Wystawiony |
-| Korekta rachunku | Rozliczona | z powrotem Wystawiona |
+| Wydatek | Opłacony | z powrotem Wystawiony |
+| Korekta wydatku | Rozliczona | z powrotem Wystawiona |
 
 Automatycznie zmieniane są tylko dokumenty ze statusem **Wystawiony**. Wersje robocze i anulowane dokumenty pozostają bez zmian.
 
-Korektę rachunku rozliczasz na jeden z dwóch sposobów:
+Korektę wydatku rozliczasz na jeden z dwóch sposobów:
 
-- **rachunek nie jest jeszcze opłacony** – rozlicz korektę z rachunkiem, a potem zapłać pozostałą kwotę,
-- **rachunek został już opłacony** – zarejestruj zwrot od dostawcy jako płatność przychodzącą i rozlicz go z korektą.
+- **wydatek nie jest jeszcze opłacony** – rozlicz korektę z wydatkiem, a potem zapłać pozostałą kwotę,
+- **wydatek został już opłacony** – zarejestruj zwrot od dostawcy jako płatność przychodzącą i rozlicz go z korektą.
 
-Pole **Data zapłaty** w panelu KSeF przechowuje datę zapłaty przeniesioną z wydatków. Dla nowych rachunków używaj płatności i rozliczeń.
+Pole **Data zapłaty** w panelu KSeF przechowuje datę zapłaty przeniesioną z wydatków. Dla nowych wydatków używaj płatności i rozliczeń.
+
+## :material-bank-transfer: Numer KSeF w tytule przelewu
+
+Od 1 stycznia 2027 r. przy zapłacie za fakturę wystawioną w KSeF między czynnymi podatnikami VAT trzeba podać w tytule przelewu jej numer KSeF. Przy zapłacie za kilka faktur jednym przelewem podaje się **identyfikator zbiorczy** wygenerowany w KSeF.
+
+### Jedna faktura
+
+Otwórz wydatek i kliknij **Tytuł przelewu**. Okno pokazuje numer KSeF i gotowy tytuł przelewu, każdy z przyciskiem kopiowania. Gdy faktura jest oznaczona do zapłaty w mechanizmie podzielonej płatności (pole **Podzielona płatność (MPP)**), okno pokazuje też gotowy komunikat przelewu MPP z kwotą VAT, NIP-em dostawcy i numerem KSeF.
+
+### Szablony tytułów
+
+Tytuły przelewów ustawiasz w profilu KSeF, w sekcji **Tytuły przelewów**:
+
+| Szablon | Kiedy jest używany | Domyślnie |
+|---|---|---|
+| Tytuł przelewu – faktura | wydatek ma numer KSeF albo numer faktury (rodzaj kosztu Faktura) | `Rozliczenie faktury {invoiceNumber}[ - nr KSeF: {ksefNumber}]` |
+| Tytuł przelewu – inne dokumenty | pozostałe wydatki, np. ZUS, podatki, paragony | `{name}[ {number}]` |
+| Tytuł przelewu – kilka faktur | płatność za kilka faktur z identyfikatorem zbiorczym | `Rozliczenie faktur, IZ KSeF: {collectiveIdentifier}` |
+
+Dostępne zmienne: `{ksefNumber}` (numer KSeF), `{invoiceNumber}` (numer faktury dostawcy), `{number}` (wewnętrzny numer wydatku), `{name}` (nazwa), `{supplier}` (dostawca), `{date}`, `{dueDate}`, `{amount}`. W szablonie dla kilku faktur: `{collectiveIdentifier}`, `{supplier}`, `{count}`, `{invoiceNumbers}`, `{amount}`.
+
+Tekst w nawiasach kwadratowych `[...]` jest pomijany, gdy zmienna w środku jest pusta. Dzięki temu jeden szablon działa dla faktur z numerem KSeF i bez niego. Numer KSeF i identyfikator zbiorczy są zawsze dodawane do tytułu, nawet jeśli szablon ich nie zawiera, a tytuł jest skracany do 140 znaków bez obcinania tych numerów.
+
+### Kilka faktur jednym przelewem
+
+Identyfikator zbiorczy obejmuje co najmniej dwie faktury od tego samego dostawcy. Możesz go wygenerować na dwa sposoby:
+
+- **z listy wydatków** – zaznacz wydatki i wybierz z menu akcji **Zapłać jednym przelewem (identyfikator zbiorczy KSeF)**. Przed wysłaniem do KSeF zobaczysz potwierdzenie,
+- **z płatności** – utwórz płatność wychodzącą, rozlicz ją z wydatkami i kliknij **Tytuł przelewu** na płatności. Przy jednym rozliczonym wydatku dostaniesz jego numer KSeF, przy kilku – identyfikator zbiorczy. Kolejne kliknięcie dla tych samych wydatków pokazuje ten sam identyfikator.
+
+Wszystkie wydatki muszą mieć numer KSeF, pochodzić od jednego dostawcy, należeć do jednego profilu KSeF i mieć tę samą walutę. Szkice i anulowane wydatki są pomijane z błędem.
+
+Wygenerowane identyfikatory są zapisywane w **Identyfikatory zbiorcze KSeF** razem z dostawcą, kwotą i listą wydatków, a na każdym wydatku widać panel z jego identyfikatorami.
+
+!!! note "Uprawnienia"
+    Aby generować identyfikatory zbiorcze, rola użytkownika musi mieć dostęp do **Identyfikatory zbiorcze KSeF** (co najmniej tworzenie i odczyt).
 
 ## :material-file-question: Faktury pro forma
 
-Pro forma nie jest fakturą i nie trafia do KSeF, więc nie wprowadzaj jej jako rachunku dostawcy:
+Pro forma nie jest fakturą i nie trafia do KSeF, więc nie wprowadzaj jej jako wydatku:
 
 - **otrzymana pro forma** – utwórz Zamówienie zakupu i dołącz PDF pro formy. Zarejestruj płatność do dostawcy bez rozliczenia, a rozlicz ją, gdy z KSeF przyjdzie właściwa faktura.
 - **wystawiona pro forma** – użyj Oferty lub Zamówienia z szablonem PDF pro formy. Po otrzymaniu płatności wystaw fakturę zaliczkową lub końcową i rozlicz z nią płatność.
 
-## :material-swap-horizontal: Przeniesienie wydatków do rachunków
+## :material-swap-horizontal: Przeniesienie starych wydatków
 
-Po instalacji wersji 4.0.0 wszystkie istniejące Wydatki są przenoszone do rachunków i korekt rachunków przez zadanie w tle **KSeF: move expenses to supplier bills**. Zadanie uruchamia się raz, działa partiami i wymaga działającego crona. Wydatki nie są usuwane. Pozostają do wglądu i wskazują nowy dokument w polu **Przeniesiono do**.
+Po instalacji wersji 4.0.0 wszystkie stare wydatki (encja **Wydatki (archiwum)**) są przenoszone do wydatków i korekt wydatków przez zadanie w tle **KSeF: move expenses to supplier bills**. Zadanie uruchamia się raz, działa partiami i wymaga działającego crona. Wydatki nie są usuwane. Pozostają do wglądu i wskazują nowy dokument w polu **Przeniesiono do**.
 
 | Wydatek | Wynik |
 |---|---|
 | Pobrany z KSeF (z plikiem XML) | Plik XML jest importowany ponownie, tak jak nowy dokument z KSeF. |
-| Wprowadzony ręcznie | Z pozycji wydatku tworzony jest rachunek dostawcy (lub korekta rachunku przy ujemnej kwocie). Gdy wydatek nie ma pozycji, tworzona jest jedna pozycja z kwotą wydatku. |
+| Wprowadzony ręcznie | Z pozycji starego wydatku tworzony jest nowy wydatek (lub korekta wydatku przy ujemnej kwocie). Gdy wydatek nie ma pozycji, tworzona jest jedna pozycja z kwotą wydatku. |
 
 Z wydatku kopiowane są: osoba przypisana, zespoły, opis, termin płatności, data zapłaty, plik (jako **Oryginalny dokument**) i załączniki. Typ wydatku staje się rodzajem kosztu (Zamówienie → Inne, Korekta → Faktura).
 
-| Status wydatku | Status rachunku |
+| Status starego wydatku | Status nowego wydatku |
 |---|---|
 | Szkic, Oczekuje, Weryfikacja | Wersja robocza (tylko wydatki ręczne, dokumenty z KSeF pozostają Wystawione) |
 | Zatwierdzono, Zaksięgowano | Wystawiony |
-| Opłacono | Opłacony (Rozliczona dla korekt rachunków) |
+| Opłacono | Opłacony (Rozliczona dla korekt wydatków) |
 | Odrzucono, Anulowano | Anulowany |
 
 !!! warning "Opłacone wydatki"
-    Wydatki nie miały płatności, więc rachunek przeniesiony ze statusem **Opłacony** nie ma rozliczeń. Jeśli potrzebujesz poprawnych sald dostawców, zarejestruj płatności i rozlicz je z rachunkami.
+    Wydatki nie miały płatności, więc wydatek przeniesiony ze statusem **Opłacony** nie ma rozliczeń. Jeśli potrzebujesz poprawnych sald dostawców, zarejestruj płatności i rozlicz je z wydatkami.
 
-Gdy wydatku nie da się przenieść, zostaje oznaczony polem **Błąd przeniesienia do rachunków**, a przyczyna trafia do logu. Popraw wydatek i uruchom [`migrate-expenses-to-bills`](./console-commands.md#migrate-expenses-to-bills). Polecenie ponawia nieudane wydatki i przenosi pozostałe. Ponowne uruchomienie jest bezpieczne: przeniesione wydatki są pomijane.
+Gdy wydatku nie da się przenieść, zostaje oznaczony polem **Błąd przeniesienia do nowych wydatków**, a przyczyna trafia do logu. Popraw wydatek i uruchom [`migrate-expenses-to-bills`](./console-commands.md#migrate-expenses-to-bills). Polecenie ponawia nieudane wydatki i przenosi pozostałe. Ponowne uruchomienie jest bezpieczne: przeniesione wydatki są pomijane.
 
 ## Powiązane artykuły
 
 * [Korekty w KSeF](./credit-notes.md)
-* [Wydatki](./expenses.md)
+* [Wydatki (archiwum)](./expenses.md)
 * [Dashlety finansowe](./finance-dashlets.md)

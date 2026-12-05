@@ -52,4 +52,4 @@ To zadanie pobiera faktury z pojedynczego, określonego profilu KSeF, umożliwia
 
 ### `MigrateExpensesToBills`
 
-*Od wersji 4.0.0.* Dodawane do kolejki raz po instalacji. Przenosi istniejące Wydatki do rachunków i korekt rachunków partiami i ponownie dodaje się do kolejki, dopóki wszystkie wydatki nie zostaną przeniesione. Nie wymaga własnego harmonogramu. Zobacz [Przeniesienie wydatków do rachunków](./purchases.md#przeniesienie-wydatkow-do-rachunkow).
+*Od wersji 4.0.0.* Dodawane do kolejki raz po instalacji. Przenosi stare Wydatki do wydatków i korekt wydatków partiami i ponownie dodaje się do kolejki, dopóki wszystkie wydatki nie zostaną przeniesione. Nie wymaga własnego harmonogramu. Zobacz [Przeniesienie starych wydatków](./purchases.md#przeniesienie-starych-wydatkow).

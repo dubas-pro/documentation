@@ -28,7 +28,7 @@ Each document gets:
 - payment method and due date from the invoice,
 - a descriptive name, e.g. `FA Podstawowa FS/2026/11/0815` or `Korekta in minus KOR/12/2026 (do FS/2026/11/0815)`.
 
-All KSeF data is shown in the **KSeF** side panel. Use the **KSeF Preview** button to see the document as it is stored in KSeF.
+The main KSeF data is shown in the **KSeF** side panel. Payment data is in the **Payment and Supplier** panel and correction data in the **KSeF Correction** panel, which appears only for corrections. Use the **KSeF Preview** button to see the document as it is stored in KSeF.
 
 !!! info "Totals check"
     After import the totals calculated by Sales Pack are compared with the totals in the XML file. A difference (e.g. caused by rounding on the supplier side) is written to the log. The XML file is always the legal source.
@@ -112,6 +112,42 @@ A Supplier Credit is settled in one of two ways:
 
 The **Payment Date** field in the KSeF panel stores the payment date moved from Expenses. For new bills use payments and allocations.
 
+## :material-bank-transfer: KSeF number in the transfer title
+
+From 1 January 2027, when you pay an invoice issued in KSeF between active VAT payers, the transfer title must contain its KSeF number. When you pay several invoices with one transfer, you give a **collective identifier** generated in KSeF instead.
+
+### One invoice
+
+Open the supplier bill and click **Transfer Title**. The window shows the KSeF number and a ready transfer title, each with a copy button. When the invoice is marked for the split payment mechanism (field **Split Payment (MPP)**), the window also shows a ready split payment message with the VAT amount, the supplier's tax ID and the KSeF number.
+
+### Title templates
+
+Transfer titles are set in the KSeF profile, section **Transfer Titles**:
+
+| Template | Used when | Default |
+|---|---|---|
+| Invoice Transfer Title | the bill has a KSeF number or an invoice number (cost type Invoice) | `Rozliczenie faktury {invoiceNumber}[ - nr KSeF: {ksefNumber}]` |
+| Other Document Transfer Title | other bills, e.g. social insurance, taxes, receipts | `{name}[ {number}]` |
+| Collective Transfer Title | one payment for several invoices with a collective identifier | `Rozliczenie faktur, IZ KSeF: {collectiveIdentifier}` |
+
+Placeholders: `{ksefNumber}`, `{invoiceNumber}` (supplier invoice number), `{number}` (internal bill number), `{name}`, `{supplier}`, `{date}`, `{dueDate}`, `{amount}`. In the collective template: `{collectiveIdentifier}`, `{supplier}`, `{count}`, `{invoiceNumbers}`, `{amount}`.
+
+Text in square brackets `[...]` is left out when a placeholder inside it is empty, so one template works for invoices with and without a KSeF number. The KSeF number and the collective identifier are always added to the title, even when the template does not contain them, and the title is shortened to 140 characters without cutting these numbers.
+
+### Several invoices with one transfer
+
+A collective identifier covers at least two invoices from the same supplier. You can generate it in two ways:
+
+- **from the list of supplier bills** – select the bills and choose **Pay with One Transfer (KSeF Collective Identifier)** from the actions menu. You confirm before anything is sent to KSeF,
+- **from a payment** – create an outbound payment, allocate it to the bills and click **Transfer Title** on the payment. With one allocated bill you get its KSeF number, with several – a collective identifier. Clicking again for the same bills shows the same identifier.
+
+All bills must have a KSeF number, come from one supplier, belong to one KSeF profile and use the same currency. Drafts and canceled bills are rejected with an error.
+
+Generated identifiers are stored in **KSeF Collective Identifiers** with the supplier, amount and list of bills, and each bill shows a panel with its identifiers.
+
+!!! note "Permissions"
+    To generate collective identifiers, the user's role needs access to **KSeF Collective Identifiers** (at least create and read).
+
 ## :material-file-question: Pro forma invoices
 
 A pro forma is not an invoice and is not sent to KSeF, so it should not be entered as a Supplier Bill:
@@ -145,5 +181,5 @@ When an expense cannot be moved, it is marked with **Move to Bills Failed** and 
 ## Related articles
 
 * [Credit notes in KSeF](./credit-notes.md)
-* [Expenses](./expenses.md)
+* [Expenses (archive)](./expenses.md)
 * [Finance dashlets](./finance-dashlets.md)

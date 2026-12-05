@@ -33,6 +33,7 @@ markdown_extensions:
 
 theme:
   name: material
+  custom_dir: overrides
   primary: indigo
   highlightjs: true
   logo: images/logo.png

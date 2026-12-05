@@ -1,4 +1,4 @@
-# Expenses Management
+# Expenses (Archive)
 
 !!! warning "Replaced in 4.0.0"
     Since version 4.0.0 incoming invoices are stored as [Supplier Bills and Supplier Credits](./purchases.md). Existing expenses are [moved automatically](./purchases.md#moving-expenses-to-supplier-bills) and stay available for reference only. This page describes versions before 4.0.0.

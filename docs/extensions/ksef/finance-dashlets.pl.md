@@ -9,7 +9,7 @@ Wszystkie kwoty są pokazywane w walucie bazowej EspoCRM. Dokumenty w innych wal
 Kafelki z najważniejszymi danymi za wybrany okres:
 
 * **Przychody** – faktury i noty obciążeniowe pomniejszone o faktury korygujące,
-* **Koszty** – rachunki dostawców pomniejszone o korekty rachunków,
+* **Koszty** – wydatki pomniejszone o korekty wydatków,
 * **Wynik** – przychody minus koszty, z marżą,
 * **VAT do zapłaty** albo **Nadwyżka VAT** – VAT należny minus VAT naliczony.
 
@@ -22,7 +22,7 @@ Każdy kafelek pokazuje zmianę względem poprzedniego okresu o tej samej długo
 | Kwoty | Netto albo brutto. |
 | Pokaż VAT | Pokazuje lub ukrywa kafelek VAT. |
 | Profil KSeF | Ogranicza dane do jednej firmy. Pozostaw puste, aby uwzględnić wszystkie. |
-| Tylko dokumenty zarejestrowane w KSeF | Liczy tylko faktury i korekty zarejestrowane w KSeF. Rachunki dostawców są liczone zawsze. |
+| Tylko dokumenty zarejestrowane w KSeF | Liczy tylko faktury i korekty zarejestrowane w KSeF. Wydatki są liczone zawsze. |
 
 !!! note
     Kafelek VAT to szacunek na podstawie dokumentów w EspoCRM. Nie zastępuje deklaracji VAT.
@@ -36,7 +36,7 @@ Miesięczny wykres słupkowy przychodów i kosztów za ostatnie 3, 6, 12 lub 24 
 Otwarte kwoty po obu stronach:
 
 * **Należności** – wystawione faktury, które nie są w pełni opłacone, na podstawie kwoty do zapłaty z płatności Sales Pack,
-* **Zobowiązania** – wystawione rachunki dostawców bez statusu **Opłacony**.
+* **Zobowiązania** – wystawione wydatki bez statusu **Opłacony**.
 
 Dla każdej strony widać łączną otwartą kwotę, kwotę po terminie i listę dokumentów najdłużej po terminie z odnośnikiem do każdego z nich. Liczbę dokumentów na liście ustawisz w opcjach – wartość 0 pokazuje tylko sumy.
 
@@ -46,8 +46,8 @@ Dla każdej strony widać łączną otwartą kwotę, kwotę po terminie i listę
 |---|---|---|
 | Faktury i noty obciążeniowe | Data wystawienia | Wersja robocza, Anulowana |
 | Faktury korygujące | Data wystawienia (odejmowane od przychodów) | Wersja robocza, Anulowana |
-| Rachunki dostawców | Data wystawienia | Wersja robocza, Anulowany |
-| Korekty rachunków | Data wystawienia (odejmowane od kosztów) | Wersja robocza, Anulowana |
-| Wydatki nieprzeniesione do rachunków | Data | Szkic, Odrzucono, Anulowano |
+| Wydatki | Data wystawienia | Wersja robocza, Anulowany |
+| Korekty wydatków | Data wystawienia (odejmowane od kosztów) | Wersja robocza, Anulowana |
+| Stare wydatki nieprzeniesione | Data | Szkic, Odrzucono, Anulowano |
 
-Wydatki [przeniesione do rachunków](./purchases.md#przeniesienie-wydatkow-do-rachunkow) są liczone raz, jako rachunki dostawców.
+Stare wydatki [przeniesione do nowych](./purchases.md#przeniesienie-starych-wydatkow) są liczone raz, jako nowe wydatki.
