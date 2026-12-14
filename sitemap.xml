@@ -737,6 +737,14 @@
         <xhtml:link rel="alternate" hreflang="pl" href="https://docs.dubas.pro/pl/mobile/records/"/>
     </url>
     <url>
+        <loc>https://docs.dubas.pro/mobile/screenshots/</loc>
+        <lastmod>2026-12-14</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://docs.dubas.pro/mobile/screenshots/"/>
+        <xhtml:link rel="alternate" hreflang="de" href="https://docs.dubas.pro/de/mobile/screenshots/"/>
+        <xhtml:link rel="alternate" hreflang="pl" href="https://docs.dubas.pro/pl/mobile/screenshots/"/>
+    </url>
+    <url>
         <loc>https://docs.dubas.pro/mobile/search/</loc>
         <lastmod>2026-12-14</lastmod>
         <changefreq>daily</changefreq>
@@ -1649,6 +1657,14 @@
         <xhtml:link rel="alternate" hreflang="en" href="https://docs.dubas.pro/mobile/records/"/>
     </url>
     <url>
+        <loc>https://docs.dubas.pro/pl/mobile/screenshots/</loc>
+        <lastmod>2026-12-14</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="pl" href="https://docs.dubas.pro/pl/mobile/screenshots/"/>
+        <xhtml:link rel="alternate" hreflang="de" href="https://docs.dubas.pro/de/mobile/screenshots/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://docs.dubas.pro/mobile/screenshots/"/>
+    </url>
+    <url>
         <loc>https://docs.dubas.pro/pl/mobile/search/</loc>
         <lastmod>2026-12-14</lastmod>
         <changefreq>daily</changefreq>
@@ -2559,6 +2575,14 @@
         <xhtml:link rel="alternate" hreflang="de" href="https://docs.dubas.pro/de/mobile/records/"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://docs.dubas.pro/mobile/records/"/>
         <xhtml:link rel="alternate" hreflang="pl" href="https://docs.dubas.pro/pl/mobile/records/"/>
+    </url>
+    <url>
+        <loc>https://docs.dubas.pro/de/mobile/screenshots/</loc>
+        <lastmod>2026-12-14</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="de" href="https://docs.dubas.pro/de/mobile/screenshots/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://docs.dubas.pro/mobile/screenshots/"/>
+        <xhtml:link rel="alternate" hreflang="pl" href="https://docs.dubas.pro/pl/mobile/screenshots/"/>
     </url>
     <url>
         <loc>https://docs.dubas.pro/de/mobile/search/</loc>
