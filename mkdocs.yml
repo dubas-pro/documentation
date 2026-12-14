@@ -164,6 +164,21 @@ nav:
       - Themes:
           - Light Theme: ./extensions/themes/light.md
           - Dark Theme: ./extensions/themes/dark.md
+  - Mobile App:
+      - Overview: mobile-app/index.md
+      - Demo: mobile-app/demo/
+      - Getting Started: mobile-app/getting-started.md
+      - Security: mobile-app/security.md
+      - Settings: mobile-app/settings.md
+      - Dashboards: mobile-app/dashboard.md
+      - Automations: mobile-app/automations.md
+      - Files: mobile-app/files.md
+      - Records: mobile-app/records.md
+      - Invoices and Orders: mobile-app/orders-invoices.md
+      - Push Notifications: mobile-app/notifications.md
+      - Offline Mode: mobile-app/offline.md
+      - Time Tracking: mobile-app/time-tracking.md
+
   - Videos:
       - Creating Email Templates: videos/how-to-create-email-template.md
       - Upgrading EspoCRM: videos/how-to-upgrade-espocrm.md

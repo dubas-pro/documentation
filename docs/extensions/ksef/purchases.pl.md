@@ -176,7 +176,7 @@ Po instalacji wersji 4.0.0 wszystkie stare wydatki (encja **Wydatki (archiwum)**
 | Pobrany z KSeF (z plikiem XML) | Plik XML jest importowany ponownie, tak jak nowy dokument z KSeF. |
 | Wprowadzony ręcznie | Z pozycji starego wydatku tworzony jest nowy wydatek (lub korekta wydatku przy ujemnej kwocie). Gdy wydatek nie ma pozycji, tworzona jest jedna pozycja z kwotą wydatku. |
 
-Z wydatku kopiowane są: osoba przypisana, zespoły, opis, termin płatności, data zapłaty, plik (jako **Oryginalny dokument**) i załączniki. Typ wydatku staje się rodzajem kosztu (Zamówienie → Inne, Korekta → Faktura).
+Numer faktury dostawcy ze starego wydatku trafia do pola **Referencja**. Gdy stary wydatek ma wewnętrzny numer (**ID wydatku**), staje się on **Numerem** nowego wydatku; w przeciwnym razie Sales Pack nadaje kolejny numer. Z wydatku kopiowane są: osoba przypisana, zespoły, opis, termin płatności, data zapłaty, plik (jako **Oryginalny dokument**) i załączniki. Typ wydatku staje się rodzajem kosztu (Zamówienie → Inne, Korekta → Faktura).
 
 | Status starego wydatku | Status nowego wydatku |
 |---|---|
@@ -189,7 +189,7 @@ Z wydatku kopiowane są: osoba przypisana, zespoły, opis, termin płatności, d
 !!! warning "Opłacone wydatki"
     Wydatki nie miały płatności, więc wydatek przeniesiony ze statusem **Opłacony** nie ma rozliczeń. Jeśli potrzebujesz poprawnych sald dostawców, zarejestruj płatności i rozlicz je z wydatkami.
 
-Gdy wydatku nie da się przenieść, zostaje oznaczony polem **Błąd przeniesienia do nowych wydatków**, a przyczyna trafia do logu. Popraw wydatek i uruchom [`migrate-expenses-to-bills`](./console-commands.md#migrate-expenses-to-bills). Polecenie ponawia nieudane wydatki i przenosi pozostałe. Ponowne uruchomienie jest bezpieczne: przeniesione wydatki są pomijane. Na końcu polecenie (i zadanie w tle) przelicza też ręczne wydatki, których kwota po przeniesieniu różni się od starego wydatku (pozycje są tworzone ponownie z właściwą stawką VAT, tylko gdy dokument nie ma rozliczeń), i synchronizuje statusy: nowy wydatek lub korekta, która ma jeszcze status **Wersja robocza** albo **Wystawiony**, dostaje status wynikający ze starego wydatku, np. **Opłacony** albo **Odrzucony**.
+Gdy wydatku nie da się przenieść, zostaje oznaczony polem **Błąd przeniesienia do nowych wydatków**, a przyczyna trafia do logu. Popraw wydatek i uruchom [`migrate-expenses-to-bills`](./console-commands.md#migrate-expenses-to-bills). Polecenie ponawia nieudane wydatki i przenosi pozostałe. Ponowne uruchomienie jest bezpieczne: przeniesione wydatki są pomijane. Jeśli usuniesz wydatek lub korektę utworzone przez migrację, polecenie przeniesie stary wydatek ponownie. Na końcu polecenie (i zadanie w tle) przelicza też ręczne wydatki, których kwota po przeniesieniu różni się od starego wydatku (pozycje są tworzone ponownie z właściwą stawką VAT, tylko gdy dokument nie ma rozliczeń), i synchronizuje statusy: nowy wydatek lub korekta, która ma jeszcze status **Wersja robocza** albo **Wystawiony**, dostaje status wynikający ze starego wydatku, np. **Opłacony** albo **Odrzucony**.
 
 ## Powiązane artykuły
 

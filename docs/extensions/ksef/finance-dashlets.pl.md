@@ -29,7 +29,9 @@ Każdy kafelek pokazuje zmianę względem poprzedniego okresu o tej samej długo
 
 ## :material-chart-bar: Przychody i koszty
 
-Miesięczny wykres słupkowy przychodów i kosztów za ostatnie 3, 6, 12 lub 24 miesiące, z sumami i wynikiem za cały zakres pod wykresem. Najedź na miesiąc, aby zobaczyć dokładne kwoty.
+Miesięczny wykres przychodów i kosztów (obszarowy lub słupkowy) za ostatnie 3, 6, 12 lub 24 miesiące, z sumami i wynikiem za cały zakres pod wykresem. Najedź na miesiąc, aby zobaczyć dokładne kwoty.
+
+Etykiety nad wykresem obszarowym pokazują najwyższy miesiąc każdej serii. Gdy dwie etykiety by się nachodziły, niższa jest przesuwana pod swój punkt.
 
 ## :material-cash-clock: Należności i zobowiązania
 
@@ -41,6 +43,24 @@ Otwarte kwoty po obu stronach:
 Dla każdej strony widać łączną otwartą kwotę, kwotę po terminie i listę dokumentów najdłużej po terminie z odnośnikiem do każdego z nich. Liczbę dokumentów na liście ustawisz w opcjach – wartość 0 pokazuje tylko sumy.
 
 Opcja **Pokazywane dokumenty** decyduje, co trafia na listę: **Nieopłacone** (domyślnie, najdłużej po terminie na górze), **Tylko przeterminowane** albo **Wszystkie, także opłacone** (najpierw nieopłacone, potem opłacone z oznaczeniem). Sumy zawsze pokazują kwoty nieopłacone i przeterminowane.
+
+## :material-chart-timeline-variant: Trendy rok do roku
+
+Porównuje te same miesiące w 2–5 latach dla przychodów, kosztów albo wyniku i prognozuje resztę bieżącego roku:
+
+* **Od początku roku** – zamknięte miesiące tego roku w porównaniu z tymi samymi miesiącami zeszłego roku,
+* **Prognoza** – cały rok: zamknięte miesiące plus prognoza na pozostałe,
+* **Średnio na miesiąc** i tempo w porównaniu z zeszłym rokiem,
+* **Najlepszy miesiąc** tego roku.
+
+Bieżący rok to gruba linia, wcześniejsze lata są cieńsze, a prognoza jest przerywana. Najedź na miesiąc, aby porównać lata i zobaczyć zmianę rok do roku.
+
+!!! info "Jak liczona jest prognoza"
+    Każdy pozostały miesiąc = średnia z tego samego miesiąca w poprzednich latach × tegoroczne tempo (od początku roku w porównaniu z tymi samymi miesiącami zeszłego roku, w granicach 50–200%). Bez wcześniejszych lat brana jest średnia z ostatnich 3 miesięcy. Bieżący miesiąc nigdy nie jest prognozowany poniżej tego, co już zaksięgowano. To szacunek do planowania, nie wynik księgowy.
+
+## :material-cursor-default-click: Dokumenty za liczbami
+
+Kliknij kafelek albo miesiąc w dowolnym dashlecie finansowym, aby otworzyć listę dokumentów, z których pochodzi liczba – z kwotami netto, VAT i brutto oraz odnośnikiem do każdego dokumentu. Należności i zobowiązania pokazują też kwotę do zapłaty i termin. Lista uwzględnia opcje dashletu (profil KSeF, tylko KSeF) i Twoje uprawnienia i pokazuje do 500 dokumentów.
 
 ## Które dokumenty są liczone
 

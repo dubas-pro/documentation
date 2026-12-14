@@ -1,0 +1,38 @@
+# EspoCRM für Android
+
+![Dashboard](screenshots/01-dashboard.png){ align=right width=220 }
+
+Eine native Android-App für [EspoCRM](https://www.espocrm.com/). Sie melden sich mit Ihrem eigenen CRM-Konto an, und
+die App zeigt und bearbeitet Datensätze gemäß **Ihren CRM-Berechtigungen**. Was Sie sehen und ändern dürfen,
+entscheidet der Server, genau wie im Browser.
+
+!!! note
+    Die Screenshots in dieser Dokumentation stammen aus der englischen Oberfläche. Schaltflächen sind im Text mit den
+    deutschen Bezeichnungen der App angegeben.
+
+## Was die App kann
+
+| Bereich | Highlights |
+|---------|-----------|
+| [Erste Schritte](getting-started.de.md) | Anmeldung mit Passwort, 2FA und SSO, mehrere Konten, Kontoeinstellungen |
+| [Dashboard](dashboard.de.md) | Modulkacheln, Schnellaktionen, „+"-Schnellanlage, Verknüpfungen auf dem App-Symbol |
+| [Datensätze](records.de.md) | Listen, Filter, Massenaktionen, Detailansicht, Formulare, PDF, Lead-Konvertierung |
+| [Dateien und Dokumente](files.de.md) | Hochladen, Herunterladen, Dokumentenscanner, Teilen, Fotos |
+| [Benachrichtigungen](notifications.de.md) | Glocke, gruppierte Benachrichtigungen, Android-Benachrichtigungen |
+| [Suche und Scannen](search.de.md) | Globale Suche, Barcode- und QR-Scanner |
+| [Zeiterfassung](time-tracking.de.md) | Timer mit dem Time-Tracker-Modul |
+| [Aufträge und Rechnungen](orders-invoices.de.md) | Positionen und Steuerübersicht |
+| [Offline-Arbeit](offline.de.md) | Zwischenspeicher, wartende Änderungen, Vorabladen |
+| [Automatisierung](automation.de.md) | Anbindung an Tasker / MacroDroid |
+| [Sicherheit](security.de.md) | Verschlüsselung, App-Sperre, Datenschutz |
+| [Einstellungen](settings.de.md) | Alle Einstellungen |
+
+## Voraussetzungen
+
+- Android 8.0 oder neuer.
+- Ein über HTTPS erreichbarer EspoCRM-Server.
+- Google Play Services für den Barcode- und den Dokumentenscanner (die App braucht keine Kameraberechtigung).
+
+!!! note
+    Einige Funktionen hängen von Ihrer EspoCRM-Version, den Add-ons und Ihren Berechtigungen ab. Fehlt etwas hier
+    Beschriebenes, fragen Sie Ihren Administrator.

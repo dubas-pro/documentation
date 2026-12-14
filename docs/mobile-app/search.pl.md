@@ -1,0 +1,18 @@
+# Wyszukiwanie i skanowanie
+
+## Wyszukiwarka globalna
+
+![Wyszukiwanie](screenshots/09-search.png){ align=right width=220 }
+
+Lupa na każdym górnym pasku otwiera wyszukiwanie we wszystkich modułach, które możesz czytać. Wyniki pojawiają się z
+opóźnieniem podczas pisania i pokazują ikonę oraz nazwę modułu. Dotknij wyniku, aby otworzyć rekord.
+
+## Skaner kodów kreskowych i QR
+
+Przycisk skanera w polu wyszukiwania (lub akcja **Skanuj kod**) otwiera skaner kodów Google. Zeskanowana wartość jest
+wyszukiwana od razu.
+
+- Wymaga usług Google Play, ale nie uprawnienia do aparatu dla aplikacji.
+- **Ustawienia → Dane → Szukaj fragmentu zeskanowanego kodu**: gdy włączone, wartość jest wyszukiwana jako `%wartość%`,
+  czyli może być dowolną częścią tekstu. Gdy wyłączone, dopasowanie jest od początku, tak jak domyślnie robi filtr
+  tekstowy EspoCRM.
