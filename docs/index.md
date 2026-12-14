@@ -6,6 +6,10 @@ To get started with EspoCRM, please refer to the [official EspoCRM website](http
 
 ---
 
+!!! tip "Mobile application for EspoCRM"
+    Explore our [mobile application for EspoCRM](./mobile/index.md), and view the [online demo](./mobile/demo/) in HTML.
+
+
 ### Premium Extensions
 
 The following extensions are available for purchase at [DevCRM Marketplace](https://dubas.pro/link/marketplace).

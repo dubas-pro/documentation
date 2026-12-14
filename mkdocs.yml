@@ -165,19 +165,20 @@ nav:
           - Light Theme: ./extensions/themes/light.md
           - Dark Theme: ./extensions/themes/dark.md
   - Mobile App:
-      - Overview: mobile-app/index.md
-      - Demo: mobile-app/demo/
-      - Getting Started: mobile-app/getting-started.md
-      - Security: mobile-app/security.md
-      - Settings: mobile-app/settings.md
-      - Dashboards: mobile-app/dashboard.md
-      - Automations: mobile-app/automations.md
-      - Files: mobile-app/files.md
-      - Records: mobile-app/records.md
-      - Invoices and Orders: mobile-app/orders-invoices.md
-      - Push Notifications: mobile-app/notifications.md
-      - Offline Mode: mobile-app/offline.md
-      - Time Tracking: mobile-app/time-tracking.md
+      - Overview: mobile/index.md
+      - Demo: mobile/demo/
+      - Screenshots: mobile/screenshots.md
+      - Getting Started: mobile/getting-started.md
+      - Security: mobile/security.md
+      - Settings: mobile/settings.md
+      - Dashboards: mobile/dashboard.md
+      - Automations: mobile/automations.md
+      - Files: mobile/files.md
+      - Records: mobile/records.md
+      - Invoices and Orders: mobile/orders-invoices.md
+      - Push Notifications: mobile/notifications.md
+      - Offline Mode: mobile/offline.md
+      - Time Tracking: mobile/time-tracking.md
 
   - Videos:
       - Creating Email Templates: videos/how-to-create-email-template.md
@@ -255,6 +256,16 @@ plugins:
             How to download documents: Jak pobrać dokumenty
             How to manage Accounts: Jak zarządzać kontami
             How to create test profile for KSeF: Jak utworzyć testowy profil dla KSeF
+            Getting Started: Erste Schritte
+            Security: Sicherheit
+            Dashboards: Dashboards
+            Automations: Automatisierungen
+            Files: Dateien
+            Records: Datensätze
+            Invoices and Orders: Rechnungen und Bestellungen
+            Push Notifications: Push-Benachrichtigungen
+            Offline Mode: Offline-Modus
+            Time Tracking: Zeiterfassung
 
         - locale: de
           name: Deutsch
@@ -301,6 +312,16 @@ plugins:
             How to buy our Extensions: So kaufen Sie unsere Erweiterungen
             License: Lizenz
             Versioning: Versionierung
+            Getting Started: Erste Schritte
+            Security: Sicherheit
+            Dashboards: Dashboards
+            Automations: Automatisierungen
+            Files: Dateien
+            Records: Datensätze
+            Invoices and Orders: Rechnungen und Bestellungen
+            Push Notifications: Push-Benachrichtigungen
+            Offline Mode: Offline-Modus
+            Time Tracking: Zeiterfassung
 
 
   - git-revision-date-localized:
