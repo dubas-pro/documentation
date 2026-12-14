@@ -657,6 +657,14 @@
         <xhtml:link rel="alternate" hreflang="pl" href="https://docs.dubas.pro/pl/mobile/"/>
     </url>
     <url>
+        <loc>https://docs.dubas.pro/mobile/accounts/</loc>
+        <lastmod>2026-12-14</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://docs.dubas.pro/mobile/accounts/"/>
+        <xhtml:link rel="alternate" hreflang="de" href="https://docs.dubas.pro/de/mobile/accounts/"/>
+        <xhtml:link rel="alternate" hreflang="pl" href="https://docs.dubas.pro/pl/mobile/accounts/"/>
+    </url>
+    <url>
         <loc>https://docs.dubas.pro/mobile/automation/</loc>
         <lastmod>2026-12-14</lastmod>
         <changefreq>daily</changefreq>
@@ -687,6 +695,14 @@
         <xhtml:link rel="alternate" hreflang="en" href="https://docs.dubas.pro/mobile/getting-started/"/>
         <xhtml:link rel="alternate" hreflang="de" href="https://docs.dubas.pro/de/mobile/getting-started/"/>
         <xhtml:link rel="alternate" hreflang="pl" href="https://docs.dubas.pro/pl/mobile/getting-started/"/>
+    </url>
+    <url>
+        <loc>https://docs.dubas.pro/mobile/languages/</loc>
+        <lastmod>2026-12-14</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://docs.dubas.pro/mobile/languages/"/>
+        <xhtml:link rel="alternate" hreflang="de" href="https://docs.dubas.pro/de/mobile/languages/"/>
+        <xhtml:link rel="alternate" hreflang="pl" href="https://docs.dubas.pro/pl/mobile/languages/"/>
     </url>
     <url>
         <loc>https://docs.dubas.pro/mobile/notifications/</loc>
@@ -1553,6 +1569,14 @@
         <xhtml:link rel="alternate" hreflang="en" href="https://docs.dubas.pro/mobile/"/>
     </url>
     <url>
+        <loc>https://docs.dubas.pro/pl/mobile/accounts/</loc>
+        <lastmod>2026-12-14</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="pl" href="https://docs.dubas.pro/pl/mobile/accounts/"/>
+        <xhtml:link rel="alternate" hreflang="de" href="https://docs.dubas.pro/de/mobile/accounts/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://docs.dubas.pro/mobile/accounts/"/>
+    </url>
+    <url>
         <loc>https://docs.dubas.pro/pl/mobile/automation/</loc>
         <lastmod>2026-12-14</lastmod>
         <changefreq>daily</changefreq>
@@ -1583,6 +1607,14 @@
         <xhtml:link rel="alternate" hreflang="pl" href="https://docs.dubas.pro/pl/mobile/getting-started/"/>
         <xhtml:link rel="alternate" hreflang="de" href="https://docs.dubas.pro/de/mobile/getting-started/"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://docs.dubas.pro/mobile/getting-started/"/>
+    </url>
+    <url>
+        <loc>https://docs.dubas.pro/pl/mobile/languages/</loc>
+        <lastmod>2026-12-14</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="pl" href="https://docs.dubas.pro/pl/mobile/languages/"/>
+        <xhtml:link rel="alternate" hreflang="de" href="https://docs.dubas.pro/de/mobile/languages/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://docs.dubas.pro/mobile/languages/"/>
     </url>
     <url>
         <loc>https://docs.dubas.pro/pl/mobile/notifications/</loc>
@@ -2449,6 +2481,14 @@
         <xhtml:link rel="alternate" hreflang="pl" href="https://docs.dubas.pro/pl/mobile/"/>
     </url>
     <url>
+        <loc>https://docs.dubas.pro/de/mobile/accounts/</loc>
+        <lastmod>2026-12-14</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="de" href="https://docs.dubas.pro/de/mobile/accounts/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://docs.dubas.pro/mobile/accounts/"/>
+        <xhtml:link rel="alternate" hreflang="pl" href="https://docs.dubas.pro/pl/mobile/accounts/"/>
+    </url>
+    <url>
         <loc>https://docs.dubas.pro/de/mobile/automation/</loc>
         <lastmod>2026-12-14</lastmod>
         <changefreq>daily</changefreq>
@@ -2479,6 +2519,14 @@
         <xhtml:link rel="alternate" hreflang="de" href="https://docs.dubas.pro/de/mobile/getting-started/"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://docs.dubas.pro/mobile/getting-started/"/>
         <xhtml:link rel="alternate" hreflang="pl" href="https://docs.dubas.pro/pl/mobile/getting-started/"/>
+    </url>
+    <url>
+        <loc>https://docs.dubas.pro/de/mobile/languages/</loc>
+        <lastmod>2026-12-14</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="de" href="https://docs.dubas.pro/de/mobile/languages/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://docs.dubas.pro/mobile/languages/"/>
+        <xhtml:link rel="alternate" hreflang="pl" href="https://docs.dubas.pro/pl/mobile/languages/"/>
     </url>
     <url>
         <loc>https://docs.dubas.pro/de/mobile/notifications/</loc>

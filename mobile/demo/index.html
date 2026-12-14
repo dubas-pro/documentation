@@ -149,9 +149,9 @@ body.dark .pill { filter: brightness(0.85); }
 .drawer hr { border: 0; border-top: 1px solid var(--outline); margin: 4px 0; }
 .drawer-item { display: flex; align-items: center; gap: 14px; margin: 2px 12px; padding: 0 16px; height: 56px; border-radius: 28px; color: var(--text); cursor: default; }
 .drawer-item svg { width: 24px; height: 24px; fill: currentColor; flex: none; }
-.drawer-item span { flex: 1; }
+.drawer-item .label { flex: 1; }
 .drawer-item.active { background: var(--primary-soft); }
-.drawer-item .badge { position: static; }
+.drawer-item .badge { position: static; flex: none; padding: 0 6px; }
 .drawer-item.account { height: 52px; }
 .drawer-item.account .avatar { width: 32px; height: 32px; font-size: 13px; }
 @keyframes slide { from { transform: translateX(-100%); } to { transform: none; } }
@@ -403,7 +403,7 @@ function renderDetail(entity, id) {
   const streamBlock = '<div class="panel"><h4 style="margin:12px 0 4px;font-weight:500">Stream</h4>' + (posts || '<div class="field"><span class="none">No posts yet</span></div>') +
     '<div class="composer"><input id="postText" placeholder="Write a post"><button class="btn" data-act="post" data-id="' + id + '">Post</button></div></div>';
   const menu = popup === 'record'
-    ? '<div class="scrim" data-act="close-popup"></div><div class="menu" style="top:64px;right:56px">' +
+    ? '<div class="scrim" data-act="close-popup"></div><div class="menu" style="top:52px;right:88px">' +
       '<button data-act="follow" data-id="' + id + '">' + (state.followed[id] ? 'Unfollow' : 'Follow') + '</button>' +
       '<button data-act="duplicate" data-entity="' + entity + '" data-id="' + id + '">Duplicate</button>' +
       '<button data-act="pdf">Print to PDF</button>' +
@@ -411,7 +411,7 @@ function renderDetail(entity, id) {
     : '';
   return topbar(r.name, { actions: [{ act: 'edit', icon: 'edit', label: 'Edit' }, { act: 'record-menu', icon: 'more', label: 'More' }] }) +
     '<div class="screen"><div class="tabs"><button class="' + (tab === 'details' ? 'active' : '') + '" data-act="tab" data-tab="details">Details</button><button class="' + (tab === 'stream' ? 'active' : '') + '" data-act="tab" data-tab="stream">Stream</button></div>' +
-    (tab === 'details' ? '<div class="h1">' + esc(r.name) + '</div>' + panels + side : streamBlock) + menu + '</div>';
+    (tab === 'details' ? '<div class="h1">' + esc(r.name) + '</div>' + panels + side : streamBlock) + '</div>' + menu;
 }
 
 function renderEdit(entity, id) {
@@ -468,11 +468,11 @@ function renderSettings() {
 
 function renderDrawer() {
   if (!drawer) return '';
-  const item = (iconName, label, extra) => '<div class="drawer-item' + (extra && extra.active ? ' active' : '') + '">' + icon(iconName) + '<span>' + label + '</span>' + ((extra && extra.badge) || '') + '</div>';
+  const item = (iconName, label, extra) => '<div class="drawer-item' + (extra && extra.active ? ' active' : '') + '">' + icon(iconName) + '<span class="label">' + label + '</span>' + ((extra && extra.badge) || '') + '</div>';
   const accounts = drawer.accounts
-    ? '<div class="drawer-item account"><div class="avatar" style="background:#7a5a00;color:#fff">NW</div><span>Northwind CRM (staging)</span></div>' +
-      '<div class="drawer-item account"><div class="avatar" style="background:#00696f;color:#fff">CS</div><span>Contoso partner portal</span></div>' +
-      '<div class="drawer-item account"><span>Add account</span></div><div class="drawer-item account"><span>Manage accounts</span></div><hr>'
+    ? '<div class="drawer-item account"><div class="avatar" style="background:#7a5a00;color:#fff">NW</div><span class="label">Northwind CRM (staging)</span></div>' +
+      '<div class="drawer-item account"><div class="avatar" style="background:#00696f;color:#fff">CS</div><span class="label">Contoso partner portal</span></div>' +
+      '<div class="drawer-item account"><span class="label">Add account</span></div><div class="drawer-item account"><span class="label">Manage accounts</span></div><hr>'
     : '';
   const count = unread();
   return '<div class="drawer-scrim" data-act="close-drawer"></div><div class="drawer">' +
