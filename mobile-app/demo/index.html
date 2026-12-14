@@ -139,6 +139,23 @@ body.dark .pill { filter: brightness(0.85); }
 .modal { position: absolute; inset: 0; background: rgba(0, 0, 0, 0.5); z-index: 40; display: grid; place-items: center; padding: 20px; }
 .modal .box { background: var(--surface); border-radius: 24px; padding: 20px; width: 100%; max-height: 80%; overflow-y: auto; }
 .modal h3 { margin: 0 0 12px; font-weight: 400; }
+.drawer-scrim { position: absolute; inset: 0; background: rgba(0, 0, 0, 0.45); z-index: 50; animation: fade 0.2s; }
+.drawer { position: absolute; top: 0; bottom: 0; left: 0; width: 82%; background: var(--surface); z-index: 51; border-radius: 0 24px 24px 0; overflow-y: auto; animation: slide 0.22s ease-out; }
+.drawer-head { display: flex; align-items: center; gap: 12px; padding: 28px 20px 16px; cursor: pointer; }
+.avatar { width: 44px; height: 44px; border-radius: 50%; background: var(--primary); color: var(--on-primary); display: grid; place-items: center; font-weight: 600; flex: none; }
+.drawer-head .who { flex: 1; min-width: 0; }
+.drawer-head .who b { display: block; font-weight: 500; }
+.drawer-head .who small { color: var(--muted); }
+.drawer hr { border: 0; border-top: 1px solid var(--outline); margin: 4px 0; }
+.drawer-item { display: flex; align-items: center; gap: 14px; margin: 2px 12px; padding: 0 16px; height: 56px; border-radius: 28px; color: var(--text); cursor: default; }
+.drawer-item svg { width: 24px; height: 24px; fill: currentColor; flex: none; }
+.drawer-item span { flex: 1; }
+.drawer-item.active { background: var(--primary-soft); }
+.drawer-item .badge { position: static; }
+.drawer-item.account { height: 52px; }
+.drawer-item.account .avatar { width: 32px; height: 32px; font-size: 13px; }
+@keyframes slide { from { transform: translateX(-100%); } to { transform: none; } }
+@keyframes fade { from { opacity: 0; } to { opacity: 1; } }
 .note { font-size: 12px; color: var(--muted); max-width: 380px; text-align: center; }
 </style>
 </head>
@@ -162,6 +179,10 @@ const ICONS = {
   more: 'M12 8a2 2 0 1 0 0-4 2 2 0 0 0 0 4zm0 2a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm0 6a2 2 0 1 0 0 4 2 2 0 0 0 0-4z',
   play: 'M8 5v14l11-7z',
   stop: 'M6 6h12v12H6z',
+  home: 'M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z',
+  mail: 'M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4-8 5-8-5V6l8 5 8-5z',
+  info: 'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 15h-2v-6h2zm0-8h-2V7h2z',
+  gear: 'M19.14 12.94a7.07 7.07 0 0 0 0-1.88l2.03-1.58a.5.5 0 0 0 .12-.64l-1.92-3.32a.5.5 0 0 0-.61-.22l-2.39.96a7 7 0 0 0-1.62-.94l-.36-2.54a.5.5 0 0 0-.5-.42h-3.84a.5.5 0 0 0-.5.42l-.36 2.54a7 7 0 0 0-1.62.94l-2.39-.96a.5.5 0 0 0-.61.22L2.71 8.84a.5.5 0 0 0 .12.64l2.03 1.58a7.07 7.07 0 0 0 0 1.88l-2.03 1.58a.5.5 0 0 0-.12.64l1.92 3.32a.5.5 0 0 0 .61.22l2.39-.96a7 7 0 0 0 1.62.94l.36 2.54a.5.5 0 0 0 .5.42h3.84a.5.5 0 0 0 .5-.42l.36-2.54a7 7 0 0 0 1.62-.94l2.39.96a.5.5 0 0 0 .61-.22l1.92-3.32a.5.5 0 0 0-.12-.64zM12 15.5A3.5 3.5 0 1 1 15.5 12 3.5 3.5 0 0 1 12 15.5z',
   check: 'M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z'
 };
 
@@ -229,6 +250,7 @@ let state = seed();
 let view = { name: 'dashboard' };
 let history = [];
 let popup = null;
+let drawer = null;
 let timerHandle = null;
 const app = document.getElementById('app');
 
@@ -444,6 +466,23 @@ function renderSettings() {
     '<h4 style="margin:20px 0 4px;font-weight:500;color:var(--primary)">Modules</h4>' + toggles + '</div>';
 }
 
+function renderDrawer() {
+  if (!drawer) return '';
+  const item = (iconName, label, extra) => '<div class="drawer-item' + (extra && extra.active ? ' active' : '') + '">' + icon(iconName) + '<span>' + label + '</span>' + ((extra && extra.badge) || '') + '</div>';
+  const accounts = drawer.accounts
+    ? '<div class="drawer-item account"><div class="avatar" style="background:#7a5a00;color:#fff">NW</div><span>Northwind CRM (staging)</span></div>' +
+      '<div class="drawer-item account"><div class="avatar" style="background:#00696f;color:#fff">CS</div><span>Contoso partner portal</span></div>' +
+      '<div class="drawer-item account"><span>Add account</span></div><div class="drawer-item account"><span>Manage accounts</span></div><hr>'
+    : '';
+  const count = unread();
+  return '<div class="drawer-scrim" data-act="close-drawer"></div><div class="drawer">' +
+    '<div class="drawer-head" data-act="drawer-accounts"><div class="avatar">AD</div><div class="who"><b>Admin</b><small>Northwind CRM</small></div><span>' + (drawer.accounts ? '&#9652;' : '&#9662;') + '</span></div>' +
+    accounts + '<hr>' +
+    item('home', 'Dashboard', { active: true }) +
+    item('bell', 'Notifications', { badge: count ? '<span class="badge">' + count + '</span>' : '' }) +
+    item('mail', 'Support') + item('info', 'About') + item('gear', 'Settings') + '</div>';
+}
+
 function renderModal() {
   if (!popup || typeof popup !== 'object') return '';
   if (popup.type === 'timer') {
@@ -470,7 +509,7 @@ function render() {
   }
   const focused = document.activeElement && document.activeElement.id;
   const caret = focused && document.activeElement.selectionStart;
-  app.innerHTML = html + renderModal() + '<div class="toast" id="toast"></div>';
+  app.innerHTML = html + renderModal() + renderDrawer() + '<div class="toast" id="toast"></div>';
   if (focused) {
     const el = document.getElementById(focused);
     if (el) {
@@ -520,7 +559,9 @@ app.addEventListener('click', e => {
   const d = target.dataset;
   switch (d.act) {
     case 'back': back(); break;
-    case 'drawer': toast('The menu lists your accounts and settings'); break;
+    case 'drawer': drawer = { accounts: false }; render(); break;
+    case 'close-drawer': drawer = null; render(); break;
+    case 'drawer-accounts': drawer.accounts = !drawer.accounts; render(); break;
     case 'search': go({ name: 'search', query: '' }); break;
     case 'notifications': go({ name: 'notifications' }); break;
     case 'settings': go({ name: 'settings' }); break;
@@ -634,6 +675,7 @@ document.getElementById('resetBtn').addEventListener('click', () => {
   view = { name: 'dashboard' };
   history = [];
   popup = null;
+  drawer = null;
   clearInterval(timerHandle);
   render();
 });
