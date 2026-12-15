@@ -10,7 +10,7 @@ The main screen lists categories; each opens its own screen.
 | **Accounts** | Add, switch, rename, color, default, sign out; per-account settings screen |
 | **Appearance** | Light / dark / system, Material You wallpaper colors, brand color (presets or `#RRGGBB`), dashboard layout, dashboard style (tiles / list), record counts |
 | **Language** | App and CRM language (also updates your EspoCRM preferences) |
-| **Notifications** | Android notifications on/off, hide content, per-account switches, test notification |
+| **Notifications** | Android notifications on/off, hide content, per-account switches, test notification; warnings when Android blocks them or the battery saver may pause background checks, and the time of the last check |
 | **Calendar** | Accounts and record types shown in the calendar, default view, optional phone calendar |
 | **Offline data** | The queue of waiting changes (retry / discard), prefetch options |
 | **Automation** | Per-account switch, account name and key for Tasker / MacroDroid |

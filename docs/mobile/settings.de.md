@@ -10,7 +10,7 @@ Der Hauptbildschirm listet Kategorien; jede öffnet einen eigenen Bildschirm.
 | **Konten** | Hinzufügen, wechseln, Name, Farbe, Standard, Abmelden; Kontoeinstellungen |
 | **Darstellung** | Hell / Dunkel / System, Hintergrundfarben (Material You), Markenfarbe (Vorgaben oder `#RRGGBB`), Dashboard-Layout, Dashboard-Stil (Kacheln / Liste), Datensatzzähler |
 | **Sprache** | App- und CRM-Sprache (ändert auch Ihre Einstellungen in EspoCRM) |
-| **Benachrichtigungen** | Android-Benachrichtigungen ein/aus, Inhalt ausblenden, Schalter pro Konto, Testbenachrichtigung |
+| **Benachrichtigungen** | Android-Benachrichtigungen ein/aus, Inhalt ausblenden, Schalter pro Konto, Testbenachrichtigung; Warnungen, wenn Android sie blockiert oder der Energiesparmodus Hintergrundprüfungen pausieren kann, und die Zeit der letzten Prüfung |
 | **Kalender** | Konten und Datensatztypen im Kalender, Standardansicht, optionaler Telefonkalender |
 | **Offline-Daten** | Warteschlange wartender Änderungen (wiederholen / verwerfen), Optionen zum Vorabladen |
 | **Automatisierung** | Schalter pro Konto, Kontoname und Schlüssel für Tasker / MacroDroid |
