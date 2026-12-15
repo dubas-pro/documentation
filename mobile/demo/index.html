@@ -17,6 +17,9 @@
   --outline: #c4c5d0;
   --danger: #ba1a1a;
   --shadow: 0 6px 24px rgba(20, 20, 40, 0.18);
+  --meeting: #3f5aa6;
+  --call: #00796b;
+  --task: #9a6a00;
 }
 body.dark {
   --bg: #121318;
@@ -30,6 +33,9 @@ body.dark {
   --outline: #44464f;
   --danger: #ffb4ab;
   --shadow: 0 6px 24px rgba(0, 0, 0, 0.6);
+  --meeting: #b5c4ff;
+  --call: #6fd8cd;
+  --task: #f0c05a;
 }
 * { box-sizing: border-box; }
 html, body { height: 100%; margin: 0; }
@@ -157,6 +163,35 @@ body.dark .pill { filter: brightness(0.85); }
 .drawer-item.account .avatar { width: 32px; height: 32px; font-size: 13px; }
 @keyframes slide { from { transform: translateX(-100%); } to { transform: none; } }
 @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+.chips { display: flex; gap: 8px; overflow-x: auto; padding: 4px 0 8px; }
+.chips .chip { white-space: nowrap; }
+.chip.on { background: var(--primary-soft); border-color: transparent; }
+.cal-head { display: flex; align-items: center; justify-content: space-between; padding: 4px 0; }
+.cal-head b { font-weight: 500; font-size: 18px; }
+.cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); text-align: center; gap: 2px; }
+.cal-grid .dow { font-size: 11px; color: var(--muted); padding: 4px 0; }
+.cal-day { height: 44px; border: 0; border-radius: 10px; background: transparent; color: var(--text); font: inherit; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; }
+.cal-day.out { color: var(--outline); }
+.cal-day.today { color: var(--primary); font-weight: 700; }
+.cal-day.sel { background: var(--primary-soft); }
+.dots { display: flex; gap: 3px; height: 6px; }
+.dot { width: 6px; height: 6px; border-radius: 50%; display: inline-block; }
+.dot.Meeting { background: var(--meeting); } .dot.Call { background: var(--call); } .dot.Task { background: var(--task); }
+.agenda-day { font-size: 13px; color: var(--muted); margin: 14px 0 2px; }
+.mail-row { display: flex; align-items: center; gap: 10px; padding: 12px 4px; border-bottom: 1px solid var(--outline); cursor: pointer; }
+.mail-row .main { flex: 1; min-width: 0; }
+.mail-row .main small, .mail-row .main b { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mail-row .main small { color: var(--muted); }
+.mail-row.unread .main b { font-weight: 700; }
+.star { border: 0; background: transparent; font-size: 22px; color: var(--outline); cursor: pointer; }
+.star.on { color: var(--primary); }
+.note-card { background: var(--card); border-radius: 16px; padding: 14px 16px; margin-bottom: 12px; }
+.note-card h4 { margin: 0 0 6px; font-weight: 500; }
+.note-card p { margin: 0; color: var(--muted); white-space: pre-line; }
+.check { display: flex; align-items: center; gap: 10px; padding: 6px 0; cursor: pointer; }
+.check .circle { width: 22px; height: 22px; border-radius: 50%; border: 2px solid var(--outline); display: grid; place-items: center; flex: none; font-size: 13px; color: var(--on-primary); }
+.check.done .circle { background: var(--primary); border-color: var(--primary); }
+.check.done span { text-decoration: line-through; color: var(--muted); }
 .note { font-size: 12px; color: #9a9ca8; max-width: 380px; text-align: center; }
 </style>
 </head>
@@ -185,6 +220,8 @@ const ICONS = {
   mail: 'M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4-8 5-8-5V6l8 5 8-5z',
   info: 'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 15h-2v-6h2zm0-8h-2V7h2z',
   gear: 'M19.14 12.94a7.07 7.07 0 0 0 0-1.88l2.03-1.58a.5.5 0 0 0 .12-.64l-1.92-3.32a.5.5 0 0 0-.61-.22l-2.39.96a7 7 0 0 0-1.62-.94l-.36-2.54a.5.5 0 0 0-.5-.42h-3.84a.5.5 0 0 0-.5.42l-.36 2.54a7 7 0 0 0-1.62.94l-2.39-.96a.5.5 0 0 0-.61.22L2.71 8.84a.5.5 0 0 0 .12.64l2.03 1.58a7.07 7.07 0 0 0 0 1.88l-2.03 1.58a.5.5 0 0 0-.12.64l1.92 3.32a.5.5 0 0 0 .61.22l2.39-.96a7 7 0 0 0 1.62.94l.36 2.54a.5.5 0 0 0 .5.42h3.84a.5.5 0 0 0 .5-.42l.36-2.54a7 7 0 0 0 1.62-.94l2.39.96a.5.5 0 0 0 .61-.22l1.92-3.32a.5.5 0 0 0-.12-.64zM12 15.5A3.5 3.5 0 1 1 15.5 12 3.5 3.5 0 0 1 12 15.5z',
+  calendar: 'M19 4h-1V2h-2v2H8V2H6v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 16H5V9h14zm0-13H5V6h14z',
+  note: 'M3 17.3V21h3.7L17.8 9.9l-3.7-3.7z',
   check: 'M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z'
 };
 
@@ -241,6 +278,25 @@ function seed() {
       { id: 1, text: 'Anna Nowak assigned you the task "Send revised quote to Northwind"', when: '10 min ago', read: false, target: ['Task', 't1'] },
       { id: 2, text: 'Tom Berger mentioned you in Solar monitoring pilot', when: '1 h ago', read: false, target: ['Opportunity', 'o2'] },
       { id: 3, text: 'Opportunity "Website relaunch" was marked Closed Won', when: 'Yesterday', read: true, target: ['Opportunity', 'o3'] }
+    ],
+    events: [
+      { id: 'm1', type: 'Meeting', title: 'Team planning', date: '2026-12-14', time: '09:00' },
+      { id: 'k1', type: 'Call', title: 'Call Fabrikam about the renewal', date: '2026-12-14', time: '16:30' },
+      { id: 'm2', type: 'Meeting', title: 'Quarterly review with Northwind', date: '2026-12-15', time: '10:00' },
+      { id: 'm3', type: 'Meeting', title: 'Solar pilot demo', date: '2026-12-18', time: '14:00' },
+      { id: 'k2', type: 'Call', title: 'Globex procurement follow-up', date: '2026-12-22', time: '11:30' }
+    ],
+    calTypes: { Meeting: true, Call: true, Task: true },
+    mails: [
+      { id: 'e1', from: 'Maria Kowalska', subject: 'Re: Fleet tracking rollout', body: 'Thanks for the revised proposal. We can sign next week if the support terms stay as discussed.', when: '10:12', folder: 'inbox', read: false, star: true },
+      { id: 'e2', from: 'Tom Berger', subject: 'Question about the pilot schedule', body: 'Could we move the kick-off to the first week of January?', when: 'Yesterday', folder: 'inbox', read: false, star: false },
+      { id: 'e3', from: 'Ana Ribeiro', subject: 'Invoice 2026-114', body: 'Please find the invoice attached. Payment is due in 14 days.', when: 'Mon', folder: 'inbox', read: true, star: false },
+      { id: 'e4', from: 'You', subject: 'Proposal for Contoso Energy', body: 'Hello Tom, attached is our proposal for the solar monitoring pilot.', when: 'Dec 10', folder: 'sent', read: true, star: false }
+    ],
+    mailFolder: 'inbox',
+    notes: [
+      { id: 'n1', title: 'Packing list for the client visit', items: [{ t: 'Printed proposals', d: true }, { t: 'Laptop charger', d: true }, { t: 'Demo tablet', d: false }, { t: 'Business cards', d: false }] },
+      { id: 'n2', title: 'Idea', text: 'Offer Contoso a yearly plan with a quarterly review.\nCheck the discount rules first.' }
     ],
     timer: null,
     createMenu: true,
@@ -468,9 +524,93 @@ function renderSettings() {
     '<h4 style="margin:20px 0 4px;font-weight:500;color:var(--primary)">Modules</h4>' + toggles + '</div>';
 }
 
+const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+
+function iso(y, m, d) { return y + '-' + String(m + 1).padStart(2, '0') + '-' + String(d).padStart(2, '0'); }
+
+function calEntries(date) {
+  const list = state.events.filter(e => e.date === date && state.calTypes[e.type])
+    .map(e => ({ type: e.type, title: e.title, time: e.time, open: null }));
+  if (state.calTypes.Task) {
+    state.records.Task.filter(t => t.due === date).forEach(t => list.push({ type: 'Task', title: t.name, time: 'Due', open: t.id }));
+  }
+  return list.sort((a, b) => a.time.localeCompare(b.time));
+}
+
+function calRow(e) {
+  const act = e.open ? ' data-act="open-record" data-entity="Task" data-id="' + e.open + '"' : ' data-act="open-event"';
+  return '<div class="row-item"' + act + '><span class="dot ' + e.type + '" style="width:12px;height:12px"></span><div class="main"><b>' + esc(e.title) + '</b><small>' + MODULE_TYPE[e.type] + ' · ' + esc(e.time) + '</small></div></div>';
+}
+
+const MODULE_TYPE = { Meeting: 'Meetings', Call: 'Calls', Task: 'Tasks' };
+
+function renderCalendar() {
+  const c = view.cal;
+  const first = new Date(c.y, c.m, 1);
+  const lead = first.getDay();
+  const days = new Date(c.y, c.m + 1, 0).getDate();
+  const cells = [];
+  for (let i = 0; i < lead; i++) cells.push(null);
+  for (let d = 1; d <= days; d++) cells.push(d);
+  const dow = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].map(x => '<div class="dow">' + x + '</div>').join('');
+  const grid = cells.map(d => {
+    if (!d) return '<div></div>';
+    const date = iso(c.y, c.m, d);
+    const dots = calEntries(date).map(e => e.type).filter((t, i, a) => a.indexOf(t) === i).slice(0, 3).map(t => '<span class="dot ' + t + '"></span>').join('');
+    const cls = 'cal-day' + (date === '2026-12-14' ? ' today' : '') + (date === c.sel ? ' sel' : '');
+    return '<button class="' + cls + '" data-act="cal-day" data-date="' + date + '">' + d + '<span class="dots">' + dots + '</span></button>';
+  }).join('');
+  const chips = '<div class="chips"><button class="chip' + (c.mode === 'month' ? ' on' : '') + '" data-act="cal-mode" data-mode="month">Month</button>' +
+    '<button class="chip' + (c.mode === 'agenda' ? ' on' : '') + '" data-act="cal-mode" data-mode="agenda">Agenda</button>' +
+    Object.keys(MODULE_TYPE).map(t => '<button class="chip' + (state.calTypes[t] ? ' on' : '') + '" data-act="cal-type" data-type="' + t + '">' + MODULE_TYPE[t] + '</button>').join('') + '</div>';
+  let body;
+  if (c.mode === 'month') {
+    const entries = calEntries(c.sel);
+    body = '<div class="cal-grid">' + dow + grid + '</div><div style="margin-top:12px">' + (entries.map(calRow).join('') || '<div class="empty" style="padding:30px 0">Nothing on this day</div>') + '</div>';
+  } else {
+    body = '';
+    for (let d = 1; d <= days; d++) {
+      const date = iso(c.y, c.m, d);
+      const entries = calEntries(date);
+      if (entries.length) body += '<div class="agenda-day">' + MONTHS[c.m] + ' ' + d + '</div>' + entries.map(calRow).join('');
+    }
+    body = body || '<div class="empty">Nothing this month</div>';
+  }
+  const create = popup === 'cal-create'
+    ? '<div class="scrim" data-act="close-popup"></div><div class="menu" style="bottom:84px;right:18px">' + ['Meeting', 'Call', 'Task'].map(t => '<button data-act="cal-new" data-type="' + t + '">' + t + '</button>').join('') + '</div>'
+    : '';
+  return topbar('Calendar', { root: true }) + '<div class="screen"><div class="cal-head"><button class="icon-btn" data-act="cal-prev" aria-label="Previous month">' + icon('back') + '</button><b>' + MONTHS[c.m] + ' ' + c.y +
+    '</b><button class="icon-btn" data-act="cal-next" aria-label="Next month" style="transform:scaleX(-1)">' + icon('back') + '</button></div>' + chips + body + '</div>' +
+    '<button class="fab" data-act="cal-create" aria-label="Add">+</button>' + create;
+}
+
+const FOLDERS = { inbox: 'Inbox', starred: 'Starred', sent: 'Sent', archive: 'Archive', trash: 'Trash' };
+
+function renderEmail() {
+  const f = state.mailFolder;
+  const rows = state.mails.filter(m => f === 'starred' ? m.star && m.folder !== 'trash' : m.folder === f).map(m =>
+    '<div class="mail-row' + (m.read ? '' : ' unread') + '" data-act="mail-open" data-id="' + m.id + '"><div class="main"><small>' + esc(m.from) + ' · ' + esc(m.when) + '</small><b>' + esc(m.subject) + '</b><small>' + esc(m.body) + '</small></div>' +
+    '<button class="star' + (m.star ? ' on' : '') + '" data-act="mail-star" data-id="' + m.id + '" aria-label="Star">&#9733;</button></div>').join('');
+  const chips = '<div class="chips">' + Object.keys(FOLDERS).map(k => '<button class="chip' + (k === f ? ' on' : '') + '" data-act="mail-folder" data-folder="' + k + '">' + FOLDERS[k] + '</button>').join('') + '</div>';
+  return topbar('E-mail', { root: true }) + '<div class="screen">' + chips + (rows || '<div class="empty">No messages</div>') + '</div>';
+}
+
+function renderNotes() {
+  const cards = state.notes.map(n => {
+    if (n.items) {
+      const done = n.items.filter(i => i.d).length;
+      return '<div class="note-card"><h4>' + esc(n.title) + '</h4><small style="color:var(--muted)">Done: ' + done + ' of ' + n.items.length + '</small>' +
+        n.items.map((i, idx) => '<div class="check' + (i.d ? ' done' : '') + '" data-act="note-check" data-id="' + n.id + '" data-i="' + idx + '"><span class="circle">' + (i.d ? '&#10003;' : '') + '</span><span>' + esc(i.t) + '</span></div>').join('') + '</div>';
+    }
+    return '<div class="note-card"><h4>' + esc(n.title) + '</h4><p>' + esc(n.text) + '</p></div>';
+  }).join('');
+  return topbar('Notes', { root: true }) + '<div class="screen"><div style="font-size:12px;color:var(--muted);margin-bottom:10px">Private notes, kept only on this device.</div>' + cards + '</div>' +
+    '<button class="fab" data-act="note-new" aria-label="New note">+</button>';
+}
+
 function renderDrawer() {
   if (!drawer) return '';
-  const item = (iconName, label, extra) => '<div class="drawer-item' + (extra && extra.active ? ' active' : '') + '">' + icon(iconName) + '<span class="label">' + label + '</span>' + ((extra && extra.badge) || '') + '</div>';
+  const item = (iconName, label, extra) => '<div class="drawer-item' + (extra && extra.active ? ' active' : '') + '"' + (extra && extra.to ? ' data-act="nav" data-to="' + extra.to + '"' : '') + '>' + icon(iconName) + '<span class="label">' + label + '</span>' + ((extra && extra.badge) || '') + '</div>';
   const accounts = drawer.accounts
     ? '<div class="drawer-item account"><div class="avatar" style="background:#7a5a00;color:#fff">NW</div><span class="label">Northwind CRM (staging)</span></div>' +
       '<div class="drawer-item account"><div class="avatar" style="background:#00696f;color:#fff">CS</div><span class="label">Contoso partner portal</span></div>' +
@@ -480,7 +620,10 @@ function renderDrawer() {
   return '<div class="drawer-scrim" data-act="close-drawer"></div><div class="drawer">' +
     '<div class="drawer-head" data-act="drawer-accounts"><div class="avatar">AD</div><div class="who"><b>Admin</b><small>Northwind CRM</small></div><span>' + (drawer.accounts ? '&#9652;' : '&#9662;') + '</span></div>' +
     accounts + '<hr>' +
-    item('home', 'Dashboard', { active: true }) +
+    item('home', 'Dashboard', { active: view.name === 'dashboard', to: 'dashboard' }) +
+    item('calendar', 'Calendar', { active: view.name === 'calendar', to: 'calendar' }) +
+    item('mail', 'E-mail', { active: view.name === 'email', to: 'email' }) +
+    item('note', 'Notes', { active: view.name === 'notes', to: 'notes' }) +
     item('bell', 'Notifications', { badge: count ? '<span class="badge">' + count + '</span>' : '' }) +
     item('mail', 'Support') + item('info', 'About') + item('gear', 'Settings') + '</div>';
 }
@@ -491,6 +634,13 @@ function renderModal() {
     const options = state.records.Task.concat(state.records.Opportunity).filter(r => r.name.toLowerCase().includes((popup.query || '').toLowerCase()));
     const rows = options.map(r => '<div class="row-item" data-act="start-timer" data-name="' + esc(r.name) + '"><div class="main"><b>' + esc(r.name) + '</b></div></div>').join('');
     return '<div class="modal"><div class="box"><h3>Start tracking time</h3><div class="search-box">' + icon('search') + '<input id="timerQuery" placeholder="Search" value="' + esc(popup.query || '') + '"></div>' + (rows || '<div class="empty">No results</div>') + '<div style="text-align:right;margin-top:8px"><button class="btn text" data-act="close-modal">Cancel</button></div></div></div>';
+  }
+  if (popup.type === 'mail') {
+    const m = state.mails.find(x => x.id === popup.id);
+    return '<div class="modal"><div class="box"><h3>' + esc(m.subject) + '</h3><p style="color:var(--muted)">' + esc(m.from) + ' · ' + esc(m.when) + '</p><p>' + esc(m.body) + '</p>' +
+      '<div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end"><button class="btn text" data-act="mail-star" data-id="' + m.id + '">' + (m.star ? 'Unstar' : 'Star') + '</button>' +
+      '<button class="btn text" data-act="mail-move" data-id="' + m.id + '" data-to="archive">Archive</button><button class="btn text" data-act="mail-move" data-id="' + m.id + '" data-to="trash">Trash</button>' +
+      '<button class="btn text" data-act="close-modal">Close</button></div></div></div>';
   }
   if (popup.type === 'info') {
     return '<div class="modal"><div class="box"><h3>' + esc(popup.title) + '</h3><p style="color:var(--muted)">' + esc(popup.text) + '</p><div style="text-align:right"><button class="btn text" data-act="close-modal">OK</button></div></div></div>';
@@ -507,6 +657,9 @@ function render() {
     case 'search': html = renderSearch(); break;
     case 'notifications': html = renderNotifications(); break;
     case 'settings': html = renderSettings(); break;
+    case 'calendar': html = renderCalendar(); break;
+    case 'email': html = renderEmail(); break;
+    case 'notes': html = renderNotes(); break;
     default: html = renderDashboard();
   }
   const focused = document.activeElement && document.activeElement.id;
@@ -663,6 +816,63 @@ app.addEventListener('click', e => {
       render();
       break;
     case 'close-modal': popup = null; render(); break;
+    case 'nav': {
+      drawer = null;
+      history = [];
+      view = d.to === 'calendar' ? { name: 'calendar', cal: { y: 2026, m: 11, sel: '2026-12-14', mode: 'month' } } : { name: d.to };
+      popup = null;
+      render();
+      break;
+    }
+    case 'cal-day': view.cal.sel = d.date; render(); break;
+    case 'cal-mode': view.cal.mode = d.mode; render(); break;
+    case 'cal-type': state.calTypes[d.type] = !state.calTypes[d.type]; render(); break;
+    case 'cal-prev': case 'cal-next': {
+      const c = view.cal;
+      const next = new Date(c.y, c.m + (d.act === 'cal-next' ? 1 : -1), 1);
+      c.y = next.getFullYear();
+      c.m = next.getMonth();
+      c.sel = iso(c.y, c.m, 1);
+      render();
+      break;
+    }
+    case 'cal-create': popup = popup === 'cal-create' ? null : 'cal-create'; render(); break;
+    case 'cal-new': {
+      const entity = d.type === 'Task' ? 'Task' : null;
+      popup = null;
+      if (entity) go({ name: 'edit', entity: 'Task', id: null });
+      else { render(); toast('The form for a ' + d.type.toLowerCase() + ' opens on the phone, set to ' + view.cal.sel); }
+      break;
+    }
+    case 'open-event': toast('The record opens on the phone'); break;
+    case 'mail-folder': state.mailFolder = d.folder; render(); break;
+    case 'mail-open': {
+      const m = state.mails.find(x => x.id === d.id);
+      m.read = true;
+      popup = { type: 'mail', id: d.id };
+      render();
+      break;
+    }
+    case 'mail-star': {
+      const m = state.mails.find(x => x.id === d.id);
+      m.star = !m.star;
+      render();
+      break;
+    }
+    case 'mail-move': {
+      state.mails.find(x => x.id === d.id).folder = d.to;
+      popup = null;
+      render();
+      toast(d.to === 'trash' ? 'Moved to Trash' : 'Archived');
+      break;
+    }
+    case 'note-check': {
+      const item = state.notes.find(n => n.id === d.id).items[Number(d.i)];
+      item.d = !item.d;
+      render();
+      break;
+    }
+    case 'note-new': toast('The editor opens on the phone: text or checklist'); break;
     default: break;
   }
 });
