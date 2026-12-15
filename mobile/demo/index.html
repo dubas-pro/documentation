@@ -200,6 +200,8 @@ body.dark .pill { filter: brightness(0.85); }
   <button id="themeBtn" type="button">Dark mode</button>
   <button id="resetBtn" type="button">Reset demo</button>
   <a href="../screenshots/" target="_blank" rel="noopener">Check real screenshots</a>
+  <a href="../" target="_blank" rel="noopener">Documentation</a>
+  <a href="https://dubas.pro/form/contact" target="_blank" rel="noopener">Contact</a>
 </div>
 <div class="phone" id="phone">
   <div class="status"><span id="clock">9:41</span><span>5G &nbsp;100%</span></div>
@@ -300,6 +302,11 @@ function seed() {
     ],
     timer: null,
     createMenu: true,
+    notifBlocked: true,
+    notifBattery: true,
+    notifHide: false,
+    calPhone: false,
+    calDedupe: true,
     followed: {}
   };
 }
@@ -524,6 +531,46 @@ function renderSettings() {
     '<h4 style="margin:20px 0 4px;font-weight:500;color:var(--primary)">Modules</h4>' + toggles + '</div>';
 }
 
+function switchRow(act, title, hint, on) {
+  return '<div class="row-item" data-act="' + act + '"><div class="main"><b>' + title + '</b><small>' + hint + '</small></div><input type="checkbox" ' + (on ? 'checked' : '') + ' style="pointer-events:none"></div>';
+}
+
+function renderPrefs() {
+  const row = (to, title, hint) => '<div class="row-item" data-act="go-prefs" data-to="' + to + '"><div class="main"><b>' + title + '</b><small>' + hint + '</small></div></div>';
+  return topbar('Settings', { root: true, noSearch: true }) + '<div class="screen">' +
+    row('prefs-notifications', 'Notifications', 'On') + row('prefs-calendar', 'Calendar', 'Phone calendar ' + (state.calPhone ? 'on' : 'off')) +
+    '<div class="row-item"><div class="main"><b>Accounts</b><small>Northwind CRM, Contoso partner portal</small></div></div>' +
+    '<div class="row-item"><div class="main"><b>Appearance</b><small>Follow the system</small></div></div>' +
+    '<div class="row-item"><div class="main"><b>Security</b><small>App lock off</small></div></div>' +
+    '<div class="row-item"><div class="main"><b>Data</b><small>Backup, offline, notes trash</small></div></div></div>';
+}
+
+function renderPrefsNotifications() {
+  const warn = (act, title, hint, color) => '<div class="row-item" data-act="' + act + '"><span style="color:' + color + ';font-size:22px">&#9888;</span><div class="main"><b>' + title + '</b><small>' + hint + '</small></div></div>';
+  return topbar('Notifications', { noSearch: true }) + '<div class="screen">' +
+    switchRow('noop', 'Android notifications', 'Check new EspoCRM notifications in the background (about every 15 minutes)', true) +
+    (state.notifBlocked ? warn('fix-blocked', 'Notifications are blocked', 'Android does not let the app show them. Tap to change it.', 'var(--danger, #b3261e)') : '') +
+    (state.notifBattery ? warn('fix-battery', 'Battery saver', 'The system may pause checks in the background. Tap and choose "Unrestricted" for this app.', 'var(--primary)') : '') +
+    '<div class="row-item"><div class="main"><b>Last background check</b><small>' + (state.notifBlocked ? 'Not yet (this runs about every 15 minutes)' : '12 minutes ago') + '</small></div></div>' +
+    switchRow('toggle-hide', 'Hide notification content', 'Show only a generic text, never a count or the account name', state.notifHide) +
+    '<div class="row-item" data-act="test-notif"><div class="main"><b>Send a test notification</b><small>Check that permission and channel work</small></div></div></div>';
+}
+
+function renderPrefsCalendar() {
+  return topbar('Calendar', { noSearch: true }) + '<div class="screen">' +
+    '<div class="row-item"><div class="main"><b>Accounts in the calendar</b><small>Northwind CRM: Meetings, Tasks</small></div></div>' +
+    '<div class="row-item"><div class="main"><b>Default view</b><small>Month</small></div></div>' +
+    switchRow('toggle-cal-phone', 'Phone calendar', 'Show events from the calendar app on this phone (read only, asks for permission)', state.calPhone) +
+    (state.calPhone ? switchRow('toggle-cal-dedupe', 'Hide duplicates', 'Hide a phone event that has the same title and start as a CRM entry', state.calDedupe) : '') + '</div>';
+}
+
+function renderSupport() {
+  return topbar('Support', { root: true, noSearch: true }) + '<div class="screen">' +
+    '<div class="note-card"><h4>Need help?</h4><p style="margin:0;color:var(--muted)">Read the documentation or write to us through the contact form.</p></div>' +
+    '<a class="row-item" href="../" target="_blank" rel="noopener" style="text-decoration:none;color:inherit"><div class="main"><b>Documentation</b><small>Guides for every part of the app</small></div></a>' +
+    '<a class="row-item" href="https://dubas.pro/form/contact" target="_blank" rel="noopener" style="text-decoration:none;color:inherit"><div class="main"><b>Contact</b><small>dubas.pro contact form</small></div></a></div>';
+}
+
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 
 function iso(y, m, d) { return y + '-' + String(m + 1).padStart(2, '0') + '-' + String(d).padStart(2, '0'); }
@@ -625,7 +672,7 @@ function renderDrawer() {
     item('mail', 'E-mail', { active: view.name === 'email', to: 'email' }) +
     item('note', 'Notes', { active: view.name === 'notes', to: 'notes' }) +
     item('bell', 'Notifications', { badge: count ? '<span class="badge">' + count + '</span>' : '' }) +
-    item('mail', 'Support') + item('info', 'About') + item('gear', 'Settings') + '</div>';
+    item('mail', 'Support', { active: view.name === 'support', to: 'support' }) + item('info', 'About') + item('gear', 'Settings', { active: String(view.name).startsWith('prefs'), to: 'prefs' }) + '</div>';
 }
 
 function renderModal() {
@@ -660,6 +707,10 @@ function render() {
     case 'calendar': html = renderCalendar(); break;
     case 'email': html = renderEmail(); break;
     case 'notes': html = renderNotes(); break;
+    case 'prefs': html = renderPrefs(); break;
+    case 'prefs-notifications': html = renderPrefsNotifications(); break;
+    case 'prefs-calendar': html = renderPrefsCalendar(); break;
+    case 'support': html = renderSupport(); break;
     default: html = renderDashboard();
   }
   const focused = document.activeElement && document.activeElement.id;
@@ -802,6 +853,14 @@ app.addEventListener('click', e => {
       render();
       break;
     }
+    case 'go-prefs': go({ name: d.to }); break;
+    case 'fix-blocked': state.notifBlocked = false; render(); break;
+    case 'fix-battery': state.notifBattery = false; render(); break;
+    case 'toggle-hide': state.notifHide = !state.notifHide; render(); break;
+    case 'toggle-cal-phone': state.calPhone = !state.calPhone; render(); break;
+    case 'toggle-cal-dedupe': state.calDedupe = !state.calDedupe; render(); break;
+    case 'test-notif': popup = { type: 'info', title: 'Test notification', text: state.notifBlocked ? 'Notifications are blocked in Android. Fix it first.' : 'A sample notification was sent.' }; render(); break;
+    case 'noop': break;
     case 'toggle-create-menu': state.createMenu = !state.createMenu; render(); break;
     case 'pick-timer': popup = { type: 'timer', query: '' }; render(); break;
     case 'start-timer':
