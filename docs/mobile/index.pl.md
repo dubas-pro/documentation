@@ -15,6 +15,10 @@ pokazuje i edytuje rekordy zgodnie z **Twoimi uprawnieniami w CRM**. O tym, co m
 | Obszar | Najważniejsze |
 |--------|---------------|
 | [Zrzuty ekranu](screenshots.md) | Wizualny przegląd aplikacji |
+| [Kalendarz](calendar.md) | Spotkania, połączenia i zadania z jednego lub kilku kont, opcjonalny kalendarz telefonu |
+| [E-mail](email.md) | Foldery, wyszukiwanie, gwiazdka, archiwum i kosz |
+| [Notatki lokalne](notes.md) | Prywatne notatki, listy kontrolne i zdjęcia tylko na urządzeniu |
+| [Kopia zapasowa](backup.md) | Zapis i przywracanie notatek, ustawień i kont |
 | [Pierwsze kroki](getting-started.md) | Logowanie hasłem, 2FA i SSO, wiele kont, ustawienia konta |
 | [Wiele kont](accounts.md) | Kilka instancji w jednej aplikacji, konto domyślne, dane osobno dla konta |
 | [Języki](languages.md) | Aplikacja mówi językiem Twojego EspoCRM, osobno dla konta |

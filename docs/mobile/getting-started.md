@@ -42,3 +42,7 @@ Settings → Accounts → tap an account:
 
 - A rejected token (401) signs the account out and returns to the login screen.
 - A missing permission (403) shows a "no permission" message instead of crashing.
+
+## Customer portal
+
+If your EspoCRM has a customer portal, enter its address (for example `company.com/portal/`) as the server and sign in with your portal user. You see what the portal shows you: the records and fields your portal role allows.

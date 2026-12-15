@@ -11,6 +11,10 @@ shows and edits records according to **your CRM permissions**. The server decide
 | Area | Highlights |
 |------|-----------|
 | [Screenshots](screenshots.md) | A visual tour of the app |
+| [Calendar](calendar.md) | Meetings, calls and tasks of one or several accounts, optional phone calendar |
+| [E-mail](email.md) | Folders, search, star, archive and trash |
+| [Local notes](notes.md) | Private notes, checklists and photos kept on the device |
+| [Backup](backup.md) | Save and restore notes, settings and accounts |
 | [Getting started](getting-started.md) | Password, 2FA and single sign-on login, several accounts, per-account settings |
 | [Multiple accounts](accounts.md) | Several instances in one app, default account, per-account data |
 | [Languages](languages.md) | The app speaks your EspoCRM language, per account |

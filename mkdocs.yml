@@ -174,11 +174,15 @@ nav:
       - Dashboards: mobile/dashboard.md
       - Automations: mobile/automations.md
       - Files: mobile/files.md
+      - Emails: mobile/email.md
+      - Calendar: mobile/calendar.md
       - Records: mobile/records.md
+      - Notes: mobile/notes.md
       - Invoices and Orders: mobile/orders-invoices.md
       - Push Notifications: mobile/notifications.md
       - Offline Mode: mobile/offline.md
       - Time Tracking: mobile/time-tracking.md
+      - Backups: mobile/backup.md
 
   - Videos:
       - Creating Email Templates: videos/how-to-create-email-template.md

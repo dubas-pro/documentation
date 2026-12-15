@@ -43,3 +43,7 @@ Ustawienia → Konta → dotknij konta:
 
 - Odrzucony token (401) wylogowuje konto i wraca do ekranu logowania.
 - Brak uprawnień (403) pokazuje komunikat „brak uprawnień" zamiast awarii.
+
+## Portal klienta
+
+Jeśli Twój EspoCRM ma portal klienta, wpisz jego adres (np. `firma.pl/portal/`) jako serwer i zaloguj się użytkownikiem portalowym. Zobaczysz to, co pokazuje portal: rekordy i pola dozwolone dla Twojej roli portalowej.

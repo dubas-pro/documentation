@@ -16,6 +16,10 @@ entscheidet der Server, genau wie im Browser.
 | Bereich | Highlights |
 |---------|-----------|
 | [Screenshots](screenshots.de.md) | Ein visueller Rundgang durch die App |
+| [Kalender](calendar.de.md) | Termine, Anrufe und Aufgaben eines oder mehrerer Konten, optionaler Telefonkalender |
+| [E-Mail](email.de.md) | Ordner, Suche, Stern, Archiv und Papierkorb |
+| [Lokale Notizen](notes.de.md) | Private Notizen, Checklisten und Fotos nur auf dem Gerät |
+| [Sicherung](backup.de.md) | Notizen, Einstellungen und Konten sichern und wiederherstellen |
 | [Erste Schritte](getting-started.de.md) | Anmeldung mit Passwort, 2FA und SSO, mehrere Konten, Kontoeinstellungen |
 | [Mehrere Konten](accounts.de.md) | Mehrere Instanzen in einer App, Standardkonto, Daten pro Konto |
 | [Sprachen](languages.de.md) | Die App spricht Ihre EspoCRM-Sprache, pro Konto |

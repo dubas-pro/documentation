@@ -44,3 +44,7 @@ Einstellungen → Konten → Konto antippen:
 
 - Ein abgelehntes Token (401) meldet das Konto ab und führt zur Anmeldung zurück.
 - Fehlende Berechtigungen (403) zeigen die Meldung „keine Berechtigung“ statt eines Absturzes.
+
+## Kundenportal
+
+Hat Ihr EspoCRM ein Kundenportal, geben Sie dessen Adresse (zum Beispiel `firma.de/portal/`) als Server ein und melden Sie sich mit Ihrem Portalbenutzer an. Sie sehen, was das Portal Ihnen zeigt: die Datensätze und Felder, die Ihre Portalrolle erlaubt.
