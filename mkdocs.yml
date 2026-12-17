@@ -17,13 +17,14 @@ markdown_extensions:
   - attr_list
   - def_list
   - mdx_truly_sane_lists
-  - meta
   - pymdownx.details
   - pymdownx.superfences
-  - pymdownx.tabbed
-  - codehilite:
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.highlight:
       guess_lang: false
       use_pygments: true
+  - pymdownx.inlinehilite
   - toc:
       permalink: true
       toc_depth: 4
@@ -34,13 +35,11 @@ markdown_extensions:
 theme:
   name: material
   custom_dir: overrides
-  primary: indigo
-  highlightjs: true
   logo: images/logo.png
   favicon: images/logo.png
   language: en
 
-# https://squidfunk.github.io/mkdocs-material/reference/icons-emojis/
+  # https://squidfunk.github.io/mkdocs-material/reference/icons-emojis/
   icon:
     repo: fontawesome/brands/github
 
@@ -197,9 +196,9 @@ nav:
 # https://pypi.org/project/mkdocs-exporter/
 
 plugins:
-  - material/search
+  - search
   - mkdocs-video
-#   https://pypi.org/project/mkdocs-llmstxt/
+  # https://pypi.org/project/mkdocs-llmstxt/
   - llmstxt:
       full_output: llms-full.txt
       markdown_description: dubas s.c. develops specialized plugins, integrations, and custom themes for EspoCRM. This documentation provides user guides, installation steps, configuration instructions, and technical specifications for both open-source tools and commercial extensions.
@@ -209,8 +208,6 @@ plugins:
         - llms/index.md: Main documentation page in Polish language
         Contact & Support:
         - llms/contact.md: Contact information
-        # - extensions/*.md
-#   - git-revision-date-localized
   - i18n:
       docs_structure: suffix
       fallback_to_default: true
