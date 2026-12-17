@@ -47,7 +47,7 @@ Die Dubas KSeF-Integration ist eine benutzerdefinierte Erweiterung, die eine nah
 
 ---
 
-## Wie beginnen?
+## :material-book-plus-multiple: Wie beginnen?
 
 1. Kaufen und installieren Sie die **[Sales-Pack-Erweiterung](https://dubas.pro/link/sp)**
 2. Installieren Sie die KSeF-Erweiterung
@@ -80,7 +80,7 @@ Standardmäßig lädt dieser Job für alle aktiven Profile alle **5 Minuten** au
 
 ---
 
-## Verwandte Artikel
+## :material-link-variant: Verwandte Artikel
 
 * [Rechnungsverwaltung](./invoices.md)
 * [Ausgabenverwaltung](./expenses.md)

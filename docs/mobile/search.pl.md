@@ -1,6 +1,6 @@
 # Wyszukiwanie i skanowanie
 
-## Wyszukiwarka globalna
+## :material-magnify: Wyszukiwarka globalna
 
 ![Wyszukiwanie](screenshots/09-search.png#only-light){ align=right width=220 }
 ![Wyszukiwanie](screenshots/dark/09-search.png#only-dark){ align=right width=220 }
@@ -8,7 +8,7 @@
 Lupa na każdym górnym pasku otwiera wyszukiwanie we wszystkich modułach, które możesz czytać. Wyniki pojawiają się z
 opóźnieniem podczas pisania i pokazują ikonę oraz nazwę modułu. Dotknij wyniku, aby otworzyć rekord.
 
-## Skaner kodów kreskowych i QR
+## :material-barcode-scan: Skaner kodów kreskowych i QR
 
 Przycisk skanera w polu wyszukiwania (lub akcja **Skanuj kod**) otwiera skaner kodów Google. Zeskanowana wartość jest
 wyszukiwana od razu.

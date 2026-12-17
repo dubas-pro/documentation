@@ -16,10 +16,10 @@ Passwort: **dubas**
   <iframe width="1280" height="400" src="https://www.youtube.com/embed/urG_ZcYL1Fk" frameborder="0" allowfullscreen></iframe>
 </div>
 
-## Time Tracker in benutzerdefinierten Entitäten
+## :material-clock-outline: Time Tracker in benutzerdefinierten Entitäten
 Wenn Sie Time Tracker in einer benutzerdefinierten Entität aktivieren möchten, gehen Sie bitte zu **Administration > Entity Manager > Time Sheet > Fields > Parent** und fügen Sie auch dort die benutzerdefinierte Entität zur Liste der erlaubten Entitäten hinzu.
 
 Aktualisieren Sie danach die Seite der Entität und nutzen Sie Time Tracker.
 
-## Unsere Pläne
+## :material-cart-outline: Unsere Pläne
 Sie können unsere aktuellen Pläne für diese Erweiterung auf [unserer Website](https://dubas.pro/link/time-tracker#issues) ansehen.

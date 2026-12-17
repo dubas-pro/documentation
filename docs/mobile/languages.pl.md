@@ -2,17 +2,17 @@
 
 Aplikacja nie ma własnego języka niezależnego od EspoCRM. Mówi językiem **Twojego użytkownika w CRM**: nazwy modułów, etykiety pól, wartości list, komunikaty i formaty pochodzą z Twojej instancji EspoCRM, dokładnie tak jak w przeglądarce.
 
-## Skąd pochodzi język
+## :material-translate: Skąd pochodzi język
 
 - Język jest odczytywany z preferencji użytkownika w EspoCRM. Jeśli użytkownik go nie ma, używany jest domyślny język instancji, a na końcu język wybrany na ekranie logowania.
 - Ponieważ tłumaczenia pochodzą z serwera, **widać też Twoje dostosowania**: zmienione nazwy modułów, własne pola i własne wartości list pojawiają się z etykietami, które zdefiniowałeś w EspoCRM.
 - Menu, okna dialogowe i przyciski samej aplikacji podążają za tym samym językiem. Nieliczne teksty tylko aplikacji, których EspoCRM nie dostarcza (np. w ustawieniach), są przetłumaczone na polski i angielski.
 
-## Różne języki dla różnych kont
+## :material-translate: Różne języki dla różnych kont
 
 Język należy do użytkownika CRM, więc każde konto może mieć własny. Możesz pracować po angielsku na instancji klienta, a po polsku na firmowej, a aplikacja przełącza cały interfejs razem z kontem. Tłumaczenia każdego języka są też trzymane w pamięci podręcznej, więc przełączanie jest szybkie.
 
-## Zmiana języka
+## :material-translate: Zmiana języka
 
 Ustawienia → Język → **Język aplikacji i CRM** pokazuje wszystkie języki dostępne w EspoCRM, każdy pod własną nazwą. Po wybraniu:
 
@@ -24,7 +24,7 @@ Ustawienia → Język → **Język aplikacji i CRM** pokazuje wszystkie języki 
 
 Na ekranie logowania możesz wybrać język jeszcze przed zalogowaniem. Po zalogowaniu przejmuje go język samego użytkownika.
 
-## Formaty
+## :material-file-export-outline: Formaty
 
 Daty, godziny, liczby, waluty, imiona i adresy podążają za Twoimi **preferencjami w EspoCRM** (format daty, format godziny, separatory dziesiętny i tysięcy, domyślna waluta), a nie za ustawieniami regionalnymi telefonu. Rekord wygląda tak samo w aplikacji i w przeglądarce.
 

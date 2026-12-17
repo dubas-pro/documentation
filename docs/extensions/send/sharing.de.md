@@ -9,14 +9,14 @@ Die Freigabeseite ist die Web-Schnittstelle, die beim Aufruf der **Public URL** 
 
 ---
 
-## Verhalten beim Dateidownload
+## :material-cogs: Verhalten beim Dateidownload
 
 1. **Einzelne Datei:** Bei nur einer Datei und deaktiviertem `forceListView` startet der Download sofort.
 2. **Mehrere Dateien / Listenansicht:** Bei mehreren Dateien erscheint die moderne Listenansicht.
 
 ---
 
-## Seitenelemente
+## :material-page-layout-body: Seitenelemente
 
 * **Kopfzeile & Metadaten:** Zeigt Absender, Erstellungsdatum, Dateianzahl und Gesamtgröße.
 * **Einleitungstext:** Zeigt globale Kopfzeilentexte oder Notizen an.
@@ -26,7 +26,7 @@ Die Freigabeseite ist die Web-Schnittstelle, die beim Aufruf der **Public URL** 
 
 ---
 
-## Zugriffsbeschränkungen und Datenschutz
+## :material-shield-lock-outline: Zugriffsbeschränkungen und Datenschutz
 
 Für geschützte Links (`Internal`, `Portal`, `Authenticated`):
 

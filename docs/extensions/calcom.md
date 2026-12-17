@@ -28,7 +28,7 @@ Password: **dubas** -->
   <iframe width="1280" height="400" src="https://www.youtube.com/embed/dt7-OB9e7Fk" frameborder="0" allowfullscreen></iframe>
 </div>
 
-## Installation
+## :material-view-grid-plus: Installation
 
 1. Login as an administrator.
 2. Go to Administration > Extensions.
@@ -37,7 +37,7 @@ Password: **dubas** -->
 
 For more information, check out the Official EspoCRM documentation on [Managing Extensions](https://docs.espocrm.com/administration/extensions/).
 
-## Setup
+## :material-tune: Setup
 
 1. Login as an administrator.
 2. Navigate to Administration.

@@ -74,7 +74,7 @@ The Dubas KSeF Integration is a custom extension that enables seamless communica
 
 ---
 
-## How to start?
+## :material-book-plus-multiple: How to start?
 
 1. Purchase and install **[Sales Pack extension](https://dubas.pro/link/sp)**
 2. Install KSeF extension
@@ -108,7 +108,7 @@ By default, this job will automatically download incoming invoices from KSeF eve
 
 ---
 
-## Related Articles
+## :material-link-variant: Related Articles
 
 * [Invoices management](./invoices.md)
 * [Credit notes in KSeF](./credit-notes.md)

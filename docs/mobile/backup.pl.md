@@ -2,7 +2,7 @@
 
 **Ustawienia → Kopia zapasowa** zapisuje wybrane dane aplikacji do pliku i pozwala je później przywrócić, np. na nowym telefonie.
 
-## Co można dołączyć
+## :material-paperclip: Co można dołączyć
 
 | Część | Zawartość |
 |-------|-----------|
@@ -15,11 +15,11 @@ Przy każdej kopii decydujesz, które części w niej będą.
 !!! note
     Kopia **nigdy nie zawiera haseł ani tokenów sesji** i nigdy nie zmienia ustawień bezpieczeństwa, takich jak blokada aplikacji. Po przywróceniu na nowym telefonie logujesz się na konta ponownie.
 
-## Hasło
+## :material-form-textbox-password: Hasło
 
 Plik można zabezpieczyć hasłem (co najmniej 8 znaków). Wtedy jest zaszyfrowany. **Hasła nie da się odzyskać**, więc przechowaj je bezpiecznie. Bez hasła plik to zwykły ZIP, który otworzysz na komputerze: notatki są czytelnymi plikami Markdown ze zdjęciami.
 
-## Przywracanie
+## :material-backup-restore: Przywracanie
 
 1. Wybierz plik kopii (i podaj hasło, jeśli je ma).
 2. Zaznacz, co przywrócić.

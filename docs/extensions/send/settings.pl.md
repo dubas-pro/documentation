@@ -13,7 +13,7 @@ Dostęp do konfiguracji modułu znajduje się w sekcji:
 
 ---
 
-## Opcje konfiguracji globalnej
+## :material-tune: Opcje konfiguracji globalnej
 
 ### General Settings
 * **Theme:** Wybór motywu graficznego dla stron publicznych udostępnień.

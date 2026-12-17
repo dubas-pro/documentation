@@ -197,7 +197,7 @@ Numer faktury dostawcy ze starego wydatku trafia do pola **Referencja**. Gdy sta
 
 Gdy wydatku nie da się przenieść, zostaje oznaczony polem **Błąd przeniesienia do nowych wydatków**, a przyczyna trafia do logu. Popraw wydatek i uruchom [`migrate-expenses-to-bills`](./console-commands.md#migrate-expenses-to-bills). Polecenie ponawia nieudane wydatki i przenosi pozostałe. Ponowne uruchomienie jest bezpieczne: przeniesione wydatki są pomijane. Jeśli usuniesz wydatek lub korektę utworzone przez migrację, polecenie przeniesie stary wydatek ponownie. Na końcu polecenie (i zadanie w tle) przelicza też ręczne wydatki, których kwota po przeniesieniu różni się od starego wydatku (pozycje są tworzone ponownie z właściwą stawką VAT, tylko gdy dokument nie ma rozliczeń), i synchronizuje statusy: nowy wydatek lub korekta, która ma jeszcze status **Wersja robocza** albo **Wystawiony**, dostaje status wynikający ze starego wydatku, np. **Opłacony** albo **Odrzucony**.
 
-## Powiązane artykuły
+## :material-link-variant: Powiązane artykuły
 
 * [Korekty w KSeF](./credit-notes.md)
 * [Wydatki (archiwum)](./expenses.md)

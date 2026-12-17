@@ -26,7 +26,7 @@ This repo is for comments only, but we do not give any warranty for the extensio
 5. Go to Entity Manager and choose target entity in which you want to generate UUID's;
 6. Create new field with type "DUBAS UUID", choose name of field and type of UUID
 
-## Examples
+## :material-lightbulb-outline: Examples
 1. We're using this field to create random string which will be unique in [SalesPack](https://www.espocrm.com/extensions/sales-pack/) extension. Thanks to that our customers can download invoices and we're sure that only authorized users have access to this data.
 2. We're using UUID's in our attachments extension. EntryPoint require not only token but also unique UUID and based on that information decide is user should have access to specific attachment.
 

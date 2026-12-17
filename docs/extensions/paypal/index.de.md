@@ -9,27 +9,27 @@ Die PayPal-Integration wurde ursprünglich für den internen Einsatz in unserem 
 
 ![PayPal](../../images/paypal.png)
 
-## Demo
+## :material-cube-scan: Demo
 
 Sie können einige Funktionen dieser Erweiterung in unserer öffentlichen Demo testen. Gehen Sie zu [demo.devcrm.it](https://demo.devcrm.it) und melden Sie sich an:
 
 - Username: **paypal**
 - Password: **dubas**
 
-## Requirements
+## :material-playlist-check: Requirements
 
 - EspoCRM in Version 6.0.0 oder höher.
 - PHP in Version 7.2 oder höher.
 - Öffentlich erreichbare EspoCRM-Instanz – sie wird benötigt, da PayPal Webhooks verwendet, um einige Informationen zu übertragen.
 - SalesPack-Erweiterung, wenn Sie PayPal-Rechnungen verwenden möchten.
 
-## Installation
+## :material-view-grid-plus: Installation
 
 1. Melden Sie sich in Ihrem EspoCRM an und gehen Sie zum Bereich Administration.
 2. Gehen Sie zum Bereich Extensions.
 3. Installieren Sie die Erweiterung, die Sie von uns erhalten haben.
 
-## Setup
+## :material-tune: Setup
 
 1. Gehen Sie zu **Administration > Integrations**.
 2. Wählen Sie die PayPal-Integration aus.

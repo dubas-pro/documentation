@@ -20,7 +20,7 @@ EspoCRM in version higher than 6.1.0.
 2. Open formula editor 
 3. Use one of formulas listed below.
 
-## Available formulas
+## :material-form-select: Available formulas
 ### dubasDate
 dubasDate formula let you modify date as you want. With this formula you can add and substract days, weeks, months and years.
 !!! warning ""

@@ -15,7 +15,7 @@ Sie erreichen die Einstellungen unter:
 
 ---
 
-## Option Übersicht
+## :material-tune: Option Übersicht
 
 ### Allgemeine Einstellungen
 * **Theme:** Auswahl des visuellen Themes für Freigabeseiten.

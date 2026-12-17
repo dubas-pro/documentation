@@ -3,7 +3,7 @@
 Everything is **metadata-driven**: the app reads EspoCRM's metadata, translations and layouts, so standard and
 custom modules and fields work without app changes.
 
-## Lists
+## :material-format-list-bulleted: Lists
 
 ![List](screenshots/05-list.png#only-light){ align=right width=220 }
 ![List](screenshots/dark/05-list.png#only-dark){ align=right width=220 }
@@ -25,7 +25,7 @@ Long-press a row to start selecting. Tick more rows, or use **select loaded** / 
 
 Mass actions need a connection and follow your permissions.
 
-## Detail view
+## :material-card-text-outline: Detail view
 
 ![Detail](screenshots/06-detail.png#only-light){ align=right width=220 }
 ![Detail](screenshots/dark/06-detail.png#only-dark){ align=right width=220 }
@@ -59,7 +59,7 @@ in-app viewer where you can save or share it.
 Leads show a **Convert** chip: choose Account, Contact and Opportunity and confirm. If EspoCRM reports similar
 records, you are asked whether to continue anyway.
 
-## Forms
+## :material-form-select: Forms
 
 ![Edit](screenshots/08-edit.png#only-light){ align=right width=220 }
 ![Edit](screenshots/dark/08-edit.png#only-dark){ align=right width=220 }

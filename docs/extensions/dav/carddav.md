@@ -5,7 +5,7 @@
 !!! important "Important"
     **Always use the full path** in your CardDAV client: `https://example.com/dav/server.php`
 
-## Setting-up for users
+## :material-tune: Setting-up for users
 
 After administrator has set up DAV integration, users can enable it for their accounts.
 
@@ -17,7 +17,7 @@ Click *Dav* on the left panel. Then, check the *Enable* button and select *Addre
 
 ![External Accounts CardDAV](../../images/dav/external-accounts-carddav.png)
 
-## Parameters
+## :material-tune: Parameters
 
 - **Entity Type List**: A list of entity types available for CardDAV, defaulting to *Contacts* and *Leads*. The first type will be the default for new contacts. Use drag-and-drop to reorder.
 

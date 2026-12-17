@@ -9,14 +9,14 @@ Strona udostępniania to interfejs webowy, do którego trafia klient po kliknię
 
 ---
 
-## Logika wyświetlania i pobierania
+## :material-cogs: Logika wyświetlania i pobierania
 
 1. **Pojedynczy plik:** Jeśli udostępnienie zawiera tylko jeden plik, a opcja `forceListView` jest wyłączona, system bezpośrednio zainicjuje pobieranie pliku.
 2. **Wiele plików / Widok listy:** Jeśli udostępnienie zawiera więcej niż jeden plik (lub włączono `forceListView`), odbiorca zobacz odświeżony widok listy zasobów.
 
 ---
 
-## Elementy interfejsu strony udostępniania
+## :material-share-variant-outline: Elementy interfejsu strony udostępniania
 
 * **Nagłówek i Metadane:** Wyświetla nazwę nadawcy, datę udostępnienia, łączną liczbę plików oraz ich sumaryczny rozmiar.
 * **Wiadomość wprowadzająca (Intro Text):** Treść zdefiniowana globalnie w ustawieniach modułu lub w notatce rekordu.
@@ -26,7 +26,7 @@ Strona udostępniania to interfejs webowy, do którego trafia klient po kliknię
 
 ---
 
-## Obsługa braku uprawnień i prywatność
+## :material-shield-lock-outline: Obsługa braku uprawnień i prywatność
 
 Gdy dostęp do linku jest ograniczony (`Internal`, `Portal`, `Authenticated`):
 

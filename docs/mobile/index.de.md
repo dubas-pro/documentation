@@ -11,7 +11,7 @@ entscheidet der Server, genau wie im Browser.
     Die Screenshots in dieser Dokumentation stammen aus der englischen Oberfläche. Schaltflächen sind im Text mit den
     deutschen Bezeichnungen der App angegeben.
 
-## Was die App kann
+## :material-star-outline: Was die App kann
 
 | Bereich | Highlights |
 |---------|-----------|
@@ -35,7 +35,7 @@ entscheidet der Server, genau wie im Browser.
 | [Sicherheit](security.de.md) | Verschlüsselung, App-Sperre, Datenschutz |
 | [Einstellungen](settings.de.md) | Alle Einstellungen |
 
-## Voraussetzungen
+## :material-playlist-check: Voraussetzungen
 
 - Android 8.0 oder neuer.
 - Ein über HTTPS erreichbarer EspoCRM-Server.

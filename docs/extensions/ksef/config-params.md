@@ -1,6 +1,6 @@
 # :material-tools: Additional params in Config file
 
-## How to set new Config param?
+## :material-tune: How to set new Config param?
 
 1. Go to SSH/FTP
 2. Open EspoCRM directory
@@ -10,7 +10,7 @@
 6. Save file and quit
 7. Clear cache & rebuild
 
-## Available params
+## :material-tune: Available params
 
 ### Invoice Issued Status Value
 

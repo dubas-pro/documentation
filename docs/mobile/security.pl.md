@@ -1,6 +1,6 @@
 # Bezpieczeństwo i prywatność
 
-## Twoje dane pod Twoją kontrolą
+## :material-shield-account-outline: Twoje dane pod Twoją kontrolą
 
 - Aplikacja pokazuje tylko to, na co pozwalają Twoje uprawnienia w EspoCRM. Każdą akcję sprawdza serwer, tak samo
   jak w przeglądarce.
@@ -11,7 +11,7 @@
 - Pobrane pliki i PDF-y są w prywatnej pamięci aplikacji i znikają po wylogowaniu.
 - Połączenia używają HTTPS.
 
-## Blokada aplikacji
+## :material-lock-outline: Blokada aplikacji
 
 Ustawienia → Bezpieczeństwo:
 
@@ -21,7 +21,7 @@ Ustawienia → Bezpieczeństwo:
 - **Ukryj zawartość ekranu** blokuje zrzuty ekranu, nagrywanie ekranu i podgląd na liście ostatnich aplikacji.
 - Blokada wymaga ustawionej blokady ekranu w telefonie.
 
-## Powiadomienia
+## :material-bell-outline: Powiadomienia
 
 Powiadomienia Androida nigdy nie zawierają treści rekordów, tylko liczbę i nazwę konta. Możesz ukryć nawet to
 (Ustawienia → Powiadomienia → ukryj treść).

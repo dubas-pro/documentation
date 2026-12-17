@@ -8,7 +8,7 @@
     - `https://example.com/dav/server.php/files`
     - `https://example.com/dav/files`.
 
-## Setting-up for users
+## :material-tune: Setting-up for users
 
 After administrator has set up DAV integration, users can enable it for their accounts.
 
@@ -20,6 +20,6 @@ Click *Dav* on the left panel. Then, check the *Enable* button and select *File 
 
 ![External Accounts WebDAV](../../images/dav/external-accounts-webdav.png)
 
-## Parameters
+## :material-tune: Parameters
 
 - **Entity Type List**: A list of entity types available for WebDAV, defaulting to *Documents* and *Knowledge Base*. Use drag-and-drop to reorder.

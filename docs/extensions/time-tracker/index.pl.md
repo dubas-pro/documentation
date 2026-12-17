@@ -16,10 +16,10 @@ Password: **dubas**
   <iframe width="1280" height="400" src="https://www.youtube.com/embed/urG_ZcYL1Fk" frameborder="0" allowfullscreen></iframe>
 </div>
 
-## Time Tracker in custom entities
+## :material-clock-outline: Time Tracker in custom entities
 Jeśli chcesz włączyć Time Tracker dla niestandardowej encji, przejdź do **Administration > Entity Manager > Time Sheet > Fields > Parent** i dodaj niestandardową encję do listy dozwolonych encji.
 
 Następnie odśwież stronę z encją i korzystaj z Time Tracker.
 
-## Our plans
+## :material-cart-outline: Our plans
 Aktualne plany dla tego rozszerzenia znajdziesz na [naszej stronie internetowej](https://dubas.pro/link/time-tracker#issues).

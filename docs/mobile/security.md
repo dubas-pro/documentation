@@ -1,6 +1,6 @@
 # Security and privacy
 
-## Your data stays under your control
+## :material-shield-account-outline: Your data stays under your control
 
 - The app shows only what your EspoCRM permissions allow. Every action is checked by your server, just as in the
   browser.
@@ -12,7 +12,7 @@
 - Downloaded files and PDFs are kept in the app's private storage and deleted when you sign out.
 - Connections use HTTPS.
 
-## App lock
+## :material-lock-outline: App lock
 
 Settings → Security:
 
@@ -22,7 +22,7 @@ Settings → Security:
 - **Hide screen content** blocks screenshots, screen recording and the preview in the recent apps list.
 - App lock needs a screen lock set up on the phone.
 
-## Notifications
+## :material-bell-outline: Notifications
 
 Android notifications never contain record content, only a count and the account name. You can also hide even that
 (Settings → Notifications → hide content).

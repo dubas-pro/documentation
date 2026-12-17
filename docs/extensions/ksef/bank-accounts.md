@@ -5,7 +5,7 @@ This section covers the bank account entity introduced for managing financial op
 !!! example "Redirect"
     [Open Bank Account in your EspoCRM](https://dubas.pro/redirect/#KsefBankAccount)
 
-## Bank account entity
+## :material-bank-outline: Bank account entity
 
 Each bank account can store the following details:
 
@@ -17,7 +17,7 @@ Each bank account can store the following details:
 
 The operation type defines whether the bank account is used for inbound operations, such as expenses, or outbound operations, such as invoices.
 
-## Linking bank accounts
+## :material-bank-outline: Linking bank accounts
 
 Bank accounts can be linked to:
 
@@ -30,12 +30,12 @@ Multiple bank accounts can be linked to an account, allowing flexible use based 
 
 If a profile is selected on an invoice, the system fetches the linked bank accounts according to the rules defined in that profile. The system can also use bank accounts linked directly to the account.
 
-## Automatic processing
+## :material-cogs: Automatic processing
 
 When new expenses are fetched from the government system, they are processed automatically and the corresponding bank accounts are linked or created if couldn't find already existing.
 
 This keeps the financial data synchronized in the CRM and makes the bank accounts available without manual creation.
 
-## Using bank accounts in invoices
+## :material-bank-outline: Using bank accounts in invoices
 
 When creating invoices, the system can automatically resolve the correct bank account from the selected profile or from the linked account. This streamlines financial operations and ensures consistent use of bank account data.

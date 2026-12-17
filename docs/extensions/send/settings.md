@@ -15,7 +15,7 @@ Access global settings via:
 
 ---
 
-## Configuration Options
+## :material-tune: Configuration Options
 
 ### General Settings
 * **Theme:** Select the visual theme for public file pages.

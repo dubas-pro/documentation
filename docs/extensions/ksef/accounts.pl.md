@@ -2,7 +2,7 @@
 
 Każda faktura wysyłana do KSeF musi wskazywać nabywcę. W EspoCRM ta informacja pochodzi z pola `taxId` na Koncie. Pole składa się z dwóch części: **typu** identyfikatora i samego identyfikatora.
 
-## Typy identyfikatora podatkowego
+## :material-card-account-details-outline: Typy identyfikatora podatkowego
 
 | Typ | Kiedy go użyć | Co trafia do KSeF |
 |---|---|---|
@@ -17,13 +17,13 @@ Każda faktura wysyłana do KSeF musi wskazywać nabywcę. W EspoCRM ta informac
 !!! info "Identyfikator wymagany dla firm"
     Przy typach **NIP**, **VAT UE** i **Inny** sam identyfikator musi być uzupełniony. Przy typie **Osoba prywatna** nie jest potrzebny – jeśli zostanie wpisany, zostanie pominięty.
 
-## Automatyczne dopasowywanie i tworzenie kont
+## :material-plus-circle-outline: Automatyczne dopasowywanie i tworzenie kont
 
 Gdy KSeF przesyła nową fakturę do EspoCRM, system automatycznie sprawdza widok Konta, aby znaleźć pasującego klienta na podstawie identyfikatora podatkowego z pola `taxId`. Jeśli nie zostanie znalezione pasujące konto, system sprawdza ustawienia profilu KSeF, aby ustalić, czy włączono automatyczne tworzenie kont. Jeśli tak, nowe konto zostaje utworzone automatycznie; w przeciwnym razie faktura jest przetwarzana bez tworzenia nowego konta.
 
 Podczas wystawiania faktur w EspoCRM system wykorzystuje pole `taxId` do wskazania nabywcy podczas transmisji do KSeF. Upewnij się, że każdy klient, któremu wystawiasz fakturę, ma prawidłowy typ i identyfikator podatkowy.
 
-## Dodawanie pola taxId do widoku Konta
+## :material-card-account-details-outline: Dodawanie pola taxId do widoku Konta
 
 Aby dodać pole `taxId` do widoku Konta, wykonaj następujące kroki:
 
@@ -39,13 +39,13 @@ Spowoduje to włączenie opisanej powyżej funkcjonalności identyfikatora podat
 
 Możesz skorzystać z [polecenia konsoli do migracji wartości ze starego pola identyfikatora podatkowego](./console-commands.md).
 
-## Dodatkowe pola
+## :material-form-textbox: Dodatkowe pola
 
 Jeśli chcesz używać któregokolwiek z poniższych pól, dodaj je do widoku szczegółów za pomocą [Menedżera układu](https://dubas.pro/redirect/#Admin/layouts/scope=Account&type=detail).
 
 - `Podmiot jest członkiem grupy VAT` - Określa, czy podmiot należy do grupy VAT. Ustaw tę wartość na `true`, gdy podmiot jest zarejestrowany jako część grupy VAT na potrzeby raportowania podatkowego. Domyślnie `false`. Gdy pole jest zaznaczone, dodaj członka grupy na fakturze w **Dodatkowych podmiotach** z rolą **Członek grupy VAT - odbiorca** – inaczej faktura nie zostanie wysłana.
 
-## Faktury dla jednostek samorządu terytorialnego
+## :material-file-document-outline: Faktury dla jednostek samorządu terytorialnego
 
 Gdy wystawiasz fakturę na gminę lub powiat, ale dotyczy ona jednej z jej jednostek – na przykład szkoły – jako Konto wskaż gminę, a jednostkę dodaj na fakturze w **Dodatkowych podmiotach** z rolą **Jednostka samorządu terytorialnego - odbiorca**. KSeF udostępni wtedy fakturę również tej jednostce.
 

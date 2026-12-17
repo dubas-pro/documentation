@@ -6,7 +6,7 @@ Systemadministratoren können das globale Verhalten des Moduls unter **Administr
 !!! example "Weiterleitung zu den Einstellungen"
     [#Admin/dubasTimeTracker](https://dubas.pro/redirect/#Admin/dubasTimeTracker)
 
-## Konfigurationsfelder
+## :material-tune: Konfigurationsfelder
 
 ### Require details when stopping the timer (Details beim Stoppen des Timers erzwingen)
 ![Time Tracker Description](../../images/time-tracker/time-tracker-tracking-description.png)

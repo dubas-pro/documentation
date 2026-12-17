@@ -2,7 +2,7 @@
 
 **Einstellungen → Sicherung** speichert ausgewählte Daten der App in einer Datei und stellt sie später wieder her, etwa auf einem neuen Telefon.
 
-## Was enthalten sein kann
+## :material-paperclip: Was enthalten sein kann
 
 | Teil | Inhalt |
 |------|--------|
@@ -15,11 +15,11 @@ Bei jeder Sicherung entscheiden Sie, welche Teile enthalten sind.
 !!! note
     Eine Sicherung enthält **nie Passwörter oder Sitzungs-Tokens** und ändert nie Sicherheitseinstellungen wie die App-Sperre. Nach der Wiederherstellung auf einem neuen Telefon melden Sie sich erneut bei Ihren Konten an.
 
-## Passwort
+## :material-form-textbox-password: Passwort
 
 Die Datei kann mit einem Passwort geschützt werden (mindestens 8 Zeichen). Sie ist dann verschlüsselt. **Das Passwort lässt sich nicht wiederherstellen**, bewahren Sie es sicher auf. Ohne Passwort ist die Datei ein normales ZIP, das Sie am Computer öffnen können: Notizen sind lesbare Markdown-Dateien mit ihren Fotos.
 
-## Wiederherstellen
+## :material-backup-restore: Wiederherstellen
 
 1. Wählen Sie die Sicherungsdatei (und geben Sie ggf. das Passwort ein).
 2. Haken Sie an, was wiederhergestellt werden soll.

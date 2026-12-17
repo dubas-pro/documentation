@@ -56,7 +56,7 @@ You might need to activate the PayPal Invoice option in your PayPal integration 
 8. **Remove from PayPal** – EspoCRM will send request for removal of invoice to PayPal.
 9. **Removed from PayPal** – PayPal confirmed removal of invoice.
 
-## How to enable PayPal Invoices
+## :material-file-document-outline: How to enable PayPal Invoices
 
 !!!info ""
     To enable PayPal Invoices you have to install [Sales Pack](https://www.espocrm.com/extensions/sales-pack/) first.

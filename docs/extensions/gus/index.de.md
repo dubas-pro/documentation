@@ -56,7 +56,7 @@ Sie können die Integration nun verwenden, um neue Kundendatensätze auf Basis v
     Bitte beachten Sie, dass die meisten Felder in GUS optional sind. Wenn eines der oben genannten Felder im Register nicht ausgefüllt ist, bleibt das entsprechende Feld in EspoCRM leer.
 
 
-## So erhalten Sie einen GUS-API-Schlüssel
+## :material-key-variant: So erhalten Sie einen GUS-API-Schlüssel
 Die GUS-Integration erfordert einen API-Schlüssel aus dem GUS-Register. Um einen API-Schlüssel zu erhalten, müssen Sie eine E-Mail senden. Details finden Sie auf der [offiziellen Website](https://api.stat.gov.pl/Home/RegonApi?lang=en).
 
 ## :material-alert-circle-outline: Einschränkungen

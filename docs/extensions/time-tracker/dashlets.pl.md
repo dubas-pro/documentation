@@ -3,7 +3,7 @@
 
 Dashlet **Time Tracker** umożliwia użytkownikom rejestrowanie i monitorowanie czasu pracy bezpośrednio z poziomu pulpitu EspoCRM, bez konieczności przechodzenia do poszczególnych rekordów.
 
-## Funkcje
+## :material-star-outline: Funkcje
 ![Time Tracker Dashlet](../../images/time-tracker/time-tracker-dashlet-tracking.png)
 
 * **Szybkie sterowanie:** Uruchamianie, podgląd i zatrzymywanie timera bezpośrednio z karty na pulpicie.
@@ -11,7 +11,7 @@ Dashlet **Time Tracker** umożliwia użytkownikom rejestrowanie i monitorowanie 
 * **Ostatnie rekordy:** Szybki dostęp do niedawno rejestrowanych obiektów (np. Zadań, Spraw czy Szans).
 * **Cel dzienny:** Pasek postępu pokazujący łączny czas zarejestrowany dzisiaj w odniesieniu do ustawionego celu (np. `0h 0m / 8h`).
 
-## Opcje Dashletu
+## :material-view-dashboard-edit-outline: Opcje Dashletu
 ![Time Tracker Dashlet](../../images/time-tracker/time-tracker-dashlet-options.png)
 
 Kliknij menu opcji (`...`) w prawym górnym rogu karty dashletu, aby go skonfigurować:

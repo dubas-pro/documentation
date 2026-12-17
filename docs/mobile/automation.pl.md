@@ -12,7 +12,7 @@ Eksportowany odbiornik pozwala aplikacjom do automatyzacji działać na koncie.
 - Odbiornik odpowiada tylko komunikatem toast, nigdy treścią rekordów.
 - Działa na każdym zalogowanym koncie, tylko online; nic nie jest kolejkowane offline.
 
-## Polecenia
+## :material-console: Polecenia
 
 | Polecenie | Dodatki |
 |-----------|---------|

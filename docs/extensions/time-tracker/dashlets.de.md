@@ -3,7 +3,7 @@
 
 Das **Time Tracker**-Dashlet ermöglicht es Benutzern, die Arbeitszeit direkt über das EspoCRM-Dashboard zu erfassen und zu überwachen, ohne in einzelne Datensätze navigieren zu müssen.
 
-## Funktionen
+## :material-star-outline: Funktionen
 ![Time Tracker Dashlet](../../images/time-tracker/time-tracker-dashlet-tracking.png)
 
 * **Schnellsteuerung:** Starten, Überwachen und Stoppen des Timers direkt auf dem Dashboard.
@@ -11,7 +11,7 @@ Das **Time Tracker**-Dashlet ermöglicht es Benutzern, die Arbeitszeit direkt ü
 * **Kürzliche Einträge:** Schneller Zugriff auf zuletzt erfasste Elemente (z. B. Aufgaben, Fälle oder Verkaufschancen).
 * **Tagesziel-Fortschritt:** Zeigt einen Fortschrittsbalken mit der am heutigen Tag erfassten Gesamtzeit im Vergleich zum festgelegten Ziel an (z. B. `0h 0m / 8h`).
 
-## Dashlet-Optionen
+## :material-view-dashboard-edit-outline: Dashlet-Optionen
 ![Time Tracker Dashlet](../../images/time-tracker/time-tracker-dashlet-options.png)
 
 Klicken Sie auf das Optionsmenü (`...`) oben rechts auf der Dashlet-Karte, um die Einstellungen anzupassen:

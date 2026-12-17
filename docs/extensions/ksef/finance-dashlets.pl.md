@@ -191,7 +191,7 @@ Opcją **Liczba pozycji na liście** ustawisz, ile błędów pokazać.
 
 Kliknij kafelek, miesiąc, słupek albo część wykresu w dowolnym dashlecie finansowym, aby otworzyć listę dokumentów, z których pochodzi liczba – z kwotami netto, VAT i brutto oraz odnośnikiem do każdego dokumentu. Należności i zobowiązania pokazują też kwotę do zapłaty i termin. Lista uwzględnia opcje dashletu (profil KSeF, tylko KSeF) i Twoje uprawnienia i pokazuje do 500 dokumentów.
 
-## Które dokumenty są liczone
+## :material-file-multiple-outline: Które dokumenty są liczone
 
 | Dokument | Według daty | Nie są liczone |
 |---|---|---|

@@ -1,6 +1,6 @@
 # Benachrichtigungen
 
-## In der App
+## :material-cellphone: In der App
 
 Die Glocke in jeder oberen Leiste zeigt die Zahl ungelesener Benachrichtigungen. Solange die App sichtbar ist, wird
 der Zähler im in EspoCRM eingestellten Intervall abgefragt (mindestens alle 30 Sekunden).
@@ -14,7 +14,7 @@ finden Sie in der oberen Leiste.
 Haben Sie in EspoCRM das Gruppieren aktiviert, erscheint eine Gruppe als eine Zeile (z. B. „3 neue E-Mails“). Tippen
 Sie darauf, um die enthaltenen Benachrichtigungen aufzuklappen; jede öffnet ihren Datensatz.
 
-## Android-Benachrichtigungen
+## :material-android: Android-Benachrichtigungen
 
 Ein Hintergrundjob prüft **jedes** angemeldete Konto etwa alle 15 Minuten, auch bei geschlossener App, und sendet eine
 Android-Benachrichtigung pro Konto, wenn die Zahl ungelesener wächst.

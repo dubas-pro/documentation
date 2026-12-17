@@ -1,6 +1,6 @@
 # Powiadomienia
 
-## W aplikacji
+## :material-cellphone: W aplikacji
 
 Dzwonek na każdym górnym pasku pokazuje liczbę nieprzeczytanych. Gdy aplikacja jest widoczna, licznik jest odpytywany
 z interwałem z ustawień EspoCRM (co najmniej co 30 sekund).
@@ -14,7 +14,7 @@ powiadomienia, aby otworzyć rekord. **Oznacz wszystkie jako przeczytane** jest 
 Jeśli w EspoCRM włączysz „grupowanie powiadomień", grupa pokazuje się jako jeden wiersz (np. „3 nowe wiadomości
 e-mail"). Dotknij go, aby rozwinąć powiadomienia w grupie; każde otwiera swój rekord.
 
-## Powiadomienia Androida
+## :material-android: Powiadomienia Androida
 
 Zadanie w tle sprawdza **każde** zalogowane konto mniej więcej co 15 minut, także gdy aplikacja jest zamknięta, i
 wysyła jedno powiadomienie Androida na konto, gdy rośnie liczba nieprzeczytanych.

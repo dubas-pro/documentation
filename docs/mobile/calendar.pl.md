@@ -2,11 +2,11 @@
 
 Pokazuje Twoje **spotkania, połączenia i zadania** w jednym miejscu, dla jednego lub kilku kont, a opcjonalnie także kalendarze telefonu.
 
-## Gdzie go znaleźć
+## :material-map-marker-outline: Gdzie go znaleźć
 
 Otwórz menu boczne i dotknij **Kalendarz**. Pojawia się, gdy możesz czytać spotkania, połączenia lub zadania.
 
-## Widoki
+## :material-eye-outline: Widoki
 
 - **Miesiąc**: siatka z kolorowymi kropkami pod dniami, w których coś jest. Dotknij dnia, aby zobaczyć jego listę poniżej.
 - **Agenda**: wpisy miesiąca pogrupowane według dni.
@@ -15,19 +15,19 @@ Strzałkami zmieniasz miesiąc, a **Dziś** wraca do bieżącego. Chipy na górz
 
 Widać tylko Twoje wpisy (przypisane do Ciebie), tak jak filtr „Moje” w EspoCRM.
 
-## Tworzenie
+## :material-plus-circle-outline: Tworzenie
 
 Przycisk **+** tworzy spotkanie, połączenie lub zadanie (te, które możesz tworzyć). Formularz zaczyna się od wybranego dnia: 9:00 dla spotkań i połączeń, 17:00 dla zadań.
 
-## Kilka kont
+## :material-account-multiple-outline: Kilka kont
 
 **Ustawienia → Kalendarz** wymienia Twoje konta. Włącz te, które mają się pojawić, i wybierz typy rekordów. Bez wyboru widać tylko otwarte konto, ze spotkaniami i zadaniami. Przy kilku kontach kropki mają kolor konta (ustawiany w **Ustawienia → Konta**), a każdy wiersz podaje swoje konto. Dotknięcie wpisu innego konta najpierw przełącza na to konto. Jeśli konto jest nieosiągalne, wiersz nad kalendarzem podaje które.
 
-## Offline
+## :material-wifi-off: Offline
 
 Ostatni stan otwartego konta jest zapisany na urządzeniu w postaci zaszyfrowanej i pokazywany bez połączenia, z uwagą, że może być nieaktualny. Inne konta wymagają połączenia.
 
-## Kalendarz telefonu (opcjonalnie)
+## :material-calendar-month-outline: Kalendarz telefonu (opcjonalnie)
 
 Włącz **Kalendarz telefonu** w **Ustawienia → Kalendarz**, aby zobaczyć wydarzenia z kalendarzy zapisanych w telefonie. Aplikacja poprosi o uprawnienie do kalendarza przy włączaniu.
 

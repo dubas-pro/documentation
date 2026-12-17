@@ -1,6 +1,6 @@
 # :material-tools: Dodatkowe parametry w pliku Config
 
-## Jak ustawić nowy parametr Config?
+## :material-tune: Jak ustawić nowy parametr Config?
 
 1. Połącz się przez SSH/FTP
 2. Otwórz katalog EspoCRM
@@ -10,7 +10,7 @@
 6. Zapisz plik i zamknij go
 7. Wyczyść pamięć podręczną i przebuduj aplikację
 
-## Dostępne parametry
+## :material-tune: Dostępne parametry
 
 ### Wartość statusu wystawionej faktury
 

@@ -15,7 +15,7 @@ Dubas Google Fonts is an extension that will let you to use most popular fonts f
 - EspoCRM in version 6.1.0 or higher.
 - PHP in version 7.3 or higher.
 
-## Available fonts
+## :material-format-font: Available fonts
 - [Exo](https://fonts.google.com/specimen/Exo)
 - [Lato](https://fonts.google.com/specimen/Lato)
 - [Montserrat](https://fonts.google.com/specimen/Montserrat)

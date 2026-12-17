@@ -1,6 +1,6 @@
 # Dokumentation
 
-## EspoCRM
+## :material-web: EspoCRM
 
 Um mit EspoCRM zu beginnen, besuchen Sie bitte die [offizielle EspoCRM-Website](https://www.espocrm.com/download/).
 

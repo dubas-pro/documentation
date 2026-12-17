@@ -3,7 +3,7 @@
 
 The **Time Tracker** dashlet allows users to log and monitor work time directly from their EspoCRM dashboard without opening individual entity records.
 
-## Features
+## :material-star-outline: Features
 ![Time Tracker Dashlet](../../images/time-tracker/time-tracker-dashlet-tracking.png)
 
 * **Quick Control:** Start, monitor, and stop the timer directly from the dashboard card.
@@ -11,7 +11,7 @@ The **Time Tracker** dashlet allows users to log and monitor work time directly 
 * **Recent Records:** Provides fast access to recently tracked records (such as Tasks, Cases, or Opportunities).
 * **Daily Goal Progress:** Displays a progress bar showing total time tracked today against a configured goal (e.g., `0h 0m / 8h`).
 
-## Dashlet Options
+## :material-view-dashboard-edit-outline: Dashlet Options
 ![Time Tracker Dashlet](../../images/time-tracker/time-tracker-dashlet-options.png)
 
 Click the options menu (`...`) in the upper-right corner of the dashlet card to configure:

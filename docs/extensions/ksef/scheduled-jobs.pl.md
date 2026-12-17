@@ -4,7 +4,7 @@ Ta sekcja opisuje zadania harmonogramu (zadania cron) dostarczane przez integrac
 
 ---
 
-## Konfiguracja zadań harmonogramu
+## :material-calendar-clock: Konfiguracja zadań harmonogramu
 
 Integracja KSeF udostępnia następujące zadania harmonogramu, które można skonfigurować w systemie:
 
@@ -22,7 +22,7 @@ Widoczne jako **Dosyłanie dokumentów offline24 do KSeF**. Co 15 minut wysyła 
 
 ---
 
-## Zadania w tle
+## :material-calendar-clock: Zadania w tle
 
 Integracja KSeF wykorzystuje zadania w tle do przetwarzania różnych operacji:
 

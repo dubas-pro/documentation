@@ -6,7 +6,7 @@ System administrators can configure global behavior under **Administration > Tim
 !!! example "Redirect to settings"
     [#Admin/dubasTimeTracker](https://dubas.pro/redirect/#Admin/dubasTimeTracker)
 
-## Configuration Fields
+## :material-tune: Configuration Fields
 
 ### Require details when stopping the timer
 ![Time Tracker Description](../../images/time-tracker/time-tracker-tracking-description.png)

@@ -197,7 +197,7 @@ The supplier's invoice number from the expense becomes **Reference**. When the e
 
 When an expense cannot be moved, it is marked with **Move to Bills Failed** and the reason is written to the log. Fix the expense and run [`migrate-expenses-to-bills`](./console-commands.md#migrate-expenses-to-bills). The command tries failed expenses again and moves the remaining ones. Running it again is safe: expenses that were already moved are skipped. If you deleted a bill or credit created by the migration, the command moves its expense again. At the end the command (and the background job) also recalculates manually entered expenses whose total in the bill differs from the expense (items are created again with the correct VAT rate, only when the bill has no allocations), and synchronizes statuses: a moved bill or credit that is still **Draft** or **Issued** gets the status that follows from its expense, e.g. **Paid** or **Rejected**.
 
-## Related articles
+## :material-link-variant: Related articles
 
 * [Credit notes in KSeF](./credit-notes.md)
 * [Expenses (archive)](./expenses.md)

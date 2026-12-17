@@ -4,7 +4,7 @@ Konsola agenta to pełnoekranowe środowisko pracy wewnątrz EspoCRM przeznaczon
 
 ---
 
-## 1. Skrzynka Odbiorcza i Trasowanie
+## :material-inbox-arrow-down-outline: 1. Skrzynka Odbiorcza i Trasowanie
 
 - **Kolejki czatów:** Widok konwersacji **otwartych** i **niedawnych** (ostatnie 24h); wyszukiwanie po `#numerze`, nazwisku, adresie email lub kodzie dołączenia.
 - **Algorytmy trasowania:**
@@ -17,7 +17,7 @@ Konsola agenta to pełnoekranowe środowisko pracy wewnątrz EspoCRM przeznaczon
 
 ---
 
-## 2. Obsługa Konwersacji
+## :material-forum-outline: 2. Obsługa Konwersacji
 
 - **Akcje podstawowe:** Przejmij (Take), Dołącz (Join), Opuść (Leave). Atomowe zapytania SQL zapobiegają wygraniu przejęcia przez dwóch agentów naraz.
 - **Przekazywanie (Transfers):** Konfigurowalna polityka akceptacji na poziomie widgetu (nigdy, tylko gdy cel jest offline, zawsze). Obejmuje limity czasu, odrzucanie, anulowanie i opcję pozostania w konwersacji.
@@ -33,7 +33,7 @@ Konsola agenta to pełnoekranowe środowisko pracy wewnątrz EspoCRM przeznaczon
 
 ---
 
-## 3. Panel Kontekstowy
+## :material-page-layout-sidebar-right: 3. Panel Kontekstowy
 
 Panel boczny konsoli udostępnia pełen kontekst klienta i sesji:
 
@@ -45,14 +45,14 @@ Panel boczny konsoli udostępnia pełen kontekst klienta i sesji:
 
 ---
 
-## 4. Powiadomienia w Całym CRM
+## :material-bell-outline: 4. Powiadomienia w Całym CRM
 
 - **Leader-Tab Watcher:** Mechanizm działający w jednej karcie przeglądarki w całym CRM, eliminujący duplikowanie dźwięków i powiadomień z wielu otwartych kart.
 - **Kanały alertów:** Powiadomienia pulpitowe, dwutonowy sygnał dźwiękowy oraz powiadomienia Web Push na urządzenia mobilne i zamknięte przeglądarki.
 
 ---
 
-## 5. Formularze na Żądanie (Dynamic Forms)
+## :material-form-select: 5. Formularze na Żądanie (Dynamic Forms)
 
 Agenci mogą wysyłać interaktywne formularze w trakcie konwersacji:
 
@@ -64,7 +64,7 @@ Agenci mogą wysyłać interaktywne formularze w trakcie konwersacji:
 
 ---
 
-## 6. Czat Zespołowy (Komunikacja Wewnętrzna)
+## :material-message-text-outline: 6. Czat Zespołowy (Komunikacja Wewnętrzna)
 
 Wewnętrzny komunikator w stylu Slacka dostępny dla pracowników.
 

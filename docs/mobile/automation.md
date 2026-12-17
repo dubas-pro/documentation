@@ -12,7 +12,7 @@ An exported receiver lets automation apps act on an account.
 - The receiver answers with a toast only, never with record content.
 - It works on any signed-in account, online only; nothing is queued offline.
 
-## Commands
+## :material-console: Commands
 
 | Command | Extras |
 |---------|--------|

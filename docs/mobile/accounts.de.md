@@ -2,17 +2,17 @@
 
 Eine Installation der App kann beliebig viele EspoCRM-Konten verwalten: die Instanz Ihres Unternehmens, die eines Kunden, einen Testserver oder mehrere Benutzer desselben Servers. Jedes Konto ist vollständig unabhängig, daher erscheint nichts aus einem Konto in einem anderen.
 
-## Konten hinzufügen und wechseln
+## :material-account-multiple-outline: Konten hinzufügen und wechseln
 
 - **Konto hinzufügen:** Öffnen Sie das Seitenmenü, tippen Sie auf den Kontokopf und wählen Sie **Konto hinzufügen**. Melden Sie sich wie gewohnt mit Passwort, Zwei-Faktor-Code oder SSO an.
 - **Wechseln:** Tippen Sie im Seitenmenü auf den Kontokopf und wählen Sie ein anderes Konto. Die App lädt dessen Daten, Sprache, Dashboard und Einstellungen.
 - **Verwalten:** Dieselbe Liste führt zu **Konten verwalten** (Einstellungen → Konten), wo Sie Namen und Farbe ändern, das Standardkonto festlegen oder sich abmelden.
 
-## Das Standardkonto
+## :material-account-star-outline: Das Standardkonto
 
 Ein Konto kann als **Standard** markiert werden. Die App öffnet es beim Start ohne Nachfrage. Haben Sie mehrere Konten und keines ist Standard, zeigt die App beim Start eine Kontoauswahl, damit Sie immer bewusst wählen.
 
-## Was zu jedem Konto gehört
+## :material-account-multiple-outline: Was zu jedem Konto gehört
 
 Alles Folgende wird für jedes Konto getrennt gespeichert:
 
@@ -28,14 +28,14 @@ Alles Folgende wird für jedes Konto getrennt gespeichert:
 
 Zwischengespeicherte Daten und Tokens sind verschlüsselt, und jedes Konto hat eigene Einträge. Die Abmeldung von einem Konto entfernt nur dessen Daten vom Telefon.
 
-## Benachrichtigungen aus allen Konten
+## :material-bell-outline: Benachrichtigungen aus allen Konten
 
 Die Hintergrundprüfung auf neue Benachrichtigungen umfasst **alle** angemeldeten Konten, nicht nur das geöffnete. Hat ein Konto neue ungelesene Benachrichtigungen, erhalten Sie dafür eine Android-Benachrichtigung. Bei mehreren Konten nennt sie das Konto und nutzt dessen Farbe, sodass sofort erkennbar ist, woher sie kommt. Einzelne Konten können Sie unter Einstellungen → Benachrichtigungen stummschalten.
 
 !!! note
     Im Hintergrund werden nur für das geöffnete Konto Daten synchronisiert und vorab geladen (Änderungswarteschlange und Datensätze zum Offline-Lesen). Wechseln Sie zu einem Konto, um dessen Offline-Daten zu aktualisieren.
 
-## Kontoeinstellungen
+## :material-account-multiple-outline: Kontoeinstellungen
 
 Einstellungen → Konten → Konto antippen:
 

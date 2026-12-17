@@ -1,12 +1,12 @@
 # Offline work
 
-## Cache
+## :material-cached: Cache
 
 Recently fetched lists and records are stored in a local database, encrypted per account. Screens show cached data
 first and refresh from the network. Data shown from the device carries a "may be out of date" notice with the time it
 was saved. A banner shows how many changes are waiting to be sent.
 
-## Offline writes
+## :material-wifi-off: Offline writes
 
 Creating, updating and deleting records, and text-only stream posts, made while the server is unreachable are applied
 to the local cache at once and queued.
@@ -18,13 +18,13 @@ to the local cache at once and queued.
 - Settings → Offline data lists the queue; you can retry or discard items.
 - Conflict rule: **last write wins** per field.
 
-## Prefetch
+## :material-download-outline: Prefetch
 
 Every 6 hours (Wi-Fi only by default) the app downloads the newest 50 records of your dashboard modules, with the
 fields of their detail and list layouts. It never downloads attachments, streams or relationship panels, and never
 overwrites records with queued changes. Pickers search the cached list when offline.
 
-## Knowledge Base offline
+## :material-wifi-off: Knowledge Base offline
 
 If you may read Knowledge Base articles, **Settings → Offline data** offers **Knowledge Base offline**. When it is on, the app keeps the **published** articles on the device together with their text, so you can read them without a connection, for example on a customer site with no signal.
 
@@ -34,7 +34,7 @@ If you may read Knowledge Base articles, **Settings → Offline data** offers **
 - Only the text is saved. Attachments and images inside articles are not downloaded, and the saved copy is encrypted like the rest of the offline data.
 - Up to 1000 articles are kept. This option needs the main offline switch to be on.
 
-## Needs a connection
+## :material-playlist-check: Needs a connection
 
 Global search, sign-in, language change, attachments, editing or deleting stream posts, time tracker actions,
 metadata refresh, mass actions and PDF printing.

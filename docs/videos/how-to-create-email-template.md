@@ -2,7 +2,7 @@
 
 ![type:video](https://www.youtube.com/embed/nWIq659_py4)
 
-## Description
+## :material-text-box-outline: Description
 
 In this tutorial, you'll discover a simple method to create a template for EspoCRM using the MJML application.
 

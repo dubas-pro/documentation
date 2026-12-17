@@ -6,7 +6,7 @@ Administratorzy systemu mogą skonfigurować globalne zachowanie wtyczki w sekcj
 !!! example "Przekierowanie do ustawień"
     [#Admin/dubasTimeTracker](https://dubas.pro/redirect/#Admin/dubasTimeTracker)
 
-## Pola konfiguracji
+## :material-tune: Pola konfiguracji
 
 ### Require details when stopping the timer (Wymagaj szczegółów przy zatrzymywaniu timera)
 ![Time Tracker Description](../../images/time-tracker/time-tracker-tracking-description.png)

@@ -4,14 +4,14 @@ The website chat widget is a lightweight, standalone JavaScript interface embedd
 
 ---
 
-## 1. Embedding & Allowed Domains
+## :material-code-tags: 1. Embedding & Allowed Domains
 
 - **Embed Code:** One-line script generated directly on the widget record.
 - **Domain Security (`allowedDomains`):** Controls which sites may embed the widget via CSP `frame-ancestors`. The CRM itself is always allowed, enabling the widget to run on CRM pages.
 
 ---
 
-## 2. Look and Feel
+## :material-palette-outline: 2. Look and Feel
 
 - **Themes:** 5 built-in themes (blue, green, violet, orange, dark) plus a **custom palette** (primary, background, text, separate bubble colors for visitor and agent).
 - **Styling Options:** Font family (system, serif, rounded), corner radius, left or right positioning.
@@ -21,7 +21,7 @@ The website chat widget is a lightweight, standalone JavaScript interface embedd
 
 ---
 
-## 3. Pre-Chat Configuration
+## :material-message-text-outline: 3. Pre-Chat Configuration
 
 - **Pre-chat Form Builder:** Text, email, phone, number, date, select, textarea, and checkbox fields. Supports required flags, placeholders, and a "half width" two-column layout.
 - **Topic/Category Field:** Can be driven by options from a CRM field (e.g., ticket category) to route chats to specific teams.
@@ -30,14 +30,14 @@ The website chat widget is a lightweight, standalone JavaScript interface embedd
 
 ---
 
-## 4. Offline and Bot Fallbacks
+## :material-wifi-off: 4. Offline and Bot Fallbacks
 
 - **Offline Mode:** When no agents are available, the widget transforms into a ticket form (with lead reuse or always-new-lead policy, default values, and team assignment) or hides completely.
 - **Bot Mode (n8n):** Supports "bot first" or "bot when offline" workflows.
 
 ---
 
-## 5. In-Chat Features
+## :material-message-text-outline: 5. In-Chat Features
 
 - **Uploads & Screenshots:** File uploads and clipboard screenshot pasting with per-widget size limits.
 - **Knowledge Base Search:** Native search inside the widget restricted to selected categories. Features *public* and *on-request* articles (visible only after an agent recommends them).
@@ -48,7 +48,7 @@ The website chat widget is a lightweight, standalone JavaScript interface embedd
 
 ---
 
-## 6. Visitor Tracking & Proactive Chat
+## :material-message-text-outline: 6. Visitor Tracking & Proactive Chat
 
 - **Live Visitor List:** Real-time list of visitors currently on the website (per widget, opt-in).
 - **Proactive Messaging:** Agents can trigger a chat window pop-up for visitors with a configurable validity window.

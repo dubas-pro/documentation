@@ -3,7 +3,7 @@
 Alles basiert auf **Metadaten**: Die App liest Metadaten, Übersetzungen und Layouts von EspoCRM, daher funktionieren
 Standard- und eigene Module und Felder ohne Änderungen an der App.
 
-## Listen
+## :material-format-list-bulleted: Listen
 
 ![Liste](screenshots/05-list.png#only-light){ align=right width=220 }
 ![Liste](screenshots/dark/05-list.png#only-dark){ align=right width=220 }
@@ -26,7 +26,7 @@ Ergebnisse auswählen** verwenden. Dann:
 
 Massenaktionen brauchen eine Verbindung und beachten Ihre Berechtigungen.
 
-## Detailansicht
+## :material-card-text-outline: Detailansicht
 
 ![Details](screenshots/06-detail.png#only-light){ align=right width=220 }
 ![Details](screenshots/dark/06-detail.png#only-dark){ align=right width=220 }
@@ -60,7 +60,7 @@ Betrachter öffnet und gespeichert oder geteilt werden kann.
 Leads haben den Chip **Konvertieren**: Konto, Kontakt und Verkaufschance wählen und bestätigen. Meldet EspoCRM ähnliche
 Datensätze, fragt die App, ob trotzdem fortgefahren werden soll.
 
-## Formulare
+## :material-form-select: Formulare
 
 ![Bearbeiten](screenshots/08-edit.png#only-light){ align=right width=220 }
 ![Bearbeiten](screenshots/dark/08-edit.png#only-dark){ align=right width=220 }

@@ -9,7 +9,7 @@ Die Dubas Send Erweiterung stellt einen eigenen HTMLizer-Helper zur Verfügung: 
 
 ---
 
-## Syntax und grundlegende Verwendung
+## :material-code-braces: Syntax und grundlegende Verwendung
 
 Die einfachste Einbindung in eine HTML-E-Mail-Vorlage erfordert keine zusätzlichen Parameter:
 
@@ -27,7 +27,7 @@ Ohne zusätzliche Optionen führt der Helper automatisch folgende Schritte aus:
 
 ---
 
-## Erweiterte Konfiguration mit Parametern
+## :material-tune: Erweiterte Konfiguration mit Parametern
 
 Sie können die Eigenschaften der Freigabe direkt im Tag anpassen:
 
@@ -45,7 +45,7 @@ Sie können die Eigenschaften der Freigabe direkt im Tag anpassen:
 
 ---
 
-## Vollständige Parameterübersicht
+## :material-tune: Vollständige Parameterübersicht
 
 | Parameter | Typ | Standard | Beschreibung |
 | --- | --- | --- | --- |
@@ -64,7 +64,7 @@ Sie können die Eigenschaften der Freigabe direkt im Tag anpassen:
 
 ---
 
-## Logik und Verarbeitung
+## :material-cogs: Logik und Verarbeitung
 
 * **Verarbeitung von Notizen:** Wenn das Eltern-Element eine Notiz (`Note`) ist, ermittelt der Helper automatisch den übergeordneten Datensatz der Notiz und verknüpft den Send-Datensatz entsprechend.
 * **Formatierung der Dateigrößen:** Dateigrößen in der HTML-Tabelle werden automatisch in gut lesbare Einheiten umgerechnet (KB, MB).

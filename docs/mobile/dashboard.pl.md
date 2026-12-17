@@ -6,7 +6,7 @@
 Pulpit jest **osobny dla każdego konta**: moduły, ich kolejność, kafle lub lista, liczniki i szybkie akcje są
 zapisywane oddzielnie.
 
-## Kafle modułów
+## :material-view-grid-outline: Kafle modułów
 
 ![Menu kafla](screenshots/04-tile-menu.png#only-light){ align=right width=220 }
 ![Menu kafla](screenshots/dark/04-tile-menu.png#only-dark){ align=right width=220 }
@@ -18,7 +18,7 @@ zapisywane oddzielnie.
     - **Przesuń**: przeciągnij kafel na miejsce innego, potem dotknij **Gotowe**.
     - **Usuń z pulpitu**: wrócisz do niego z ekranu układu pulpitu.
 
-## Szybkie akcje
+## :material-lightning-bolt-outline: Szybkie akcje
 
 ![Szybkie akcje](screenshots/02-quick-actions.png#only-light){ align=right width=220 }
 ![Szybkie akcje](screenshots/dark/02-quick-actions.png#only-dark){ align=right width=220 }
@@ -44,7 +44,7 @@ Wygląd wybierasz w **Układ pulpitu → Wygląd akcji**:
 - **Zawijane**: przyciski zawijają się na kilka wierszy.
 - **Menu**: jeden przycisk „Szybkie akcje" z rozwijaną listą.
 
-## Przycisk „+" (szybkie tworzenie)
+## :material-lightning-bolt-outline: Przycisk „+" (szybkie tworzenie)
 
 ![Menu tworzenia](screenshots/03-create-menu.png#only-light){ align=right width=220 }
 ![Menu tworzenia](screenshots/dark/03-create-menu.png#only-dark){ align=right width=220 }
@@ -54,21 +54,21 @@ Wygląd wybierasz w **Układ pulpitu → Wygląd akcji**:
 Opcjonalny okrągły przycisk do tworzenia rekordu w wybranym module. Jest **domyślnie wyłączony**; włącz go w układzie
 pulpitu i zaznacz moduły w jego menu. Do wyboru są tylko moduły, w których Twoja rola pozwala tworzyć rekordy.
 
-## Skróty na ikonie aplikacji
+## :material-apps: Skróty na ikonie aplikacji
 
 Przytrzymaj ikonę aplikacji na ekranie głównym, aby zobaczyć skróty: **Notatka głosowa**, **Skanuj dokument**,
 **Dodaj plik z telefonu** i **Skanuj kod**. Skrót otwiera aplikację (po odblokowaniu, jeśli blokada jest włączona) i
 uruchamia akcję.
 
-## Start timera
+## :material-timer-outline: Start timera
 
 Gdy jest moduł czasu pracy, na pulpicie jest dostępna szybka akcja **Rozpocznij naliczanie czasu**, dopóki żaden timer nie działa. Wybierz moduł, wyszukaj rekord i dotknij go; timer startuje od razu.
 
-## Działający timer
+## :material-timer-outline: Działający timer
 
 Gdy jest moduł czasu pracy i timer trwa, karta na górze pokazuje zegar, przycisk **Zakończ** i, jeśli moduł ma to
 pole, przełącznik **Płatny**. Zobacz [Czas pracy](time-tracking.md).
 
-## Odświeżanie
+## :material-refresh: Odświeżanie
 
 Pociągnij w dół, aby odświeżyć liczniki, metadane i timer.

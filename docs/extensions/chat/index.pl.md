@@ -4,7 +4,7 @@
 
 ---
 
-## W skrócie
+## :material-star-outline: W skrócie
 
 | | |
 |---|---|
@@ -18,13 +18,13 @@
 
 ---
 
-## Dlaczego powstał
+## :material-help-circle-outline: Dlaczego powstał
 
 Większość integracji czatu z systemami CRM polega na doklejeniu zewnętrznego widgetu SaaS i późniejszej synchronizacji transkrypcji. DubasChat przyjmuje odwrotne podejście: **konwersacja żyje w CRM od pierwszej wiadomości**. Odwiedzający, agent, Kontakt, Konto, zgłoszenie, baza wiedzy i ścieżka audytu korzystają z tych samych rekordów. Żadna zewnętrzna usługa nie przechowuje danych klientów i nie ma ryzyka awarii synchronizacji.
 
 ---
 
-## 1. Architektura
+## :material-sitemap-outline: 1. Architektura
 
 ### Kluczowe decyzje projektowe
 
@@ -43,7 +43,7 @@ Większość integracji czatu z systemami CRM polega na doklejeniu zewnętrznego
 
 ---
 
-## 2. Tożsamość i weryfikacja
+## :material-shield-lock-outline: 2. Tożsamość i weryfikacja
 
 **Adres email wpisany w formularzu czatu o niczym nie świadczy**, dlatego DubasChat nigdy nie traktuje go jako potwierdzonej tożsamości.
 
@@ -59,7 +59,7 @@ Większość integracji czatu z systemami CRM polega na doklejeniu zewnętrznego
 
 ---
 
-## 3. Ścieżka audytu i referencje do rekordów
+## :material-history: 3. Ścieżka audytu i referencje do rekordów
 
 Każdy rekord CRM wspomniany w dowolnej konwersacji (czaty zespołowe i czaty z klientami) jest zapisywany jako referencja:
 
@@ -70,7 +70,7 @@ Każdy rekord CRM wspomniany w dowolnej konwersacji (czaty zespołowe i czaty z 
 
 ---
 
-## 4. Powiadomienia Web Push
+## :material-bell-outline: 4. Powiadomienia Web Push
 
 Zaimplementowane od zera w PHP, bez użycia zewnętrznych SDK usług push:
 
@@ -83,7 +83,7 @@ Zaimplementowane od zera w PHP, bez użycia zewnętrznych SDK usług push:
 
 ---
 
-## 5. Model bezpieczeństwa
+## :material-shield-lock-outline: 5. Model bezpieczeństwa
 
 - **Publiczne punkty końcowe:** Weryfikacja hosta i origin, CSP z nonse, `frame-ancestors`, rate limiting (IP, widget, konwersacja), minimalny czas wypełniania formularza (2,5 s), bany.
 - **Tokeny sesyjne:** 24 losowe bajty, przechowywane wyłącznie jako hasze SHA-256, związane z urządzeniem, wygasające po 24h.
@@ -94,7 +94,7 @@ Zaimplementowane od zera w PHP, bez użycia zewnętrznych SDK usług push:
 
 ---
 
-## 6. Rozszerzalność dla programistów
+## :material-puzzle-outline: 6. Rozszerzalność dla programistów
 
 DubasChat udostępnia jasne punkty rozszerzeń jako standardowe hooki EspoCRM.
 
@@ -105,7 +105,7 @@ DubasChat udostępnia jasne punkty rozszerzeń jako standardowe hooki EspoCRM.
 
 ---
 
-## 7. Administracja i konfiguracja
+## :material-cog-outline: 7. Administracja i konfiguracja
 
 - Konfiguracja przez zwykłe rekordy EspoCRM oraz zakładkowe układy szczegółów (Ogólne, Agenci, Harmonogram, Wygląd, Teksty i formularz, Funkcje, Offline i zgłoszenia, Bezpieczeństwo).
 - Dedykowane zakresy uprawnień ról EspoCRM: dostęp do konsoli, czat zespołowy, tworzenie wątków, edycja wiadomości, czat w portalu.
@@ -113,7 +113,7 @@ DubasChat udostępnia jasne punkty rozszerzeń jako standardowe hooki EspoCRM.
 
 ---
 
-## 8. Status i roadmapa (v3.x)
+## :material-map-marker-distance: 8. Status i roadmapa (v3.x)
 
 **Ostatnio ukończono:**
 - Czat wsparcia na żywo w portalu EspoCRM z opcjonalną historią per klient.

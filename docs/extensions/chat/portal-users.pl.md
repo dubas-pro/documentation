@@ -4,7 +4,7 @@ Moduł integracji z Portalem Klienta EspoCRM dodaje zakładkę **„Wiadomości�
 
 ---
 
-## 1. Komunikacja z Personelem
+## :material-message-text-outline: 1. Komunikacja z Personelem
 
 - **Poziomy dostępu:** Konfiguracja uprawnień per użytkownik portalu:
   - *Brak dostępu*
@@ -19,7 +19,7 @@ Moduł integracji z Portalem Klienta EspoCRM dodaje zakładkę **„Wiadomości�
 
 ---
 
-## 2. Czat Wsparcia na Żywo w Portalu (Live Support)
+## :material-message-text-outline: 2. Czat Wsparcia na Żywo w Portalu (Live Support)
 
 - **Aktywacja widgetu:** Dowolny widget z flagą **„Dostępny w portalach”** może obsługiwać klientów portalu.
 - **Uruchomienie:** Klienci rozpoczynają czat przez menu *Nowa konwersacja → Wsparcie klienta*. Poza godzinami pracy wyświetla się komunikat offline widgetu.
@@ -31,7 +31,7 @@ Moduł integracji z Portalem Klienta EspoCRM dodaje zakładkę **„Wiadomości�
 
 ---
 
-## 3. Bezpieczeństwo i Linki do Rekordów w Portalu
+## :material-shield-lock-outline: 3. Bezpieczeństwo i Linki do Rekordów w Portalu
 
 Gdy w konwersacji z klientem portalu pojawi się link do rekordu CRM:
 

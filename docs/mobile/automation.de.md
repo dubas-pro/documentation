@@ -12,7 +12,7 @@ Ein freigegebener Empfänger erlaubt Automatisierungs-Apps, für ein Konto zu ha
 - Der Empfänger antwortet nur mit einem Toast, nie mit Inhalten von Datensätzen.
 - Funktioniert für jedes angemeldete Konto, nur online; offline wird nichts vorgemerkt.
 
-## Befehle
+## :material-console: Befehle
 
 | Befehl | Extras |
 |--------|--------|

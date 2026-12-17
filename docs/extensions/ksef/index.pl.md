@@ -74,7 +74,7 @@ Integracja Dubas KSeF to dedykowane rozszerzenie, które umożliwia płynną kom
 
 ---
 
-## Jak zacząć?
+## :material-book-plus-multiple: Jak zacząć?
 
 1. Kup i zainstaluj **[rozszerzenie Sales Pack](https://dubas.pro/link/sp)**
 2. Zainstaluj rozszerzenie KSeF
@@ -108,7 +108,7 @@ Domyślnie to zadanie automatycznie pobiera faktury przychodzące z KSeF co **5 
 
 ---
 
-## Powiązane artykuły
+## :material-link-variant: Powiązane artykuły
 
 * [Zarządzanie fakturami](./invoices.md)
 * [Faktury korygujące w KSeF](./credit-notes.md)

@@ -6,7 +6,7 @@
 Das Dashboard ist **pro Konto** einstellbar: Module, Reihenfolge, Kacheln oder Liste, Zähler und Schnellaktionen
 werden für jedes Konto getrennt gespeichert.
 
-## Modulkacheln
+## :material-view-grid-outline: Modulkacheln
 
 ![Kachelmenü](screenshots/04-tile-menu.png#only-light){ align=right width=220 }
 ![Kachelmenü](screenshots/dark/04-tile-menu.png#only-dark){ align=right width=220 }
@@ -19,7 +19,7 @@ werden für jedes Konto getrennt gespeichert.
     - **Verschieben**: Kachel auf den Platz einer anderen ziehen, dann **Fertig** tippen.
     - **Vom Dashboard entfernen**: Zurückholen im Dashboard-Layout.
 
-## Schnellaktionen
+## :material-lightning-bolt-outline: Schnellaktionen
 
 ![Schnellaktionen](screenshots/02-quick-actions.png#only-light){ align=right width=220 }
 ![Schnellaktionen](screenshots/dark/02-quick-actions.png#only-dark){ align=right width=220 }
@@ -46,7 +46,7 @@ Das Aussehen wählen Sie unter **Dashboard-Layout → Darstellung der Aktionen**
 ![Layout](screenshots/10-dashboard-layout.png#only-light){ align=right width=220 }
 ![Layout](screenshots/dark/10-dashboard-layout.png#only-dark){ align=right width=220 }
 
-## „+“-Schnellanlage
+## :material-lightning-bolt-outline: „+“-Schnellanlage
 
 ![Anlegen-Menü](screenshots/03-create-menu.png#only-light){ align=right width=220 }
 ![Anlegen-Menü](screenshots/dark/03-create-menu.png#only-dark){ align=right width=220 }
@@ -57,21 +57,21 @@ Eine optionale runde Schaltfläche, um in einem gewählten Modul einen Datensatz
 aus**; aktivieren Sie sie im Dashboard-Layout und haken Sie die Module für ihr Menü an. Angeboten werden nur Module,
 in denen Ihre Rolle das Anlegen erlaubt.
 
-## Verknüpfungen auf dem App-Symbol
+## :material-apps: Verknüpfungen auf dem App-Symbol
 
 Halten Sie das App-Symbol auf dem Startbildschirm gedrückt: **Sprachnotiz**, **Dokument scannen**, **Datei
 hinzufügen** und **Code scannen**. Die App öffnet sich (nach dem Entsperren, falls die App-Sperre aktiv ist) und
 startet die Aktion. „Code scannen“ öffnet direkt den Scanner.
 
-## Timer starten
+## :material-timer-outline: Timer starten
 
 Ist das Time-Tracker-Modul vorhanden, steht die Schnellaktion **Zeiterfassung starten** zur Verfügung, solange kein Timer läuft. Wählen Sie ein Modul, suchen Sie einen Datensatz und tippen Sie darauf; der Timer startet sofort.
 
-## Laufender Timer
+## :material-timer-outline: Laufender Timer
 
 Läuft ein Timer (Time-Tracker-Modul), zeigt eine Karte oben die Uhr, die Schaltfläche **Stopp** und, falls
 vorhanden, den Schalter **Abrechenbar**. Siehe [Zeiterfassung](time-tracking.de.md).
 
-## Aktualisieren
+## :material-refresh: Aktualisieren
 
 Nach unten ziehen, um Zähler, Metadaten und Timer zu aktualisieren.

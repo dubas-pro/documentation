@@ -6,7 +6,7 @@
 The dashboard is **per account**: modules, their order, tiles or list, counts and quick actions are stored
 separately for each account.
 
-## Module tiles
+## :material-view-grid-outline: Module tiles
 
 ![Tile menu](screenshots/04-tile-menu.png#only-light){ align=right width=220 }
 ![Tile menu](screenshots/dark/04-tile-menu.png#only-dark){ align=right width=220 }
@@ -18,7 +18,7 @@ separately for each account.
     - **Move**: drag the tile onto another tile's place, then tap **Done**.
     - **Remove from dashboard**: bring it back from the dashboard layout screen.
 
-## Quick actions
+## :material-lightning-bolt-outline: Quick actions
 
 ![Quick actions](screenshots/02-quick-actions.png#only-light){ align=right width=220 }
 ![Quick actions](screenshots/dark/02-quick-actions.png#only-dark){ align=right width=220 }
@@ -44,7 +44,7 @@ Choose the look in **Dashboard layout → Actions layout**:
 - **Wrapped**: the buttons wrap onto several rows.
 - **Menu**: one "Quick actions" button with a drop-down list.
 
-## "+" quick create
+## :material-lightning-bolt-outline: "+" quick create
 
 ![Create menu](screenshots/03-create-menu.png#only-light){ align=right width=220 }
 ![Create menu](screenshots/dark/03-create-menu.png#only-dark){ align=right width=220 }
@@ -54,20 +54,20 @@ Choose the look in **Dashboard layout → Actions layout**:
 An optional round button for creating a record in any module you pick. It is **off by default**; turn it on in the
 dashboard layout and tick the modules for its menu. Only modules where your role allows creating are offered.
 
-## Launcher shortcuts
+## :material-apps: Launcher shortcuts
 
 Long-press the app icon on the home screen for shortcuts to **Voice note**, **Scan a document**, **Add a file** and
 **Scan a code**. They open the app (after unlocking, if app lock is on) and start the action.
 
-## Starting a timer
+## :material-timer-outline: Starting a timer
 
 When the time tracker module is present, the **Start tracking time** quick action is available while no timer runs. Choose a module, search for a record and tap it; the timer starts at once.
 
-## Running timer
+## :material-timer-outline: Running timer
 
 When the time tracker module is present and a timer runs, a card at the top shows the clock, a **Stop** button and,
 if the module has the field, a **Billable** switch. See [Time tracking](time-tracking.md).
 
-## Refreshing
+## :material-refresh: Refreshing
 
 Pull down to refresh counts, metadata and the timer.

@@ -4,7 +4,7 @@ The agent console is a full-screen workspace inside EspoCRM designed for custome
 
 ---
 
-## 1. Inbox & Routing
+## :material-inbox-arrow-down-outline: 1. Inbox & Routing
 
 - **Queues:** Displays **Open** and **Recent** (last 24 hours) conversations; search by `#number`, name, email, or join code.
 - **Routing Algorithms:**
@@ -17,7 +17,7 @@ The agent console is a full-screen workspace inside EspoCRM designed for custome
 
 ---
 
-## 2. Conversation Handling
+## :material-forum-outline: 2. Conversation Handling
 
 - **Core Actions:** Take, Join, Leave. Atomic SQL updates prevent race conditions when taking chats.
 - **Transfers:** Configurable widget policy (never, offline target only, always). Features timeouts, decline/cancel options, and stay-in-chat flags.
@@ -33,7 +33,7 @@ The agent console is a full-screen workspace inside EspoCRM designed for custome
 
 ---
 
-## 3. Context Panel
+## :material-page-layout-sidebar-right: 3. Context Panel
 
 The side panel delivers complete customer and session context:
 
@@ -45,14 +45,14 @@ The side panel delivers complete customer and session context:
 
 ---
 
-## 4. CRM-Wide Notifications
+## :material-bell-outline: 4. CRM-Wide Notifications
 
 - **Leader-Tab Watcher:** Operates across a single browser tab for the entire CRM, eliminating duplicate audio and visual alerts across multiple tabs.
 - **Alert Channels:** Desktop notifications, soft two-tone audio chime, and Web Push for mobile devices and closed browsers.
 
 ---
 
-## 5. Forms on Demand
+## :material-form-select: 5. Forms on Demand
 
 Agents can send dynamic forms directly into live chats:
 
@@ -64,7 +64,7 @@ Agents can send dynamic forms directly into live chats:
 
 ---
 
-## 6. Team Chat (Internal Messaging)
+## :material-message-text-outline: 6. Team Chat (Internal Messaging)
 
 Slack-like internal messaging for staff members.
 

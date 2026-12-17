@@ -3,7 +3,7 @@
 Wszystko opiera się na **metadanych**: aplikacja czyta metadane, tłumaczenia i układy EspoCRM, więc standardowe i
 własne moduły oraz pola działają bez zmian w aplikacji.
 
-## Listy
+## :material-format-list-bulleted: Listy
 
 ![Lista](screenshots/05-list.png#only-light){ align=right width=220 }
 ![Lista](screenshots/dark/05-list.png#only-dark){ align=right width=220 }
@@ -26,7 +26,7 @@ wszystkie wyniki**. Potem:
 
 Akcje masowe wymagają połączenia i respektują Twoje uprawnienia.
 
-## Szczegóły rekordu
+## :material-card-text-outline: Szczegóły rekordu
 
 ![Szczegóły](screenshots/06-detail.png#only-light){ align=right width=220 }
 ![Szczegóły](screenshots/dark/06-detail.png#only-dark){ align=right width=220 }
@@ -60,7 +60,7 @@ przeglądarce z możliwością zapisu lub udostępnienia.
 Leady mają przycisk **Konwertuj**: wybierz Klienta, Kontakt i Szansę sprzedaży i potwierdź. Jeśli EspoCRM zgłosi
 podobne rekordy, aplikacja zapyta, czy kontynuować.
 
-## Formularze
+## :material-form-select: Formularze
 
 ![Edycja](screenshots/08-edit.png#only-light){ align=right width=220 }
 ![Edycja](screenshots/dark/08-edit.png#only-dark){ align=right width=220 }

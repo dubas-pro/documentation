@@ -12,7 +12,7 @@ Das **Send**-Modul verwaltet alle im System erstellten Freigabepakete.
 
 ---
 
-## Felddefinitionen
+## :material-form-textbox: Felddefinitionen
 
 | Feld | Technischer Name | Beschreibung |
 | :--- | :--- | :--- |
@@ -33,7 +33,7 @@ Das **Send**-Modul verwaltet alle im System erstellten Freigabepakete.
 
 ---
 
-## Zugriffsebenen (`accessLevel`)
+## :material-shield-lock-outline: Zugriffsebenen (`accessLevel`)
 
 * **Public (anyone with the link):** Öffentlich für jeden mit dem Link zugänglich.
 * **Internal:** Nur für angemeldete interne CRM-Benutzer.

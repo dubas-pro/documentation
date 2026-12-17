@@ -2,7 +2,7 @@
 
 **Settings → Backup** saves selected data of the app to a file and restores it later, for example on a new phone.
 
-## What you can include
+## :material-paperclip: What you can include
 
 | Part | Contents |
 |------|----------|
@@ -15,11 +15,11 @@ You decide for every backup which parts go in.
 !!! note
     A backup **never contains passwords or session tokens**, and it never changes security settings such as the app lock. After restoring on a new phone you sign in to your accounts again.
 
-## Password
+## :material-form-textbox-password: Password
 
 You can protect the file with a password (at least 8 characters). The file is then encrypted. **The password cannot be recovered**, so keep it safe. Without a password the file is a normal ZIP that you can open on a computer: notes are readable Markdown files with their photos.
 
-## Restoring
+## :material-backup-restore: Restoring
 
 1. Choose the backup file (and enter its password if it has one).
 2. Tick what to restore.

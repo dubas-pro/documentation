@@ -4,7 +4,7 @@ This section details the scheduled jobs (cron jobs) provided by the KSeF Integra
 
 ---
 
-## Scheduled Jobs Configuration
+## :material-calendar-clock: Scheduled Jobs Configuration
 
 The KSeF Integration provides the following scheduled jobs that can be configured in your system:
 
@@ -22,7 +22,7 @@ Shown as **Send offline24 documents to KSeF**. Every 15 minutes it sends invoice
 
 ---
 
-## Background Jobs
+## :material-calendar-clock: Background Jobs
 
 The KSeF Integration uses background jobs for processing various operations:
 

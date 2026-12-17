@@ -9,7 +9,7 @@ Rozszerzenie Dubas Send dostarcza dedykowany pomocnik szablonów HTMLizer: `{{du
 
 ---
 
-## Składnia i podstawowe użycie
+## :material-code-braces: Składnia i podstawowe użycie
 
 Podstawowe wywołanie w szablonie wiadomości e-mail nie wymaga podawania dodatkowych parametrów:
 
@@ -27,7 +27,7 @@ W przypadku wywołania bez parametrów pomocnik automatycznie:
 
 ---
 
-## Zaawansowana konfiguracja z parametrami
+## :material-tune: Zaawansowana konfiguracja z parametrami
 
 Możesz dostosować zachowanie i parametry wygenerowanego udostępnienia, przekazując opcje bezpośrednio w tagu:
 
@@ -45,7 +45,7 @@ Możesz dostosować zachowanie i parametry wygenerowanego udostępnienia, przeka
 
 ---
 
-## Pełna lista parametrów `{{dubasSend}}`
+## :material-tune: Pełna lista parametrów `{{dubasSend}}`
 
 | Parametr | Typ | Domyślna wartość | Opis |
 | --- | --- | --- | --- |
@@ -64,7 +64,7 @@ Możesz dostosować zachowanie i parametry wygenerowanego udostępnienia, przeka
 
 ---
 
-## Logika przetwarzania i bezpieczeństwo
+## :material-shield-lock-outline: Logika przetwarzania i bezpieczeństwo
 
 * **Obsługa notatek (Note Parent):** Jeśli rekordem nadrzędnym jest notatka (`Note`), pomocnik automatycznie sprawdzi encję nadrzędną samej notatki i przypisze rekord Send do odpowiedniego obiektu w CRM.
 * **Formatowanie rozmiaru plików:** Rozmiary plików w wyrenderowanej tabeli są automatycznie przeliczane na czytelne jednostki (KB, MB).

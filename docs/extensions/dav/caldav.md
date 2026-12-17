@@ -5,7 +5,7 @@
 !!! important "Important"
     **Always use the full path** in your CalDAV client: `https://example.com/dav/server.php`
 
-## Setting-up for users
+## :material-tune: Setting-up for users
 
 After administrator has set up DAV integration, users can enable it for their accounts.
 
@@ -17,7 +17,7 @@ Click *Dav* on the left panel. Then, check the *Enable* button and select *Calen
 
 ![External Accounts CalDAV](../../images/dav/external-accounts-caldav.png)
 
-## Parameters
+## :material-tune: Parameters
 
 - **Sync Direction**: Choose between *One-Way to EspoCRM*, *One-Way to CalDAV Client*, or *Two-Way (Bidirectional)* synchronization.
 - **Fetch Since**: The start date for fetching events.

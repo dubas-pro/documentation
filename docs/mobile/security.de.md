@@ -1,6 +1,6 @@
 # Sicherheit und Datenschutz
 
-## Ihre Daten unter Ihrer Kontrolle
+## :material-shield-account-outline: Ihre Daten unter Ihrer Kontrolle
 
 - Die App zeigt nur, was Ihre EspoCRM-Berechtigungen erlauben. Jede Aktion prüft Ihr Server, genau wie im Browser.
 - Ihr **Passwort wird nie gespeichert**. Nach der Anmeldung behält die App nur ein Sitzungs-Token, verschlüsselt mit
@@ -11,7 +11,7 @@
 - Heruntergeladene Dateien und PDFs liegen im privaten Speicher der App und werden beim Abmelden gelöscht.
 - Verbindungen nutzen HTTPS.
 
-## App-Sperre
+## :material-lock-outline: App-Sperre
 
 Einstellungen → Sicherheit:
 
@@ -21,7 +21,7 @@ Einstellungen → Sicherheit:
 - **Bildschirminhalt ausblenden** verhindert Screenshots, Bildschirmaufnahmen und die Vorschau in der App-Übersicht.
 - Die App-Sperre setzt eine eingerichtete Displaysperre am Telefon voraus.
 
-## Benachrichtigungen
+## :material-bell-outline: Benachrichtigungen
 
 Android-Benachrichtigungen enthalten nie Inhalte von Datensätzen, nur eine Zahl und den Kontonamen. Auch das lässt
 sich ausblenden (Einstellungen → Benachrichtigungen → Inhalt ausblenden).

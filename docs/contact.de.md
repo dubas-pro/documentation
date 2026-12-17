@@ -5,7 +5,7 @@ Sie können uns gerne auf folgenden Wegen erreichen:
 1. Schreiben Sie uns eine E-Mail an [contact@dubas.pro](mailto:contact@dubas.pro).
 2. Vereinbaren Sie ein [Online-Meeting](https://dubas.pro/book) mit uns.
 
-## So beauftragen Sie unsere Dienstleistungen
+## :material-cart-outline: So beauftragen Sie unsere Dienstleistungen
 
 1. Senden Sie uns per E-Mail die Details Ihres Anliegens.
 2. Geben Sie uns einige Tage Zeit, damit wir Ihnen einen Kostenvoranschlag erstellen können.

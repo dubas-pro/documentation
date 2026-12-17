@@ -10,7 +10,7 @@ pokazuje i edytuje rekordy zgodnie z **Twoimi uprawnieniami w CRM**. O tym, co m
     Zrzuty ekranu w dokumentacji pochodzą z angielskiej wersji interfejsu. Nazwy przycisków w tekście są podane po
     polsku, tak jak w aplikacji.
 
-## Co potrafi
+## :material-star-outline: Co potrafi
 
 | Obszar | Najważniejsze |
 |--------|---------------|
@@ -34,7 +34,7 @@ pokazuje i edytuje rekordy zgodnie z **Twoimi uprawnieniami w CRM**. O tym, co m
 | [Bezpieczeństwo](security.md) | Szyfrowanie, blokada aplikacji, ochrona przed modyfikacją |
 | [Ustawienia](settings.md) | Wszystkie ustawienia |
 
-## Wymagania
+## :material-playlist-check: Wymagania
 
 - Android 8.0 lub nowszy.
 - Serwer EspoCRM dostępny przez HTTPS.

@@ -1,6 +1,6 @@
 # Setting-up for Administrators
 
-## Installation
+## :material-view-grid-plus: Installation
 
 1. Login as an administrator.
 2. Go to Administration > Extensions.
@@ -9,7 +9,7 @@
 
 For more information, check out the Official EspoCRM documentation on [Managing Extensions](https://docs.espocrm.com/administration/extensions/).
 
-## Setup
+## :material-tune: Setup
 
 1. Login as an administrator.
 2. Navigate to Administration > Integrations.
@@ -17,7 +17,7 @@ For more information, check out the Official EspoCRM documentation on [Managing 
 4. Enable it.
 5. Save settings.
 
-## Access control
+## :material-shield-lock-outline: Access control
 
 **Important:** By default, regular users don't have access to DAV integration. You need to create a role with the appropriate permissions and assign it to users who should have access to DAV services.
 
@@ -42,7 +42,7 @@ For more information, check out the Official EspoCRM documentation on [Managing 
    - WebDAV
    - Documents and/or Knowledge Base
 
-## Configuring the web server
+## :material-server: Configuring the web server
 
 - [Apache](web-server/apache.md)
 - [Nginx](web-server/nginx.md)

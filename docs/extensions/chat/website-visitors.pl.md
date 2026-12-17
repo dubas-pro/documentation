@@ -4,14 +4,14 @@ Widget czatu na stronę internetową to lekki, autonomiczny interfejs JavaScript
 
 ---
 
-## 1. Osadzanie i Dostępność
+## :material-code-tags: 1. Osadzanie i Dostępność
 
 - **Kod osadzenia:** Jednoliniowy skrypt generowany automatycznie na rekordzie widgetu.
 - **Zabezpieczenie domen (`allowedDomains`):** Kontroluje, które witryny mogą osadzać widget (egzekwowane przez nagłówek CSP `frame-ancestors`). Sam CRM jest zawsze dozwolony, co umożliwia uruchamianie widgetu wewnątrz EspoCRM.
 
 ---
 
-## 2. Wygląd i Personalizacja
+## :material-palette-outline: 2. Wygląd i Personalizacja
 
 - **Motywy:** 5 wbudowanych stylów (niebieski, zielony, fioletowy, pomarańczowy, ciemny) oraz pełna **customowa paleta kolorów** (główny, tło, tekst, osobne kolory dymków dla gościa i agenta).
 - **Stylistyka:** Wybór kroju czcionki (systemowa, szeryfowa, zaokrąglona), promień zaokrąglenia rogów, pozycja (lewy lub prawy dolny róg).
@@ -21,7 +21,7 @@ Widget czatu na stronę internetową to lekki, autonomiczny interfejs JavaScript
 
 ---
 
-## 3. Konfiguracja Przed Rozpoczęciem Czatu
+## :material-message-text-outline: 3. Konfiguracja Przed Rozpoczęciem Czatu
 
 - **Kreator formularza wstępnego (Pre-chat):** Pola tekstowe, email, telefon, liczba, data, lista rozwijana (select), pole tekstowe (textarea) oraz checkbox. Flaga wymagalności, placeholdery oraz opcja układu dwukolumnowego („połowa szerokości”).
 - **Kategoria/Temat:** Pole tematu sterowane opcjami z rzeczywistego pola CRM (np. kategoria zgłoszenia), pozwalające trasować czat do konkretnego zespołu.
@@ -30,14 +30,14 @@ Widget czatu na stronę internetową to lekki, autonomiczny interfejs JavaScript
 
 ---
 
-## 4. Obsługa Bezczynności i Tryb Offline
+## :material-wifi-off: 4. Obsługa Bezczynności i Tryb Offline
 
 - **Tryb offline:** Gdy żaden agent nie jest dostępny, widget przekształca się w formularz zgłoszeniowy (z polityką ponownego użycia leada lub zawsze nowego leada, domyślnymi wartościami zgłoszenia i przypisaniem do zespołu) lub ukrywa się całkowicie.
 - **Integracja z botem (n8n):** Tryby „najpierw bot” lub „bot w trybie offline”.
 
 ---
 
-## 5. Funkcjonalności w Podczas Rozmowy
+## :material-message-text-outline: 5. Funkcjonalności w Podczas Rozmowy
 
 - **Załączniki:** Przesyłanie plików i zrzutów ekranu ze schowka z limitem rozmiaru ustawianym per widget.
 - **Wyszukiwanie w bazie wiedzy:** Bezpośrednio w widgecie, z ograniczeniem do wybranych kategorii. Artykuły podzielone są na *publiczne* oraz *na żądanie* (widoczne dla gościa dopiero po rekomendacji agenta).
@@ -48,7 +48,7 @@ Widget czatu na stronę internetową to lekki, autonomiczny interfejs JavaScript
 
 ---
 
-## 6. Śledzenie Odwiedzających i Czat Proaktywny
+## :material-message-text-outline: 6. Śledzenie Odwiedzających i Czat Proaktywny
 
 - **Lista odwiedzających:** Widok na żywo osób przebywających obecnie na stronie (per widget, tryb opt-in).
 - **Wiadomość proaktywna:** Agenci mogą wysłać proaktywną wiadomość, która otwiera okno czatu odwiedzającemu, z konfigurowalnym czasem ważności.

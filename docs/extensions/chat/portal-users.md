@@ -4,7 +4,7 @@ The EspoCRM Customer Portal module adds a dedicated **"Messages"** tab, bringing
 
 ---
 
-## 1. Staff Messaging
+## :material-message-text-outline: 1. Staff Messaging
 
 - **Access Levels:** Per-user portal access controls:
   - *None*
@@ -19,7 +19,7 @@ The EspoCRM Customer Portal module adds a dedicated **"Messages"** tab, bringing
 
 ---
 
-## 2. Live Support Chat in Portal
+## :material-message-text-outline: 2. Live Support Chat in Portal
 
 - **Widget Enablement:** Any widget marked **"Available in portals"** can serve portal customers.
 - **Customer Initiation:** Started via *New Conversation → Customer Support*. Displays offline message outside working hours.
@@ -31,7 +31,7 @@ The EspoCRM Customer Portal module adds a dedicated **"Messages"** tab, bringing
 
 ---
 
-## 3. Portal Link Security & Permissions
+## :material-shield-lock-outline: 3. Portal Link Security & Permissions
 
 When CRM record links appear in portal conversations (Team Chat or Live Support):
 

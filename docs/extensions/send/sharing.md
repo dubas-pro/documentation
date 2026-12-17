@@ -9,14 +9,14 @@ The Public Sharing Page is the web interface displayed when a customer opens the
 
 ---
 
-## File Delivery Behavior
+## :material-cogs: File Delivery Behavior
 
 1. **Single File Delivery:** If a single file is shared and `forceListView` is disabled, the browser immediately initiates the file download.
 2. **Multiple Files / List View:** If multiple files are shared (or `forceListView` is enabled), recipients are presented with the modern List View interface.
 
 ---
 
-## Page Elements
+## :material-page-layout-body: Page Elements
 
 * **Header & Metadata:** Displays sender name, share date, file counter badge, and total file size badge.
 * **Introductory Text:** Displays custom global introductory messages or record notes.
@@ -26,7 +26,7 @@ The Public Sharing Page is the web interface displayed when a customer opens the
 
 ---
 
-## Access Restrictions & Privacy
+## :material-shield-lock-outline: Access Restrictions & Privacy
 
 For restricted links (`Internal`, `Portal`, `Authenticated`):
 

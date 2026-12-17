@@ -6,7 +6,7 @@
 A native Android client for [EspoCRM](https://www.espocrm.com/). You sign in with your own CRM account and the app
 shows and edits records according to **your CRM permissions**. The server decides what you can see and change, exactly as in the browser.
 
-## What it does
+## :material-star-outline: What it does
 
 | Area | Highlights |
 |------|-----------|
@@ -30,7 +30,7 @@ shows and edits records according to **your CRM permissions**. The server decide
 | [Security](security.md) | Encryption, app lock, anti-tampering |
 | [Settings](settings.md) | Every setting explained |
 
-## Requirements
+## :material-playlist-check: Requirements
 
 - Android 8.0 or newer.
 - An EspoCRM server reachable over HTTPS.

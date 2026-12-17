@@ -12,7 +12,7 @@ The **Send** entity stores and manages all file-sharing packages created within 
 
 ---
 
-## Field Definitions
+## :material-form-textbox: Field Definitions
 
 | Field | Technical Name | Description |
 | :--- | :--- | :--- |
@@ -33,7 +33,7 @@ The **Send** entity stores and manages all file-sharing packages created within 
 
 ---
 
-## Access Levels (`accessLevel`)
+## :material-shield-lock-outline: Access Levels (`accessLevel`)
 
 Secure your shares by assigning strict authorization requirements:
 

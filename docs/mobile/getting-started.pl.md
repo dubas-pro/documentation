@@ -1,6 +1,6 @@
 # Pierwsze kroki
 
-## Logowanie
+## :material-login: Logowanie
 
 1. Wpisz **adres serwera** (ten sam co w przeglądarce), **nazwę użytkownika** i **hasło**.
 2. Jeśli konto ma uwierzytelnianie dwuskładnikowe, aplikacja poprosi o kod w drugim kroku.
@@ -17,7 +17,7 @@ Keystore.
 - Passkeys (WebAuthn) działają w widoku WWW, jeśli obsługuje je Twój dostawca logowania.
 - Widok WWW nie ma mostków JavaScript ani dostępu do plików, a po zamknięciu czyści ciasteczka i dane.
 
-## Wiele kont
+## :material-account-multiple-outline: Wiele kont
 
 To krótkie podsumowanie; szczegóły w [Wiele kont](accounts.md).
 
@@ -39,11 +39,11 @@ Ustawienia → Konta → dotknij konta:
 - **Wylogowanie** z konta. Token na serwerze jest unieważniany (w miarę możliwości), a pamięć podręczna, kolejka i
   ustawienia konta znikają z urządzenia.
 
-## Błędy sesji
+## :material-alert-circle-outline: Błędy sesji
 
 - Odrzucony token (401) wylogowuje konto i wraca do ekranu logowania.
 - Brak uprawnień (403) pokazuje komunikat „brak uprawnień" zamiast awarii.
 
-## Portal klienta
+## :material-account-group-outline: Portal klienta
 
 Jeśli Twój EspoCRM ma portal klienta, wpisz jego adres (np. `firma.pl/portal/`) jako serwer i zaloguj się użytkownikiem portalowym. Zobaczysz to, co pokazuje portal: rekordy i pola dozwolone dla Twojej roli portalowej.

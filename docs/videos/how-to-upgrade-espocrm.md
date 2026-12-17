@@ -2,7 +2,7 @@
 
 ![type:video](https://www.youtube.com/embed/b-qzHjLh688)
 
-## Description
+## :material-text-box-outline: Description
 
 In this tutorial you find out how to upgrade EspoCRM application through CLI.
 

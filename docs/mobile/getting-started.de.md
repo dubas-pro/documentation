@@ -1,6 +1,6 @@
 # Erste Schritte
 
-## Anmeldung
+## :material-login: Anmeldung
 
 1. Geben Sie die **Serveradresse** (wie im Browser), Ihren **Benutzernamen** und Ihr **Passwort** ein.
 2. Ist die Zwei-Faktor-Authentifizierung aktiv, fragt die App in einem zweiten Schritt nach dem Code.
@@ -17,7 +17,7 @@ einem Schlüssel aus dem Android Keystore.
 - Passkeys (WebAuthn) funktionieren in der Webansicht, wenn Ihr Identitätsanbieter sie unterstützt.
 - Die Webansicht hat keinen Dateizugriff und löscht beim Schließen Cookies und Daten.
 
-## Mehrere Konten
+## :material-account-multiple-outline: Mehrere Konten
 
 Das ist eine kurze Zusammenfassung; Details unter [Mehrere Konten](accounts.de.md).
 
@@ -40,11 +40,11 @@ Einstellungen → Konten → Konto antippen:
 - **Abmelden**: Das Token auf dem Server wird (soweit möglich) ungültig gemacht; Zwischenspeicher, Warteschlange und
   Einstellungen des Kontos werden vom Gerät entfernt.
 
-## Sitzungsfehler
+## :material-alert-circle-outline: Sitzungsfehler
 
 - Ein abgelehntes Token (401) meldet das Konto ab und führt zur Anmeldung zurück.
 - Fehlende Berechtigungen (403) zeigen die Meldung „keine Berechtigung“ statt eines Absturzes.
 
-## Kundenportal
+## :material-account-group-outline: Kundenportal
 
 Hat Ihr EspoCRM ein Kundenportal, geben Sie dessen Adresse (zum Beispiel `firma.de/portal/`) als Server ein und melden Sie sich mit Ihrem Portalbenutzer an. Sie sehen, was das Portal Ihnen zeigt: die Datensätze und Felder, die Ihre Portalrolle erlaubt.

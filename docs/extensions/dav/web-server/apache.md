@@ -2,7 +2,7 @@
 
 The following instructions are made for Apache web server configuration on **Ubuntu**. If you are using a different operating system or web server, you may need to adjust the instructions accordingly.
 
-## PHP Configuration
+## :material-language-php: PHP Configuration
 
 Make sure that the PHP configuration is set up correctly with SOAP extension enabled. You can check this by running the following command:
 
@@ -24,7 +24,7 @@ sudo service apache2 restart
     sudo apt-get install php8.1-soap
     ```
 
-## Apache Configuration
+## :material-server: Apache Configuration
 
 Your Apache configuration file should have the following settings:
 

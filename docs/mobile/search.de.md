@@ -1,6 +1,6 @@
 # Suche und Scannen
 
-## Globale Suche
+## :material-magnify: Globale Suche
 
 ![Suche](screenshots/09-search.png#only-light){ align=right width=220 }
 ![Suche](screenshots/dark/09-search.png#only-dark){ align=right width=220 }
@@ -9,7 +9,7 @@ Die Lupe in jeder oberen Leiste öffnet die Suche in allen Modulen, die Sie lese
 verzögert während der Eingabe und zeigen Symbol und Namen des Moduls. Tippen Sie auf ein Ergebnis, um den Datensatz
 zu öffnen.
 
-## Barcode- und QR-Scanner
+## :material-barcode-scan: Barcode- und QR-Scanner
 
 Die Scan-Schaltfläche im Suchfeld (oder die Aktion **Code scannen**, auch als Verknüpfung auf dem App-Symbol) öffnet
 den Google-Codescanner. Der gescannte Wert wird sofort gesucht.

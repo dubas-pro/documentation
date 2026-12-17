@@ -191,7 +191,7 @@ Use **Items to List** to set how many errors are listed.
 
 Click a tile, a month, a bar or a chart part in any finance dashlet to open the list of documents it is based on, with net, VAT and gross amounts and a link to each document. Receivables and payables show the amount due and due date. The list respects the dashlet options (KSeF profile, KSeF-only) and your access rights, and shows up to 500 documents.
 
-## Which documents are counted
+## :material-file-multiple-outline: Which documents are counted
 
 | Document | Counted by | Not counted |
 |---|---|---|

@@ -4,7 +4,7 @@
 
 ---
 
-## At a glance
+## :material-star-outline: At a glance
 
 | | |
 |---|---|
@@ -18,13 +18,13 @@
 
 ---
 
-## Why it exists
+## :material-help-circle-outline: Why it exists
 
 Most CRM chat integrations bolt a third-party SaaS widget onto the CRM and sync transcripts after the fact. DubasChat takes the opposite approach: **the conversation lives in the CRM from the first message**. The visitor, the agent, the Contact, the Account, the ticket, the knowledge base and the audit trail are all the same records. No external service holds customer data, and there is no sync to break.
 
 ---
 
-## 1. Architecture
+## :material-sitemap-outline: 1. Architecture
 
 ### Core design decisions
 
@@ -43,7 +43,7 @@ Most CRM chat integrations bolt a third-party SaaS widget onto the CRM and sync 
 
 ---
 
-## 2. Identity and Verification
+## :material-shield-lock-outline: 2. Identity and Verification
 
 **An email typed into a chat form proves nothing**, so DubasChat never treats it as verified identity.
 
@@ -59,7 +59,7 @@ Most CRM chat integrations bolt a third-party SaaS widget onto the CRM and sync 
 
 ---
 
-## 3. Record References & Audit Trail
+## :material-history: 3. Record References & Audit Trail
 
 Every CRM record mentioned in any conversation (team chats and customer chats) is stored as a reference:
 
@@ -70,7 +70,7 @@ Every CRM record mentioned in any conversation (team chats and customer chats) i
 
 ---
 
-## 4. Web Push Notifications
+## :material-bell-outline: 4. Web Push Notifications
 
 Implemented from scratch in PHP, with no third-party push service SDK:
 
@@ -83,7 +83,7 @@ Implemented from scratch in PHP, with no third-party push service SDK:
 
 ---
 
-## 5. Security Model
+## :material-shield-lock-outline: 5. Security Model
 
 - **Public endpoints:** Host/origin checks, CSP with nonce, `frame-ancestors`, rate limits (IP, widget, conversation), minimum form fill time (2.5 s), bans.
 - **Session tokens:** 24 random bytes, SHA-256 hashed, bound to device, 24h expiry.
@@ -94,7 +94,7 @@ Implemented from scratch in PHP, with no third-party push service SDK:
 
 ---
 
-## 6. Extensibility for Developers
+## :material-puzzle-outline: 6. Extensibility for Developers
 
 Exposes clear extension points as standard EspoCRM hooks:
 
@@ -105,7 +105,7 @@ Exposes clear extension points as standard EspoCRM hooks:
 
 ---
 
-## 7. Administration
+## :material-cog-outline: 7. Administration
 
 - Configured through regular EspoCRM records and tabbed layouts (General, Agents, Schedule, Appearance, Texts and form, Features, Offline and tickets, Security).
 - Permissions use EspoCRM roles with dedicated scopes (console, team chat, thread creation, message editing, portal messaging).
@@ -113,7 +113,7 @@ Exposes clear extension points as standard EspoCRM hooks:
 
 ---
 
-## 8. Status and Roadmap (v3.x)
+## :material-map-marker-distance: 8. Status and Roadmap (v3.x)
 
 **Recently completed:**
 - Live support chat inside the EspoCRM portal, with optional per-customer history.

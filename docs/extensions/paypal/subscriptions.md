@@ -46,7 +46,7 @@
 10. **Cancelled** – PayPal confirmed cancellation of subscription.
 11. **Expired** – subscription is expired.
 
-## Explanation of filters
+## :material-filter-outline: Explanation of filters
 
 1. **Actual** – filter will show all subscriptions which are in status:
    1. Draft

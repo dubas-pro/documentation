@@ -14,7 +14,7 @@ Moduł **Send** odpowiada za przechowywanie oraz zarzadzanie wszystkimi utworzon
 
 ---
 
-## Szczegółowy opis pól rekordu Send
+## :material-card-text-outline: Szczegółowy opis pól rekordu Send
 
 | Pole | Nazwa techniczna | Opis |
 | :--- | :--- | :--- |
@@ -35,7 +35,7 @@ Moduł **Send** odpowiada za przechowywanie oraz zarzadzanie wszystkimi utworzon
 
 ---
 
-## Poziomy dostępu (`accessLevel`)
+## :material-shield-lock-outline: Poziomy dostępu (`accessLevel`)
 
 Rozszerzenie umożliwia precyzyjne ograniczenie kręgu odbiorców pliku:
 

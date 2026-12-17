@@ -9,7 +9,7 @@ The Dubas Send extension provides a native HTMLizer helper tag: `{{dubasSend}}`.
 
 ---
 
-## Basic Syntax & Usage
+## :material-code-braces: Basic Syntax & Usage
 
 The simplest call within an HTML email template requires no additional parameters:
 
@@ -27,7 +27,7 @@ When invoked without explicit options, the helper automatically:
 
 ---
 
-## Advanced Usage with Parameters
+## :material-tune: Advanced Usage with Parameters
 
 Customize generated Send parameters directly inside the template tag:
 
@@ -45,7 +45,7 @@ Customize generated Send parameters directly inside the template tag:
 
 ---
 
-## Complete Parameter Reference
+## :material-tune: Complete Parameter Reference
 
 | Parameter | Type | Default | Description |
 | --- | --- | --- | --- |
@@ -64,7 +64,7 @@ Customize generated Send parameters directly inside the template tag:
 
 ---
 
-## Execution Logic & Safety
+## :material-cogs: Execution Logic & Safety
 
 * **Note Parent Handling:** If the parent record is a `Note`, the helper checks the parent entity of the note itself and assigns the Send record accordingly.
 * **File Size Formatting:** Attachment file sizes in the generated HTML table are formatted into human-readable units (KB, MB).

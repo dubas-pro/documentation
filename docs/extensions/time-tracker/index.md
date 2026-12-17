@@ -16,10 +16,10 @@ Password: **dubas**
   <iframe width="1280" height="400" src="https://www.youtube.com/embed/urG_ZcYL1Fk" frameborder="0" allowfullscreen></iframe>
 </div>
 
-## Time Tracker in custom entities
+## :material-clock-outline: Time Tracker in custom entities
 If you'd like to enable Time Tracker in custom entity, please go into **Administration > Entity Manager > Time Sheet > Fields > Parent** andd add custom entity to allowed entities list.
 
 After that please refresh page with entity and enjoy using Time Tracker.
 
-## Our plans
+## :material-cart-outline: Our plans
 You can check our current plans for this extension on [our website](https://dubas.pro/link/time-tracker#issues).

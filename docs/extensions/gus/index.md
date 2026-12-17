@@ -56,7 +56,7 @@ You can now use the integration to create new customer records based on identifi
     Please remember that majority of fields in GUS are optional. If any of above fields is not filled in registry, it'll leave respective field in EspoCRM empty.
 
 
-## How to obtain GUS API key
+## :material-key-variant: How to obtain GUS API key
 GUS Integration required API key from GUS registry. To obtain API key, you have to send an email. You can find details on [official website](https://api.stat.gov.pl/Home/RegonApi?lang=en)
 
 ## :material-alert-circle-outline: Limitations

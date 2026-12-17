@@ -56,7 +56,7 @@ Możesz teraz używać integracji do tworzenia nowych rekordów klientów na pod
     Pamiętaj, że większość pól w GUS jest opcjonalna. Jeśli którekolwiek z powyższych pól nie jest uzupełnione w rejestrze, odpowiadające mu pole w EspoCRM pozostanie puste.
 
 
-## Jak uzyskać klucz API GUS
+## :material-key-variant: Jak uzyskać klucz API GUS
 Integracja GUS wymaga klucza API z rejestru GUS. Aby go uzyskać, należy wysłać wiadomość e-mail. Szczegóły znajdziesz na [oficjalnej stronie](https://api.stat.gov.pl/Home/RegonApi?lang=en)
 
 ## :material-alert-circle-outline: Ograniczenia
