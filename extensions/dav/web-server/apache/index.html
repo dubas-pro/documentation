@@ -841,7 +841,7 @@
         <li class="md-nav__item">
   <a href="#php-configuration" class="md-nav__link">
     <span class="md-ellipsis">
-      PHP Configuration
+       PHP Configuration
     </span>
   </a>
   
@@ -850,7 +850,7 @@
         <li class="md-nav__item">
   <a href="#apache-configuration" class="md-nav__link">
     <span class="md-ellipsis">
-      Apache Configuration
+       Apache Configuration
     </span>
   </a>
   
@@ -2563,7 +2563,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../../mobile/demo/" class="md-nav__link">
+      <a href="/mobile/demo/" class="md-nav__link">
         
   
   <span class="md-ellipsis">
@@ -2689,7 +2689,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../../mobile/automations.md" class="md-nav__link">
+      <a href="../../../../mobile/automation/" class="md-nav__link">
         
   
   <span class="md-ellipsis">
@@ -3163,7 +3163,7 @@
         <li class="md-nav__item">
   <a href="#php-configuration" class="md-nav__link">
     <span class="md-ellipsis">
-      PHP Configuration
+       PHP Configuration
     </span>
   </a>
   
@@ -3172,7 +3172,7 @@
         <li class="md-nav__item">
   <a href="#apache-configuration" class="md-nav__link">
     <span class="md-ellipsis">
-      Apache Configuration
+       Apache Configuration
     </span>
   </a>
   
@@ -3198,7 +3198,7 @@
 
 <div><h1 id="apache-web-server-configuration-for-dav">Apache Web Server Configuration for DAV<a class="headerlink" href="#apache-web-server-configuration-for-dav" title="Permanent link">¶</a></h1>
 <p>The following instructions are made for Apache web server configuration on <strong>Ubuntu</strong>. If you are using a different operating system or web server, you may need to adjust the instructions accordingly.</p>
-<h2 id="php-configuration">PHP Configuration<a class="headerlink" href="#php-configuration" title="Permanent link">¶</a></h2>
+<h2 id="php-configuration"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 24 24"><path d="M12 18.08c-6.63 0-12-2.72-12-6.08s5.37-6.08 12-6.08S24 8.64 24 12s-5.37 6.08-12 6.08m-5.19-7.95c.54 0 .91.1 1.09.31.18.2.22.56.13 1.03-.1.53-.29.87-.58 1.09-.28.22-.71.33-1.29.33h-.87l.53-2.76h.99m-3.5 5.55h1.44l.34-1.75h1.23c.54 0 .98-.06 1.33-.17.35-.12.67-.31.96-.58.24-.22.43-.46.58-.73.15-.26.26-.56.31-.88.16-.78.05-1.39-.33-1.82-.39-.44-.99-.65-1.82-.65H4.59l-1.28 6.58m7.25-8.33-1.28 6.58h1.42l.74-3.77h1.14c.36 0 .6.06.71.18.11.12.13.34.07.66l-.57 2.93h1.45l.59-3.07c.13-.62.03-1.07-.27-1.36-.3-.27-.85-.4-1.65-.4h-1.27L12 7.35h-1.44M18 10.13c.55 0 .91.1 1.09.31.18.2.22.56.13 1.03-.1.53-.29.87-.57 1.09-.29.22-.72.33-1.3.33h-.85l.5-2.76h1m-3.5 5.55h1.44l.34-1.75h1.22c.55 0 1-.06 1.35-.17.35-.12.65-.31.95-.58.24-.22.44-.46.58-.73.15-.26.26-.56.32-.88.15-.78.04-1.39-.34-1.82-.36-.44-.99-.65-1.82-.65h-2.75l-1.29 6.58Z"></path></svg></span> PHP Configuration<a class="headerlink" href="#php-configuration" title="Permanent link">¶</a></h2>
 <p>Make sure that the PHP configuration is set up correctly with SOAP extension enabled. You can check this by running the following command:</p>
 <div class="highlight"><pre><span></span><code>php<span class="w"> </span>-m<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>soap
 </code></pre></div>
@@ -3213,7 +3213,7 @@ sudo<span class="w"> </span>service<span class="w"> </span>apache2<span class="w
 </p><div class="highlight"><pre><span></span><code>sudo apt-get install php8.1-soap
 </code></pre></div>
 </div>
-<h2 id="apache-configuration">Apache Configuration<a class="headerlink" href="#apache-configuration" title="Permanent link">¶</a></h2>
+<h2 id="apache-configuration"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 24 24"><path d="M4 1h16a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1m0 8h16a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-4a1 1 0 0 1 1-1m0 8h16a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-4a1 1 0 0 1 1-1M9 5h1V3H9v2m0 8h1v-2H9v2m0 8h1v-2H9v2M5 3v2h2V3H5m0 8v2h2v-2H5m0 8v2h2v-2H5Z"></path></svg></span> Apache Configuration<a class="headerlink" href="#apache-configuration" title="Permanent link">¶</a></h2>
 <p>Your Apache configuration file should have the following settings:</p>
 <div class="highlight"><pre><span></span><code>&lt;IfModule mod_rewrite.c&gt;
     RewriteEngine on
@@ -3248,7 +3248,7 @@ sudo<span class="w"> </span>service<span class="w"> </span>apache2<span class="w
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1-2.1-2M12.5 7v5.2l4 2.4-1 1L11 13V7h1.5M11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2v1.8Z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="June 12, 2024 16:09:57 UTC">June 12, 2024</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 17, 2026 11:15:30 UTC">December 17, 2026</span>
   </span>
 
     
@@ -3391,8 +3391,6 @@ sudo<span class="w"> </span>service<span class="w"> </span>apache2<span class="w
     
   
       <script src="../../../../assets/javascripts/bundle.d7c377c4.min.js"></script>
-      
-        <script src="../../../../js/chat.js"></script>
       
         <script src="../../../../js/matomo.js"></script>
       
