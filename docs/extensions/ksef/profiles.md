@@ -4,6 +4,9 @@ This section guides you through setting up and managing KSeF Profiles. By config
 
 **Quick link:** [Open KSeF Profile Settings](https://dubas.pro/redirect/#KsefProfile)
 
+!!! danger "KSeF tokens stop working in 2027"
+    From 2027, KSeF will no longer accept tokens. Profiles with **Authorization Type** set to **Token** will stop sending and receiving invoices. Switch them to **Certificate** before the end of 2026 – see [Authorization](./authorization.md#how-to-generate-ksef-certificates).
+
 ---
 
 ## :material-book-plus-multiple: How to Configure a KSeF Profile
@@ -24,8 +27,8 @@ The integration supports multiple KSeF Profiles, enabling the management of seve
     * *Note: This field is locked and cannot be edited after the profile is saved.*
 * **Type:** Select the KSeF environment (Production, Demo, or Test) that matches your credentials.
 * **Profile Type:** Select **Own** if this represents your primary business entity.
-* **Authorization Type:** Choose between **Token** or **Certificate** based on your preferred security method.
-* **Token:** Paste the authentication token generated in the KSeF portal.
+* **Authorization Type:** Choose **Certificate**. **Token** still works, but only until the end of 2026.
+* **Token:** Paste the authentication token generated in the KSeF portal. Tokens stop working in 2027.
 * **Authorization Certificate:** The certificate used to establish a secure connection with the KSeF platform.
 * **Offline Certificate:** The certificate used specifically for signing invoices in offline mode. Without it, invoices cannot be issued when KSeF is unavailable – see [Offline mode](./offline.md).
 

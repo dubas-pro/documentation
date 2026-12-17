@@ -1,5 +1,8 @@
 ## :material-download-box: How to configure test profile?
 
+!!! warning "Tokens work only until the end of 2026"
+    This guide uses a token, which is the quickest way to try the test environment. From 2027 KSeF will stop accepting tokens, also in the test environment. For anything that should keep working, use a [certificate](./authorization.md#how-to-generate-ksef-certificates).
+
 1. Go to [test environment](https://ap-test.ksef.mf.gov.pl/web/login).
 2. Click on `Zaloguj uwierzytelnieniem testowym`.
 3. Enter any test NIP number into fields `NIP firmy` and `Numer NIP`.

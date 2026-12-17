@@ -4,6 +4,13 @@ Ten przewodnik wyjaśnia, jak skonfigurować autoryzację dla integracji KSeF. D
 
 ![KSeF Integration](../../images/ksef-certificates.png "KSeF Integration")
 
+!!! danger "Koniec autoryzacji tokenem w 2027 r."
+    Od 2027 r. KSeF przestanie przyjmować autoryzację tokenem. Profile KSeF, które nadal łączą się tokenem, przestaną wysyłać i pobierać faktury. Przełącz każdy taki profil na certyfikat przed końcem 2026 r.:
+
+    1. [Wygeneruj certyfikat uwierzytelniający](#jak-wygenerowac-certyfikaty-ksef) w KSeF.
+    2. [Dodaj go do EspoCRM](#jak-dodac-certyfikat-ksef-do-espocrm) i w profilu KSeF ustaw **Typ autoryzacji** na `Certyfikat`.
+    3. Pobierz faktury albo wyślij fakturę testową, żeby sprawdzić, czy połączenie działa.
+
 ---
 
 ## :material-file-document-edit: Pierwszy dostęp do KSeF (dla użytkowników niebędących JDG)
@@ -26,6 +33,9 @@ W e-US przejdź do:
 ---
 
 ## :material-lock-check: Jak wygenerować token KSeF
+
+!!! warning "Tylko do końca 2026 r."
+    Tokeny działają tylko do końca 2026 r. Dla nowych profili od razu użyj [certyfikatu](#jak-wygenerowac-certyfikaty-ksef).
 
 1. Zaloguj się do aplikacji internetowej KSeF (odnośniki do środowisk znajdują się poniżej).
 2. Przejdź do sekcji **Tokeny**.

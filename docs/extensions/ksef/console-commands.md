@@ -161,4 +161,5 @@ Expenses that were already moved are skipped, so the command can be run many tim
 #### Notes
 
 - Sales Pack with Supplier Bills must be installed.
+- Expenses are moved in chunks of 10 and memory is freed after each chunk, so the command also works on large databases.
 - Errors are written to the EspoCRM log with the expense ID and the reason.

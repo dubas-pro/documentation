@@ -4,6 +4,9 @@ Ta sekcja przeprowadzi Cię przez konfigurację i zarządzanie profilami KSeF. D
 
 **Szybki link:** [Otwórz ustawienia profilu KSeF](https://dubas.pro/redirect/#KsefProfile)
 
+!!! danger "Tokeny KSeF przestaną działać w 2027 r."
+    Od 2027 r. KSeF przestanie przyjmować tokeny. Profile z **Typem autoryzacji** ustawionym na **Token** przestaną wysyłać i pobierać faktury. Przełącz je na **Certyfikat** przed końcem 2026 r. – zobacz [Autoryzacja](./authorization.md#jak-wygenerowac-certyfikaty-ksef).
+
 ---
 
 ## :material-book-plus-multiple: Jak skonfigurować profil KSeF
@@ -24,8 +27,8 @@ Integracja obsługuje wiele profili KSeF, co umożliwia zarządzanie kilkoma fir
     * *Uwaga: to pole jest zablokowane i nie można go edytować po zapisaniu profilu.*
 * **Typ:** Wybierz środowisko KSeF (Produkcja, Demo lub Test), które odpowiada Twoim danym uwierzytelniającym.
 * **Typ profilu:** Wybierz **Własny**, jeśli profil reprezentuje Twój podstawowy podmiot gospodarczy.
-* **Typ autoryzacji:** Wybierz **Token** lub **Certyfikat** w zależności od preferowanej metody zabezpieczenia.
-* **Token:** Wklej token uwierzytelniający wygenerowany w portalu KSeF.
+* **Typ autoryzacji:** Wybierz **Certyfikat**. **Token** nadal działa, ale tylko do końca 2026 r.
+* **Token:** Wklej token uwierzytelniający wygenerowany w portalu KSeF. Tokeny przestaną działać w 2027 r.
 * **Certyfikat autoryzacyjny:** Certyfikat używany do nawiązania bezpiecznego połączenia z platformą KSeF.
 * **Certyfikat offline:** Certyfikat używany wyłącznie do podpisywania faktur w trybie offline. Bez niego nie da się wystawiać faktur, gdy KSeF jest niedostępny – zobacz [Tryb offline](./offline.md).
 

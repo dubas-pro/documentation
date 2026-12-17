@@ -94,6 +94,8 @@ Wydatki mają pole **Rodzaj kosztu**: Faktura, Paragon, Podatki, ZUS, Inne. Doku
 3. Użyj kodu podatkowego „poza VAT”, aby dokument nie wpływał na rozliczenie VAT.
 4. Opłać go jak każdy inny wydatek.
 
+Wydatki z rodzajem kosztu **Podatki** albo **ZUS** są pokazywane osobno od kosztów operacyjnych w [dashletach finansowych](./finance-dashlets.md#zus-i-podatki), więc widać wynik przed podatkami i ZUS oraz po nich.
+
 ## :material-cash-check: Płatności i rozliczenia
 
 Wydatki opłacasz płatnością wychodzącą rozliczoną z wydatkiem. Gdy rozliczenia pokryją całą kwotę, status zmienia się automatycznie:
@@ -110,7 +112,7 @@ Korektę wydatku rozliczasz na jeden z dwóch sposobów:
 - **wydatek nie jest jeszcze opłacony** – rozlicz korektę z wydatkiem, a potem zapłać pozostałą kwotę,
 - **wydatek został już opłacony** – zarejestruj zwrot od dostawcy jako płatność przychodzącą i rozlicz go z korektą.
 
-Pole **Data zapłaty** w panelu KSeF przechowuje datę zapłaty przeniesioną z wydatków. Dla nowych wydatków używaj płatności i rozliczeń.
+Pole **Data zapłaty** w panelu KSeF jest uzupełniane automatycznie dzisiejszą datą, gdy wydatek zostanie w całości opłacony. Data wpisana ręcznie nie jest nadpisywana i zostaje także wtedy, gdy później usuniesz płatność. Wydatki przeniesione ze starych wydatków zachowują ich datę zapłaty.
 
 ## :material-bank-transfer: Numer KSeF w tytule przelewu
 
@@ -149,7 +151,11 @@ Wszystkie wydatki muszą pochodzić od jednego dostawcy i mieć tę samą walut�
 Wygenerowane identyfikatory są zapisywane w **Identyfikatory zbiorcze KSeF** razem z dostawcą, kwotą i listą wydatków, a na każdym wydatku widać panel z jego identyfikatorami.
 
 !!! note "Uprawnienia"
-    Aby generować identyfikatory zbiorcze, rola użytkownika musi mieć dostęp do **Identyfikatory zbiorcze KSeF** (co najmniej tworzenie i odczyt).
+    Aby korzystać z **Zapłać jednym przelewem**, rola użytkownika potrzebuje:
+
+    * **Płatności** – tworzenie,
+    * **Wydatki** (i **Korekty wydatków**) – odczyt i edycja,
+    * **Identyfikatory zbiorcze KSeF** – tworzenie i odczyt. To uprawnienie jest potrzebne zawsze, gdy płacisz więcej niż jeden wydatek naraz, także gdy wydatki nie mają numeru KSeF (np. podatki albo ZUS).
 
 ## :material-cancel: Odrzucanie wydatku lub korekty
 
@@ -169,7 +175,7 @@ Pro forma nie jest fakturą i nie trafia do KSeF, więc nie wprowadzaj jej jako 
 
 ## :material-swap-horizontal: Przeniesienie starych wydatków
 
-Po instalacji wersji 4.0.0 wszystkie stare wydatki (encja **Wydatki (archiwum)**) są przenoszone do wydatków i korekt wydatków przez zadanie w tle **KSeF: move expenses to supplier bills**. Zadanie uruchamia się raz, działa partiami i wymaga działającego crona. Wydatki nie są usuwane. Pozostają do wglądu i wskazują nowy dokument w polu **Przeniesiono do**.
+Po instalacji wersji 4.0.0 wszystkie stare wydatki (encja **Wydatki (archiwum)**) są przenoszone do wydatków i korekt wydatków przez zadanie w tle **KSeF: move expenses to supplier bills**. Zadanie dzieli stare wydatki na paczki po 10 i przenosi każdą paczkę w osobnym zadaniu w tle, żeby przy dużych bazach migracji nie zabrakło pamięci. Wymaga działającego crona (albo demona). Wydatki nie są usuwane. Pozostają do wglądu i wskazują nowy dokument w polu **Przeniesiono do**.
 
 | Wydatek | Wynik |
 |---|---|

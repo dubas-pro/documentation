@@ -16,12 +16,19 @@ Integracja Dubas KSeF to dedykowane rozszerzenie, które umożliwia płynną kom
 !!! tip "Zakup"
     Skontaktuj się z nami [przez formularz](https://dubas.pro/form/contact), jeśli chcesz zamówić to rozszerzenie.
 
+!!! danger "Koniec autoryzacji tokenem w 2027 r."
+    Od 2027 r. KSeF przestanie przyjmować autoryzację tokenem. Jeśli któryś profil KSeF nadal łączy się tokenem, przełącz go na certyfikat przed końcem 2026 r., inaczej przestanie wysyłać i pobierać faktury. Zobacz [Autoryzacja](./authorization.md#jak-wygenerowac-certyfikaty-ksef).
+
 !!! info "Co nowego w 4.0.0"
     * Faktury zakupowe są zapisywane jako [wydatki i korekty wydatków](./purchases.md) z Sales Pack, z płatnościami, rozliczeniami i saldami dostawców.
     * Stare Wydatki są [automatycznie przenoszone do nowych wydatków](./purchases.md#przeniesienie-starych-wydatkow) po aktualizacji.
     * [Rodzaje kosztów](./purchases.md#rodzaje-kosztow) dla paragonów, podatków i ZUS.
     * [Numer KSeF w tytule przelewu](./purchases.md#numer-ksef-w-tytule-przelewu) i identyfikatory zbiorcze do płatności za kilka faktur.
-    * [Dashlety finansowe](./finance-dashlets.md) z przychodami, kosztami i otwartymi pozycjami.
+    * [Płatność za kilka wydatków jednym przelewem](./purchases.md#kilka-faktur-jednym-przelewem) – płatność jest tworzona i rozliczana automatycznie.
+    * Data zapłaty uzupełnia się sama, gdy wydatek zostanie w całości opłacony.
+    * [Odrzucanie i przywracanie](./purchases.md#odrzucanie-wydatku-lub-korekty) wydatków i korekt.
+    * [Dashlety finansowe](./finance-dashlets.md): podsumowanie, wykres miesięczny, należności i zobowiązania, trendy, prognoza przepływów, wiekowanie, VAT miesięcznie, najwięksi kontrahenci, struktura kosztów, tempo płatności i stan KSeF.
+    * [ZUS i podatki osobno](./finance-dashlets.md#zus-i-podatki) od kosztów operacyjnych, z wynikiem przed nimi i po nich.
 
 !!! info "Co nowego w 3.0.0"
     * [Faktury korygujące](./credit-notes.md) można wysyłać do KSeF.
@@ -72,7 +79,7 @@ Integracja Dubas KSeF to dedykowane rozszerzenie, które umożliwia płynną kom
 1. Kup i zainstaluj **[rozszerzenie Sales Pack](https://dubas.pro/link/sp)**
 2. Zainstaluj rozszerzenie KSeF
 3. [Skonfiguruj profil KSeF](./profiles.md#how-to-configure-a-ksef-profile)
-4. [Skonfiguruj automatyczne pobieranie faktur przychodzących](#jak-skonfigurować-zadanie-cron-ksef)
+4. [Skonfiguruj automatyczne pobieranie faktur przychodzących](#jak-skonfigurowac-zadanie-cron-ksef)
 5. [Dodaj opcjonalne pola do faktur](./invoices.md#how-to-set-additional-params-for-invoice)
 6. [Ustaw typ identyfikatora podatkowego swoich klientów](./accounts.md) – dla konsumentów wybierz **Osoba prywatna**
 

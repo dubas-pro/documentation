@@ -52,4 +52,8 @@ To zadanie pobiera faktury z pojedynczego, określonego profilu KSeF, umożliwia
 
 ### `MigrateExpensesToBills`
 
-*Od wersji 4.0.0.* Dodawane do kolejki raz po instalacji. Przenosi stare Wydatki do wydatków i korekt wydatków partiami i ponownie dodaje się do kolejki, dopóki wszystkie wydatki nie zostaną przeniesione. Nie wymaga własnego harmonogramu. Zobacz [Przeniesienie starych wydatków](./purchases.md#przeniesienie-starych-wydatkow).
+*Od wersji 4.0.0.* Dodawane do kolejki raz po instalacji. Samo niczego nie przenosi: dzieli stare Wydatki do przeniesienia na paczki po 10 i dla każdej paczki dodaje do kolejki zadanie `MigrateExpenseChunk`. Do kolejki trafiają też wydatki już przeniesione, żeby zsynchronizować ich kwoty, statusy i numery. Nie wymaga własnego harmonogramu. Zobacz [Przeniesienie starych wydatków](./purchases.md#przeniesienie-starych-wydatkow).
+
+### `MigrateExpenseChunk`
+
+*Od wersji 4.0.0.* Przenosi jedną paczkę (do 10) starych Wydatków do wydatków i korekt wydatków. Każda paczka to osobne zadanie, więc przy dużych bazach migracji nie zabraknie pamięci. Dopóki paczki czekają w kolejce albo są w trakcie, `MigrateExpensesToBills` nie dodaje nowych.

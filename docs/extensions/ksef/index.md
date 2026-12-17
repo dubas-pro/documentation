@@ -16,12 +16,19 @@ The Dubas KSeF Integration is a custom extension that enables seamless communica
 !!! tip "Purchase"
     Please contact us [via our form](https://dubas.pro/form/contact) if you would like to order this extension.
 
+!!! danger "Token authorization ends in 2027"
+    From 2027, KSeF will stop accepting token authorization. If any KSeF Profile still connects with a token, switch it to a certificate before the end of 2026, or it will stop sending and receiving invoices. See [Authorization](./authorization.md#how-to-generate-ksef-certificates).
+
 !!! info "What's new in 4.0.0"
     * Incoming invoices are stored as Sales Pack [Supplier Bills and Supplier Credits](./purchases.md) with payments, allocations and supplier balances.
     * Existing Expenses are [moved to Supplier Bills](./purchases.md#moving-expenses-to-supplier-bills) automatically after the upgrade.
     * [Cost types](./purchases.md#cost-types) for receipts, taxes and social insurance.
     * [KSeF number in transfer titles](./purchases.md#ksef-number-in-the-transfer-title) and collective identifiers for paying several invoices.
-    * [Finance dashlets](./finance-dashlets.md) with revenue, costs and open items.
+    * [Pay several bills with one transfer](./purchases.md#several-invoices-with-one-transfer), with the payment created and allocated for you.
+    * The payment date is filled in automatically when a bill is fully paid.
+    * [Rejecting and restoring](./purchases.md#rejecting-a-bill-or-credit) supplier bills and credits.
+    * [Finance dashlets](./finance-dashlets.md): summary, monthly chart, receivables and payables, trends, cash flow forecast, aging, monthly VAT, top accounts, cost structure, payment speed and KSeF status.
+    * [Taxes and ZUS shown separately](./finance-dashlets.md#taxes-and-zus) from operating costs, with the result before and after them.
 
 !!! info "What's new in 3.0.0"
     * [Credit notes](./credit-notes.md) can be issued to KSeF.

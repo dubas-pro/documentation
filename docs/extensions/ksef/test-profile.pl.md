@@ -1,5 +1,8 @@
 ## :material-download-box: Jak skonfigurować profil testowy?
 
+!!! warning "Tokeny działają tylko do końca 2026 r."
+    Ta instrukcja korzysta z tokena, bo to najszybszy sposób, żeby wypróbować środowisko testowe. Od 2027 r. KSeF przestanie przyjmować tokeny, także w środowisku testowym. Jeśli profil ma działać dłużej, użyj [certyfikatu](./authorization.md#jak-wygenerowac-certyfikaty-ksef).
+
 1. Przejdź do [środowiska testowego](https://ap-test.ksef.mf.gov.pl/web/login).
 2. Kliknij „Zaloguj uwierzytelnieniem testowym”.
 3. Wprowadź dowolny testowy numer NIP w polach `NIP firmy` i `Numer NIP`.

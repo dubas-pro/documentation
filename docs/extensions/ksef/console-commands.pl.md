@@ -161,4 +161,5 @@ Przeniesione wydatki są pomijane, więc polecenie można uruchamiać wiele razy
 #### Uwagi
 
 - Wymagany jest Sales Pack 4.0 lub nowszy.
+- Wydatki są przenoszone paczkami po 10, a pamięć jest zwalniana po każdej paczce, więc polecenie działa także na dużych bazach.
 - Błędy trafiają do logu EspoCRM z ID wydatku i przyczyną.

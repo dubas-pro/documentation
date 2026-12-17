@@ -4,6 +4,13 @@ This guide explains how to configure authorization for the KSeF integration. You
 
 ![KSeF Integration](../../images/ksef-certificates.png "KSeF Integration")
 
+!!! danger "Token authorization ends in 2027"
+    From 2027, KSeF will stop accepting token authorization. KSeF Profiles that still connect with a token will stop sending and receiving invoices. Switch every such profile to a certificate before the end of 2026:
+
+    1. [Generate an authentication certificate](#how-to-generate-ksef-certificates) in KSeF.
+    2. [Add it to EspoCRM](#how-to-add-a-ksef-certificate-to-espocrm) and set **Authorization Type** to `Certificate` in the KSeF Profile.
+    3. Fetch invoices or send a test invoice to check that the connection works.
+
 ---
 
 ## :material-file-document-edit: Initial Access to KSeF (for non-JDG users)
@@ -26,6 +33,9 @@ In e-US, go to:
 ---
 
 ## :material-lock-check: How to Generate a KSeF Token
+
+!!! warning "Until the end of 2026 only"
+    Tokens work only until the end of 2026. For new profiles use a [certificate](#how-to-generate-ksef-certificates) right away.
 
 1. Log in to the KSeF web application (environment links are provided below).
 2. Navigate to the **Tokens** section.

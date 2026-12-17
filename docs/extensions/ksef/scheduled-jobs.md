@@ -52,4 +52,8 @@ This job fetches invoices from a specific single KSeF profile, allowing targeted
 
 ### `MigrateExpensesToBills`
 
-*Since version 4.0.0.* Queued once after installation. Moves existing Expenses to Supplier Bills and Supplier Credits in batches and queues itself again until all expenses are moved. It does not need its own schedule. See [Moving expenses to Supplier Bills](./purchases.md#moving-expenses-to-supplier-bills).
+*Since version 4.0.0.* Queued once after installation. It does not move anything itself: it splits the Expenses that still need to be moved into chunks of 10 and queues a `MigrateExpenseChunk` job for each chunk. Expenses that were already moved are queued too, so their amounts, statuses and numbers get synchronized. It does not need its own schedule. See [Moving expenses to Supplier Bills](./purchases.md#moving-expenses-to-supplier-bills).
+
+### `MigrateExpenseChunk`
+
+*Since version 4.0.0.* Moves one chunk of up to 10 Expenses to Supplier Bills and Supplier Credits. Because each chunk is a separate job, the migration doesn't run out of memory on large databases. While chunks are still waiting or running, `MigrateExpensesToBills` doesn't queue new ones.

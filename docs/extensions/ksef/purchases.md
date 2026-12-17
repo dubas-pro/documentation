@@ -94,6 +94,8 @@ Supplier Bills have a **Cost Type** field: Invoice, Receipt, Taxes, Social Insur
 3. Use a tax code outside the scope of VAT so the document does not affect VAT reports.
 4. Pay it like any other bill.
 
+Bills with the cost type **Taxes** or **Social Insurance** are shown apart from operating costs in the [finance dashlets](./finance-dashlets.md#taxes-and-zus), so you can see your result before and after taxes and ZUS.
+
 ## :material-cash-check: Payments and settlement
 
 Pay Supplier Bills with an outbound payment allocated to the bill. When the allocations cover the whole amount, the status changes automatically:
@@ -110,7 +112,7 @@ A Supplier Credit is settled in one of two ways:
 - **the bill is not paid yet** – allocate the Supplier Credit to the Supplier Bill, then pay the remaining amount,
 - **the bill was already paid** – register the refund from the supplier as an inbound payment and allocate it to the Supplier Credit.
 
-The **Payment Date** field in the KSeF panel stores the payment date moved from Expenses. For new bills use payments and allocations.
+The **Payment Date** field in the KSeF panel is filled automatically with today's date when a bill becomes fully paid. A date you entered yourself is not overwritten, and the date stays when a payment is removed later. Bills moved from Expenses keep the payment date of the expense.
 
 ## :material-bank-transfer: KSeF number in the transfer title
 
@@ -149,7 +151,11 @@ All bills must come from one supplier and use the same currency. For a collectiv
 Generated identifiers are stored in **KSeF Collective Identifiers** with the supplier, amount and list of bills, and each bill shows a panel with its identifiers.
 
 !!! note "Permissions"
-    To generate collective identifiers, the user's role needs access to **KSeF Collective Identifiers** (at least create and read).
+    To use **Pay with One Transfer**, the user's role needs:
+
+    * **Payments** – create,
+    * **Supplier Bills** (and **Supplier Credits**) – read and edit,
+    * **KSeF Collective Identifiers** – create and read. This is needed whenever you pay more than one bill at once, even when the bills have no KSeF number (e.g. taxes or ZUS).
 
 ## :material-cancel: Rejecting a bill or credit
 
@@ -169,7 +175,7 @@ A pro forma is not an invoice and is not sent to KSeF, so it should not be enter
 
 ## :material-swap-horizontal: Moving expenses to Supplier Bills
 
-After installing version 4.0.0 all existing Expenses are moved to Supplier Bills and Supplier Credits by the background job **KSeF: move expenses to supplier bills**. It runs once, in batches, and needs a working cron. Expenses are not deleted. They stay available for reference and link to the new document in the **Moved To** field.
+After installing version 4.0.0 all existing Expenses are moved to Supplier Bills and Supplier Credits by the background job **KSeF: move expenses to supplier bills**. It splits the expenses into chunks of 10 and moves each chunk in a separate background job, so the migration doesn't run out of memory on large databases. It needs a working cron (or daemon). Expenses are not deleted. They stay available for reference and link to the new document in the **Moved To** field.
 
 | Expense | Result |
 |---|---|
