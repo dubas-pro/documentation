@@ -72,6 +72,11 @@ theme:
     - search.highlight
     - search.share
 
+# Strony budowane, ale celowo ukryte w nawigacji
+not_in_nav: |
+  /llms/
+  /wiki/
+
 nav:
   - Home: index.md
   - Extensions:
@@ -161,17 +166,17 @@ nav:
         - Template Helper: extensions/template-helper.md
         - UUID Field: extensions/uuid.md
       - Themes:
-          - Light Theme: ./extensions/themes/light.md
-          - Dark Theme: ./extensions/themes/dark.md
+          - Light Theme: extensions/themes/light.md
+          - Dark Theme: extensions/themes/dark.md
   - Mobile App:
       - Overview: mobile/index.md
-      - Demo: mobile/demo/
+      - Demo: /mobile/demo/
       - Screenshots: mobile/screenshots.md
       - Getting Started: mobile/getting-started.md
       - Security: mobile/security.md
       - Settings: mobile/settings.md
       - Dashboards: mobile/dashboard.md
-      - Automations: mobile/automations.md
+      - Automations: mobile/automation.md
       - Files: mobile/files.md
       - Emails: mobile/email.md
       - Calendar: mobile/calendar.md
@@ -257,16 +262,22 @@ plugins:
             How to download documents: Jak pobrać dokumenty
             How to manage Accounts: Jak zarządzać kontami
             How to create test profile for KSeF: Jak utworzyć testowy profil dla KSeF
-            Getting Started: Erste Schritte
-            Security: Sicherheit
-            Dashboards: Dashboards
-            Automations: Automatisierungen
-            Files: Dateien
-            Records: Datensätze
-            Invoices and Orders: Rechnungen und Bestellungen
-            Push Notifications: Push-Benachrichtigungen
-            Offline Mode: Offline-Modus
-            Time Tracking: Zeiterfassung
+            Mobile App: Aplikacja mobilna
+            Screenshots: Zrzuty ekranu
+            Getting Started: Pierwsze kroki
+            Security: Bezpieczeństwo
+            Dashboards: Pulpity
+            Automations: Automatyzacje
+            Files: Pliki
+            Emails: E-maile
+            Calendar: Kalendarz
+            Records: Rekordy
+            Notes: Notatki
+            Invoices and Orders: Faktury i zamówienia
+            Push Notifications: Powiadomienia push
+            Offline Mode: Tryb offline
+            Time Tracking: Śledzenie czasu
+            Backups: Kopie zapasowe
 
         - locale: de
           name: Deutsch
@@ -313,24 +324,29 @@ plugins:
             How to buy our Extensions: So kaufen Sie unsere Erweiterungen
             License: Lizenz
             Versioning: Versionierung
+            Mobile App: Mobile App
+            Screenshots: Screenshots
             Getting Started: Erste Schritte
             Security: Sicherheit
             Dashboards: Dashboards
             Automations: Automatisierungen
             Files: Dateien
+            Emails: E-Mails
+            Calendar: Kalender
             Records: Datensätze
+            Notes: Notizen
             Invoices and Orders: Rechnungen und Bestellungen
             Push Notifications: Push-Benachrichtigungen
             Offline Mode: Offline-Modus
             Time Tracking: Zeiterfassung
-
+            Backups: Backups
 
   - git-revision-date-localized:
       enable_creation_date: true
       type: date
 
 extra_javascript:
-  - js/chat.js
+  # - js/chat.js  # brak pliku w docs/js/ — odkomentuj po dodaniu
   - js/matomo.js
 
 extra:
@@ -344,13 +360,13 @@ extra:
   generator: false
   alternate:
     - name: English
-      link: ./
+      link: /
       lang: en
     - name: Polski
-      link: ./pl/
+      link: /pl/
       lang: pl
     - name: Deutsch
-      link: ./de/
+      link: /de/
       lang: de
 
   consent:
