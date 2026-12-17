@@ -3558,6 +3558,7 @@
 <li>Użyj kodu podatkowego „poza VAT”, aby dokument nie wpływał na rozliczenie VAT.</li>
 <li>Opłać go jak każdy inny wydatek.</li>
 </ol>
+<p>Wydatki z rodzajem kosztu <strong>Podatki</strong> albo <strong>ZUS</strong> są pokazywane osobno od kosztów operacyjnych w <a href="../finance-dashlets/#zus-i-podatki">dashletach finansowych</a>, więc widać wynik przed podatkami i ZUS oraz po nich.</p>
 <h2 id="patnosci-i-rozliczenia"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 24 24"><path d="M3 6v12h10.32a6.38 6.38 0 0 1-.32-2H7a2 2 0 0 0-2-2v-4c1.11 0 2-.89 2-2h10a2 2 0 0 0 2 2v.06c.67 0 1.34.12 2 .34V6H3m9 3c-1.7.03-3 1.3-3 3s1.3 2.94 3 3c.38 0 .77-.08 1.14-.23.27-1.1.72-2.14 1.83-3.16C14.85 10.28 13.59 8.97 12 9m9.63 3.27-3.87 3.9-1.35-1.37L15 16.22 17.75 19l5.28-5.32-1.4-1.41Z"></path></svg></span> Płatności i rozliczenia<a class="headerlink" href="#patnosci-i-rozliczenia" title="Permanent link">¶</a></h2>
 <p>Wydatki opłacasz płatnością wychodzącą rozliczoną z wydatkiem. Gdy rozliczenia pokryją całą kwotę, status zmienia się automatycznie:</p>
 <table>
@@ -3587,7 +3588,7 @@
 <li><strong>wydatek nie jest jeszcze opłacony</strong> – rozlicz korektę z wydatkiem, a potem zapłać pozostałą kwotę,</li>
 <li><strong>wydatek został już opłacony</strong> – zarejestruj zwrot od dostawcy jako płatność przychodzącą i rozlicz go z korektą.</li>
 </ul>
-<p>Pole <strong>Data zapłaty</strong> w panelu KSeF przechowuje datę zapłaty przeniesioną z wydatków. Dla nowych wydatków używaj płatności i rozliczeń.</p>
+<p>Pole <strong>Data zapłaty</strong> w panelu KSeF jest uzupełniane automatycznie dzisiejszą datą, gdy wydatek zostanie w całości opłacony. Data wpisana ręcznie nie jest nadpisywana i zostaje także wtedy, gdy później usuniesz płatność. Wydatki przeniesione ze starych wydatków zachowują ich datę zapłaty.</p>
 <h2 id="numer-ksef-w-tytule-przelewu"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 24 24"><path d="M15 14v-3h3V9l4 3.5-4 3.5v-2h-3m-1-6.3V9H2V7.7L8 4l6 3.7M7 10h2v5H7v-5m-4 0h2v5H3v-5m10 0v2.5l-2 1.8V10h2m-3.9 6-.6.5 1.7 1.5H2v-2h7.1m7.9-1v3h-3v2l-4-3.5 4-3.5v2h3Z"></path></svg></span> Numer KSeF w tytule przelewu<a class="headerlink" href="#numer-ksef-w-tytule-przelewu" title="Permanent link">¶</a></h2>
 <p>Od 1 stycznia 2027 r. przy zapłacie za fakturę wystawioną w KSeF między czynnymi podatnikami VAT trzeba podać w tytule przelewu jej numer KSeF. Przy zapłacie za kilka faktur jednym przelewem podaje się <strong>identyfikator zbiorczy</strong> wygenerowany w KSeF.</p>
 <h3 id="jedna-faktura">Jedna faktura<a class="headerlink" href="#jedna-faktura" title="Permanent link">¶</a></h3>
@@ -3635,7 +3636,12 @@
 <p>Wygenerowane identyfikatory są zapisywane w <strong>Identyfikatory zbiorcze KSeF</strong> razem z dostawcą, kwotą i listą wydatków, a na każdym wydatku widać panel z jego identyfikatorami.</p>
 <div class="admonition note">
 <p class="admonition-title">Uprawnienia</p>
-<p>Aby generować identyfikatory zbiorcze, rola użytkownika musi mieć dostęp do <strong>Identyfikatory zbiorcze KSeF</strong> (co najmniej tworzenie i odczyt).</p>
+<p>Aby korzystać z <strong>Zapłać jednym przelewem</strong>, rola użytkownika potrzebuje:</p>
+<ul>
+<li><strong>Płatności</strong> – tworzenie,</li>
+<li><strong>Wydatki</strong> (i <strong>Korekty wydatków</strong>) – odczyt i edycja,</li>
+<li><strong>Identyfikatory zbiorcze KSeF</strong> – tworzenie i odczyt. To uprawnienie jest potrzebne zawsze, gdy płacisz więcej niż jeden wydatek naraz, także gdy wydatki nie mają numeru KSeF (np. podatki albo ZUS).</li>
+</ul>
 </div>
 <h2 id="odrzucanie-wydatku-lub-korekty"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 24 24"><path d="M12 2c5.5 0 10 4.5 10 10s-4.5 10-10 10S2 17.5 2 12 6.5 2 12 2m0 2c-1.9 0-3.6.6-4.9 1.7l11.2 11.2c1-1.4 1.7-3.1 1.7-4.9 0-4.4-3.6-8-8-8m4.9 14.3L5.7 7.1C4.6 8.4 4 10.1 4 12c0 4.4 3.6 8 8 8 1.9 0 3.6-.6 4.9-1.7Z"></path></svg></span> Odrzucanie wydatku lub korekty<a class="headerlink" href="#odrzucanie-wydatku-lub-korekty" title="Permanent link">¶</a></h2>
 <p>Gdy faktury nie należy płacić (np. wystawiona omyłkowo, duplikat albo sporna), ustaw jej status <strong>Odrzucony</strong>:</p>
@@ -3651,7 +3657,7 @@
 <li><strong>wystawiona pro forma</strong> – użyj Oferty lub Zamówienia z szablonem PDF pro formy. Po otrzymaniu płatności wystaw fakturę zaliczkową lub końcową i rozlicz z nią płatność.</li>
 </ul>
 <h2 id="przeniesienie-starych-wydatkow"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 24 24"><path d="m21 9-4-4v3h-7v2h7v3M7 11l-4 4 4 4v-3h7v-2H7v-3Z"></path></svg></span> Przeniesienie starych wydatków<a class="headerlink" href="#przeniesienie-starych-wydatkow" title="Permanent link">¶</a></h2>
-<p>Po instalacji wersji 4.0.0 wszystkie stare wydatki (encja <strong>Wydatki (archiwum)</strong>) są przenoszone do wydatków i korekt wydatków przez zadanie w tle <strong>KSeF: move expenses to supplier bills</strong>. Zadanie uruchamia się raz, działa partiami i wymaga działającego crona. Wydatki nie są usuwane. Pozostają do wglądu i wskazują nowy dokument w polu <strong>Przeniesiono do</strong>.</p>
+<p>Po instalacji wersji 4.0.0 wszystkie stare wydatki (encja <strong>Wydatki (archiwum)</strong>) są przenoszone do wydatków i korekt wydatków przez zadanie w tle <strong>KSeF: move expenses to supplier bills</strong>. Zadanie dzieli stare wydatki na paczki po 10 i przenosi każdą paczkę w osobnym zadaniu w tle, żeby przy dużych bazach migracji nie zabrakło pamięci. Wymaga działającego crona (albo demona). Wydatki nie są usuwane. Pozostają do wglądu i wskazują nowy dokument w polu <strong>Przeniesiono do</strong>.</p>
 <table>
 <thead>
 <tr>
@@ -3734,7 +3740,7 @@
     <span class="md-icon" title="Ostatnia aktualizacja">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1-2.1-2M12.5 7v5.2l4 2.4-1 1L11 13V7h1.5M11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2v1.8Z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="14 grudnia 2026 12:24:42 UTC">14 grudnia 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="17 grudnia 2026 09:04:02 UTC">17 grudnia 2026</span>
   </span>
 
     

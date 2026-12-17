@@ -1282,6 +1282,15 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#migrateexpensechunk" class="md-nav__link">
+    <span class="md-ellipsis">
+      MigrateExpenseChunk
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -3387,6 +3396,15 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#migrateexpensechunk" class="md-nav__link">
+    <span class="md-ellipsis">
+      MigrateExpenseChunk
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -3439,7 +3457,9 @@
 <h3 id="getinvoicesfromsingleksefprofile"><code>GetInvoicesFromSingleKsefProfile</code><a class="headerlink" href="#getinvoicesfromsingleksefprofile" title="Permanent link">¶</a></h3>
 <p>This job fetches invoices from a specific single KSeF profile, allowing targeted synchronization when needed.</p>
 <h3 id="migrateexpensestobills"><code>MigrateExpensesToBills</code><a class="headerlink" href="#migrateexpensestobills" title="Permanent link">¶</a></h3>
-<p><em>Since version 4.0.0.</em> Queued once after installation. Moves existing Expenses to Supplier Bills and Supplier Credits in batches and queues itself again until all expenses are moved. It does not need its own schedule. See <a href="../purchases/#moving-expenses-to-supplier-bills">Moving expenses to Supplier Bills</a>.</p></div>
+<p><em>Since version 4.0.0.</em> Queued once after installation. It does not move anything itself: it splits the Expenses that still need to be moved into chunks of 10 and queues a <code>MigrateExpenseChunk</code> job for each chunk. Expenses that were already moved are queued too, so their amounts, statuses and numbers get synchronized. It does not need its own schedule. See <a href="../purchases/#moving-expenses-to-supplier-bills">Moving expenses to Supplier Bills</a>.</p>
+<h3 id="migrateexpensechunk"><code>MigrateExpenseChunk</code><a class="headerlink" href="#migrateexpensechunk" title="Permanent link">¶</a></h3>
+<p><em>Since version 4.0.0.</em> Moves one chunk of up to 10 Expenses to Supplier Bills and Supplier Credits. Because each chunk is a separate job, the migration doesn't run out of memory on large databases. While chunks are still waiting or running, <code>MigrateExpensesToBills</code> doesn't queue new ones.</p></div>
 
 
 
@@ -3462,7 +3482,7 @@
     <span class="md-icon" title="Letztes Update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1-2.1-2M12.5 7v5.2l4 2.4-1 1L11 13V7h1.5M11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2v1.8Z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 5, 2026 14:54:34 UTC">December 5, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 17, 2026 09:04:02 UTC">December 17, 2026</span>
   </span>
 
     

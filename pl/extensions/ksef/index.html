@@ -3322,6 +3322,10 @@
 <p class="admonition-title">Zakup</p>
 <p>Skontaktuj się z nami <a href="https://dubas.pro/form/contact">przez formularz</a>, jeśli chcesz zamówić to rozszerzenie.</p>
 </div>
+<div class="admonition danger">
+<p class="admonition-title">Koniec autoryzacji tokenem w 2027 r.</p>
+<p>Od 2027 r. KSeF przestanie przyjmować autoryzację tokenem. Jeśli któryś profil KSeF nadal łączy się tokenem, przełącz go na certyfikat przed końcem 2026 r., inaczej przestanie wysyłać i pobierać faktury. Zobacz <a href="authorization/#jak-wygenerowac-certyfikaty-ksef">Autoryzacja</a>.</p>
+</div>
 <div class="admonition info">
 <p class="admonition-title">Co nowego w 4.0.0</p>
 <ul>
@@ -3329,7 +3333,11 @@
 <li>Stare Wydatki są <a href="purchases/#przeniesienie-starych-wydatkow">automatycznie przenoszone do nowych wydatków</a> po aktualizacji.</li>
 <li><a href="purchases/#rodzaje-kosztow">Rodzaje kosztów</a> dla paragonów, podatków i ZUS.</li>
 <li><a href="purchases/#numer-ksef-w-tytule-przelewu">Numer KSeF w tytule przelewu</a> i identyfikatory zbiorcze do płatności za kilka faktur.</li>
-<li><a href="finance-dashlets/">Dashlety finansowe</a> z przychodami, kosztami i otwartymi pozycjami.</li>
+<li><a href="purchases/#kilka-faktur-jednym-przelewem">Płatność za kilka wydatków jednym przelewem</a> – płatność jest tworzona i rozliczana automatycznie.</li>
+<li>Data zapłaty uzupełnia się sama, gdy wydatek zostanie w całości opłacony.</li>
+<li><a href="purchases/#odrzucanie-wydatku-lub-korekty">Odrzucanie i przywracanie</a> wydatków i korekt.</li>
+<li><a href="finance-dashlets/">Dashlety finansowe</a>: podsumowanie, wykres miesięczny, należności i zobowiązania, trendy, prognoza przepływów, wiekowanie, VAT miesięcznie, najwięksi kontrahenci, struktura kosztów, tempo płatności i stan KSeF.</li>
+<li><a href="finance-dashlets/#zus-i-podatki">ZUS i podatki osobno</a> od kosztów operacyjnych, z wynikiem przed nimi i po nich.</li>
 </ul>
 </div>
 <div class="admonition info">
@@ -3383,7 +3391,7 @@
 <li>Kup i zainstaluj <strong><a href="https://dubas.pro/link/sp">rozszerzenie Sales Pack</a></strong></li>
 <li>Zainstaluj rozszerzenie KSeF</li>
 <li><a href="profiles/#how-to-configure-a-ksef-profile">Skonfiguruj profil KSeF</a></li>
-<li><a href="#jak-skonfigurowa%C4%87-zadanie-cron-ksef">Skonfiguruj automatyczne pobieranie faktur przychodzących</a></li>
+<li><a href="#jak-skonfigurowac-zadanie-cron-ksef">Skonfiguruj automatyczne pobieranie faktur przychodzących</a></li>
 <li><a href="invoices/#how-to-set-additional-params-for-invoice">Dodaj opcjonalne pola do faktur</a></li>
 <li><a href="accounts/">Ustaw typ identyfikatora podatkowego swoich klientów</a> – dla konsumentów wybierz <strong>Osoba prywatna</strong></li>
 </ol>
@@ -3442,7 +3450,7 @@
     <span class="md-icon" title="Ostatnia aktualizacja">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1-2.1-2M12.5 7v5.2l4 2.4-1 1L11 13V7h1.5M11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2v1.8Z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="5 grudnia 2026 15:57:43 UTC">5 grudnia 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="17 grudnia 2026 09:04:02 UTC">17 grudnia 2026</span>
   </span>
 
     

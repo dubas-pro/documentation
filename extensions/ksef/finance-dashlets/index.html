@@ -3091,6 +3091,15 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#taxes-and-zus" class="md-nav__link">
+    <span class="md-ellipsis">
+       Taxes and ZUS
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#finance-summary" class="md-nav__link">
     <span class="md-ellipsis">
        Finance Summary
@@ -3121,6 +3130,69 @@
   <a href="#year-over-year-trends" class="md-nav__link">
     <span class="md-ellipsis">
        Year-over-Year Trends
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cash-flow-forecast" class="md-nav__link">
+    <span class="md-ellipsis">
+       Cash Flow Forecast
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#receivables-and-payables-aging" class="md-nav__link">
+    <span class="md-ellipsis">
+       Receivables and Payables Aging
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#monthly-vat" class="md-nav__link">
+    <span class="md-ellipsis">
+       Monthly VAT
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#top-accounts" class="md-nav__link">
+    <span class="md-ellipsis">
+       Top Accounts
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cost-structure" class="md-nav__link">
+    <span class="md-ellipsis">
+       Cost Structure
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#payment-speed" class="md-nav__link">
+    <span class="md-ellipsis">
+       Payment Speed
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ksef-status" class="md-nav__link">
+    <span class="md-ellipsis">
+       KSeF Status
     </span>
   </a>
   
@@ -3163,14 +3235,106 @@
 
 
 <div><h1 id="finance-dashlets"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2M9 17H7v-7h2v7m4 0h-2V7h2v10m4 0h-2v-4h2v4Z"></path></svg></span> Finance dashlets<a class="headerlink" href="#finance-dashlets" title="Permanent link">¶</a></h1>
-<p>Dubas KSeF adds three dashlets that show your company's finances on the EspoCRM dashboard. Add them with the <strong>+</strong> button on the dashboard and adjust each one in its <strong>Options</strong>.</p>
+<p>Dubas KSeF adds dashlets that show your company's finances on the EspoCRM dashboard. Add them with the <strong>+</strong> button on the dashboard and adjust each one in its <strong>Options</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>Dashlet</th>
+<th>What it shows</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="#finance-summary">Finance Summary</a></td>
+<td>Revenue, costs, result and VAT for a period</td>
+</tr>
+<tr>
+<td><a href="#revenue-and-costs">Revenue and Costs</a></td>
+<td>Revenue and costs month by month</td>
+</tr>
+<tr>
+<td><a href="#receivables-and-payables">Receivables and Payables</a></td>
+<td>What customers owe you and what you owe</td>
+</tr>
+<tr>
+<td><a href="#year-over-year-trends">Year-over-Year Trends</a></td>
+<td>This year against previous years, with a forecast</td>
+</tr>
+<tr>
+<td><a href="#cash-flow-forecast">Cash Flow Forecast</a></td>
+<td>Money coming in and going out in the next weeks</td>
+</tr>
+<tr>
+<td><a href="#receivables-and-payables-aging">Receivables and Payables Aging</a></td>
+<td>Overdue amounts by how late they are</td>
+</tr>
+<tr>
+<td><a href="#monthly-vat">Monthly VAT</a></td>
+<td>VAT due and VAT to deduct per month</td>
+</tr>
+<tr>
+<td><a href="#top-accounts">Top Accounts</a></td>
+<td>Biggest customers or suppliers</td>
+</tr>
+<tr>
+<td><a href="#cost-structure">Cost Structure</a></td>
+<td>Where the money goes</td>
+</tr>
+<tr>
+<td><a href="#payment-speed">Payment Speed</a></td>
+<td>How fast you get paid and how fast you pay</td>
+</tr>
+<tr>
+<td><a href="#ksef-status">KSeF Status</a></td>
+<td>Documents not sent to KSeF, errors and profiles</td>
+</tr>
+</tbody>
+</table>
 <p>All amounts are shown in the base currency of EspoCRM. Documents in other currencies are converted with the rate saved on the document (the KSeF rate), or with the rate from the EspoCRM currency settings if the document has none. Every user sees only the documents they have access to.</p>
+<h2 id="taxes-and-zus"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 24 24"><path d="M11.5 1 2 6v2h19V6m-5 4v7h3v-7M2 22h19v-3H2m8-9v7h3v-7m-9 0v7h3v-7H4Z"></path></svg></span> Taxes and ZUS<a class="headerlink" href="#taxes-and-zus" title="Permanent link">¶</a></h2>
+<p><em>Availability: Since version 4.0.0</em></p>
+<p>Taxes and social insurance (ZUS) are not regular operating costs, so the dashlets keep them apart. A supplier bill is treated as:</p>
+<ul>
+<li><strong>Taxes</strong> – when its <strong>Cost Type</strong> is <em>Taxes</em>,</li>
+<li><strong>ZUS</strong> – when its <strong>Cost Type</strong> is <em>Social Insurance</em>,</li>
+<li><strong>Operating costs</strong> – everything else.</li>
+</ul>
+<p>See <a href="../purchases/#cost-types">Cost types</a> for how to enter tax and ZUS payments.</p>
+<p><strong>Finance Summary</strong>, <strong>Revenue and Costs</strong>, <strong>Receivables and Payables</strong> and <strong>Year-over-Year Trends</strong> have the <strong>Taxes and ZUS</strong> option:</p>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>What you see</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Separately, result before and after (default)</td>
+<td>Operating costs, taxes and ZUS as separate figures, plus two results: <strong>before</strong> taxes and ZUS, and what is <strong>left after</strong> them.</td>
+</tr>
+<tr>
+<td>In costs, with breakdown</td>
+<td>Taxes and ZUS are included in costs, and listed below them so you can see how much they are.</td>
+</tr>
+<tr>
+<td>In costs</td>
+<td>Taxes and ZUS are included in costs, without a breakdown.</td>
+</tr>
+<tr>
+<td>Leave out</td>
+<td>Only operating costs are shown.</td>
+</tr>
+</tbody>
+</table>
+<p>By default taxes and ZUS are shown even when they are zero, so you always see the split. Turn off <strong>Show Taxes and ZUS Also When Zero</strong> to hide them in periods without such documents.</p>
 <h2 id="finance-summary"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 24 24"><path d="M13 3v6h8V3m-8 18h8V11h-8M3 21h8v-6H3m0-2h8V3H3v10Z"></path></svg></span> Finance Summary<a class="headerlink" href="#finance-summary" title="Permanent link">¶</a></h2>
 <p>Tiles with the key figures for the chosen period:</p>
 <ul>
 <li><strong>Revenue</strong> – invoices and debit notes, minus credit notes,</li>
 <li><strong>Costs</strong> – supplier bills minus supplier credits,</li>
-<li><strong>Result</strong> – revenue minus costs, with the margin,</li>
+<li><strong>Taxes</strong> and <strong>ZUS</strong> – depending on the <a href="#taxes-and-zus">Taxes and ZUS</a> option,</li>
+<li><strong>Result</strong> – revenue minus costs, with the margin (with the default option: result before and after taxes and ZUS),</li>
 <li><strong>VAT to pay</strong> or <strong>VAT surplus</strong> – output VAT minus input VAT.</li>
 </ul>
 <p>Each tile shows the change compared to the previous period of the same length, for example this quarter against the previous quarter.</p>
@@ -3206,6 +3370,14 @@
 <td>Only Documents Registered in KSeF</td>
 <td>Counts only invoices and credit notes registered in KSeF. Supplier bills are always counted.</td>
 </tr>
+<tr>
+<td>Taxes and ZUS</td>
+<td>See <a href="#taxes-and-zus">Taxes and ZUS</a>.</td>
+</tr>
+<tr>
+<td>Show Taxes and ZUS Also When Zero</td>
+<td>Shows taxes and ZUS even when there are none in the period.</td>
+</tr>
 </tbody>
 </table>
 <div class="admonition note">
@@ -3213,7 +3385,8 @@
 <p>The VAT tile is an estimate based on documents in EspoCRM. It does not replace your VAT return.</p>
 </div>
 <h2 id="revenue-and-costs"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 24 24"><path d="M22 21H2V3h2v16h2v-9h4v9h2V6h4v13h2v-5h4v7Z"></path></svg></span> Revenue and Costs<a class="headerlink" href="#revenue-and-costs" title="Permanent link">¶</a></h2>
-<p>A monthly chart of revenue and costs (area or bars) for the last 3, 6, 12 or 24 months, with totals and the result for the whole range below the chart. Hover over a month to see its exact amounts.</p>
+<p>A monthly chart of revenue and costs (area or bars) for the last 3, 6, 12 or 24 months, with totals and the result for the whole range below the chart. Hover over a month to see its exact amounts, including taxes, ZUS and both results.</p>
+<p>In the bar chart, taxes and ZUS are stacked on top of operating costs in their own colors, so the height of the bar is still the total cost. The <strong>Taxes and ZUS</strong> option works the same way as in the <a href="#taxes-and-zus">summary</a>.</p>
 <p>The labels above the area chart show the highest month of each series. When two labels would overlap, the lower one is moved below its point.</p>
 <h2 id="receivables-and-payables"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 24 24"><path d="m17.5 16.82 2.44 1.41-.75 1.3L16 17.69V14h1.5v2.82M24 17c0 3.87-3.13 7-7 7s-7-3.13-7-7c0-.34.03-.67.08-1H2V4h18v6.68c2.36 1.13 4 3.53 4 6.32m-13.32-3c.18-.36.37-.7.6-1.03-.09.03-.18.03-.28.03-1.66 0-3-1.34-3-3s1.34-3 3-3 3 1.34 3 3c0 .25-.04.5-.1.73.94-.46 1.99-.73 3.1-.73.34 0 .67.03 1 .08V8a2 2 0 0 1-2-2H6c0 1.11-.89 2-2 2v4a2 2 0 0 1 2 2h4.68M22 17c0-2.76-2.24-5-5-5s-5 2.24-5 5 2.24 5 5 5 5-2.24 5-5Z"></path></svg></span> Receivables and Payables<a class="headerlink" href="#receivables-and-payables" title="Permanent link">¶</a></h2>
 <p>Open amounts on both sides:</p>
@@ -3221,10 +3394,11 @@
 <li><strong>Receivables</strong> – issued invoices that are not fully paid, based on the amount due from Sales Pack payments,</li>
 <li><strong>Payables</strong> – issued supplier bills without the status <strong>Paid</strong>.</li>
 </ul>
+<p>Payables for taxes and ZUS are marked with a label in the list, and their totals are shown under the payables total. Depending on the <strong>Taxes and ZUS</strong> option they can also be shown separately or left out.</p>
 <p>For each side you see the total open amount, the overdue amount and a list of the most overdue documents with a link to each one. Choose how many documents to list in the options, or set it to 0 to show only the totals.</p>
 <p>The <strong>Listed Documents</strong> option decides which documents appear in the list: <strong>Unpaid</strong> (default, most overdue first), <strong>Overdue only</strong>, or <strong>All, including paid</strong> (unpaid first, then paid documents marked as paid). The totals always show the unpaid and overdue amounts.</p>
 <h2 id="year-over-year-trends"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 24 24"><path d="m3 14 .5.07L8.07 9.5a1.95 1.95 0 0 1 .52-1.91c.78-.79 2.04-.79 2.82 0 .53.52.7 1.26.52 1.91l2.57 2.57.5-.07c.18 0 .35 0 .5.07l3.57-3.57C19 8.35 19 8.18 19 8a2 2 0 0 1 2-2 2 2 0 0 1 2 2 2 2 0 0 1-2 2c-.18 0-.35 0-.5-.07l-3.57 3.57c.07.15.07.32.07.5a2 2 0 0 1-2 2 2 2 0 0 1-2-2l.07-.5-2.57-2.57c-.32.07-.68.07-1 0L4.93 15.5 5 16a2 2 0 0 1-2 2 2 2 0 0 1-2-2 2 2 0 0 1 2-2Z"></path></svg></span> Year-over-Year Trends<a class="headerlink" href="#year-over-year-trends" title="Permanent link">¶</a></h2>
-<p>Compares the same months across 2–5 years for revenue, costs or the result, and forecasts the rest of the current year:</p>
+<p>Compares the same months across 2–5 years and forecasts the rest of the current year. In <strong>Metric</strong> choose revenue, operating costs, taxes, ZUS, the result before taxes and ZUS, or the result after them:</p>
 <ul>
 <li><strong>Year to date</strong> – closed months of this year compared with the same months last year,</li>
 <li><strong>Forecast</strong> – the full year: actual closed months plus a forecast for the rest,</li>
@@ -3236,8 +3410,104 @@
 <p class="admonition-title">How the forecast works</p>
 <p>Each remaining month = the average of the same month in previous years × this year's pace (year to date compared with the same months last year, limited to 50–200%). Without earlier years the average of the last 3 months is used. The current month is never forecast below what has already been booked. It is an estimate for planning, not an accounting result.</p>
 </div>
+<h2 id="cash-flow-forecast"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 24 24"><path d="M17.12 9.88a2.997 2.997 0 1 0-4.24 4.24 2.997 2.997 0 1 0 4.24-4.24M7 6v12h16V6H7m14 8c-.53 0-1.04.21-1.41.59-.38.37-.59.88-.59 1.41h-8c0-.53-.21-1.04-.59-1.41-.37-.38-.88-.59-1.41-.59v-4c.53 0 1.04-.21 1.41-.59.38-.37.59-.88.59-1.41h8c0 .53.21 1.04.59 1.41.37.38.88.59 1.41.59v4M5 8H3c-.55 0-1-.45-1-1s.45-1 1-1h2v2m0 5H2c-.55 0-1-.45-1-1s.45-1 1-1h3v2m0 5H1c-.552 0-1-.45-1-1s.448-1 1-1h4v2Z"></path></svg></span> Cash Flow Forecast<a class="headerlink" href="#cash-flow-forecast" title="Permanent link">¶</a></h2>
+<p><em>Availability: Since version 4.0.0</em></p>
+<p>Shows what should come in and go out in the next 4, 8, 12 or 26 weeks, based on the due dates of unpaid invoices and supplier bills. Weeks start on Monday. For each week you see the money coming in from customers and going out to suppliers, and the totals for the whole range are shown above the chart.</p>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Weeks</td>
+<td>How many weeks to show.</td>
+</tr>
+<tr>
+<td>Overdue Amounts</td>
+<td>What to do with amounts that are already past due: show them in a separate column (default), add them to the current week, or leave them out.</td>
+</tr>
+<tr>
+<td>Opening Balance</td>
+<td>Your bank balance today. When you enter it, a line shows the expected balance week by week, so you can see in advance if money gets tight.</td>
+</tr>
+</tbody>
+</table>
+<p>Click a week to see the documents due in that week.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The forecast only knows about documents in EspoCRM. Salaries, loans and other payments that are not entered as supplier bills are not included.</p>
+</div>
+<h2 id="receivables-and-payables-aging"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 24 24"><path d="M6 2h12v6l-4 4 4 4v6H6v-6l4-4-4-4V2m10 14.5-4-4-4 4V20h8v-3.5m-4-5 4-4V4H8v3.5l4 4M10 6h4v.75l-2 2-2-2V6Z"></path></svg></span> Receivables and Payables Aging<a class="headerlink" href="#receivables-and-payables-aging" title="Permanent link">¶</a></h2>
+<p><em>Availability: Since version 4.0.0</em></p>
+<p>Unpaid amounts grouped by how late they are: not due yet, 1–30, 31–60, 61–90 and over 90 days after the due date. You see the amount and the number of documents in each group, separately for receivables and payables. Click a group to see its documents.</p>
+<p>Turn on <strong>Without ZUS and Taxes</strong> to leave tax and ZUS payables out.</p>
+<h2 id="monthly-vat"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 24 24"><path d="m18.5 3.5-15 15 2 2 15-15M7 4a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m10 10a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3Z"></path></svg></span> Monthly VAT<a class="headerlink" href="#monthly-vat" title="Permanent link">¶</a></h2>
+<p><em>Availability: Since version 4.0.0</em></p>
+<p>VAT due (from sales) and VAT to deduct (from purchases) for the last 6, 12 or 24 months, with the difference: VAT to pay or a VAT surplus. Hover over a month to see the exact amounts.</p>
+<p>With <strong>Show Payment Deadlines</strong> turned on, the dashlet also shows the nearest deadlines: ZUS on the 20th and VAT on the 25th of the month. When the deadline falls on a weekend, it is moved to Monday. Public holidays are not taken into account.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>These are estimates from documents in EspoCRM, not your VAT return.</p>
+</div>
+<h2 id="top-accounts"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 24 24"><path d="M18 2c-.9 0-2 1-2 2H8c0-1-1.1-2-2-2H2v9c0 1 1 2 2 2h2.2c.4 2 1.7 3.7 4.8 4v2.08C8 19.54 8 22 8 22h8s0-2.46-3-2.92V17c3.1-.3 4.4-2 4.8-4H20c1 0 2-1 2-2V2h-4M6 11H4V4h2v7m14 0h-2V4h2v7Z"></path></svg></span> Top Accounts<a class="headerlink" href="#top-accounts" title="Permanent link">¶</a></h2>
+<p><em>Availability: Since version 4.0.0</em></p>
+<p>Your biggest customers (by revenue) or suppliers (by costs) in the chosen period, with their share of the total. Everyone else is summed up in one line. Click an account to see its documents.</p>
+<p>If one customer brings in 30% of revenue or more, the dashlet shows a warning: losing that customer would hurt.</p>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Accounts</td>
+<td>Customers (revenue) or suppliers (costs).</td>
+</tr>
+<tr>
+<td>Period</td>
+<td>Default: last 12 months.</td>
+</tr>
+<tr>
+<td>Items to List</td>
+<td>5, 10 or 15 accounts.</td>
+</tr>
+<tr>
+<td>Amounts</td>
+<td>Net or gross.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="cost-structure"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 24 24"><path d="M13 2.05v3.03c3.39.49 6 3.39 6 6.92 0 .9-.18 1.75-.5 2.54l2.62 1.53c.56-1.24.88-2.62.88-4.07 0-5.18-3.95-9.45-9-9.95M12 19a7 7 0 0 1-7-7c0-3.53 2.61-6.43 6-6.92V2.05c-5.06.5-9 4.76-9 9.95a10 10 0 0 0 10 10c3.3 0 6.23-1.61 8.05-4.09l-2.6-1.53A6.89 6.89 0 0 1 12 19Z"></path></svg></span> Cost Structure<a class="headerlink" href="#cost-structure" title="Permanent link">¶</a></h2>
+<p><em>Availability: Since version 4.0.0</em></p>
+<p>A donut chart of your costs in the chosen period (default: this year). In <strong>Split By</strong> choose:</p>
+<ul>
+<li><strong>Operating costs / ZUS / taxes</strong>,</li>
+<li><strong>Cost type</strong> – invoice, receipt, taxes, social insurance, other,</li>
+<li><strong>Suppliers</strong> – the biggest suppliers, the rest summed up as one part.</li>
+</ul>
+<p>Click a part of the chart to see the documents behind it.</p>
+<h2 id="payment-speed"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 24 24"><path d="M15 4a8 8 0 0 1 8 8 8 8 0 0 1-8 8 8 8 0 0 1-8-8 8 8 0 0 1 8-8m0 2a6 6 0 0 0-6 6 6 6 0 0 0 6 6 6 6 0 0 0 6-6 6 6 0 0 0-6-6m-1 2h1.5v3.78l2.33 2.33-1.06 1.06L14 12.4V8M2 18a1 1 0 0 1-1-1 1 1 0 0 1 1-1h3.83c.31.71.71 1.38 1.17 2H2m1-5a1 1 0 0 1-1-1 1 1 0 0 1 1-1h2.05L5 12l.05 1H3m1-5a1 1 0 0 1-1-1 1 1 0 0 1 1-1h3c-.46.62-.86 1.29-1.17 2H4Z"></path></svg></span> Payment Speed<a class="headerlink" href="#payment-speed" title="Permanent link">¶</a></h2>
+<p><em>Availability: Since version 4.0.0</em></p>
+<p>How many days on average pass from issuing a document to paying it, and how many days after the due date it is paid, month by month for the last 6, 12 or 24 months. Shown separately for your customers (how fast they pay you) and for you (how fast you pay suppliers). The dashlet also shows what share of documents was paid on time.</p>
+<p>The payment date is taken from payments allocated to the document. For bills without allocations the <strong>Payment Date</strong> field is used.</p>
+<h2 id="ksef-status"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 24 24"><path d="M4.93 3.93A9.969 9.969 0 0 0 2 11c0 2.76 1.12 5.26 2.93 7.07l1.41-1.41A7.938 7.938 0 0 1 4 11c0-2.21.89-4.22 2.34-5.66L4.93 3.93m14.14 0-1.41 1.41A7.955 7.955 0 0 1 20 11c0 2.22-.89 4.22-2.34 5.66l1.41 1.41A9.969 9.969 0 0 0 22 11c0-2.76-1.12-5.26-2.93-7.07M7.76 6.76A5.98 5.98 0 0 0 6 11c0 1.65.67 3.15 1.76 4.24l1.41-1.41A3.99 3.99 0 0 1 8 11c0-1.11.45-2.11 1.17-2.83L7.76 6.76m8.48 0-1.41 1.41A3.99 3.99 0 0 1 16 11c0 1.11-.45 2.11-1.17 2.83l1.41 1.41A5.98 5.98 0 0 0 18 11c0-1.65-.67-3.15-1.76-4.24M12 9a2 2 0 0 0-2 2 2 2 0 0 0 2 2 2 2 0 0 0 2-2 2 2 0 0 0-2-2m-1 6v4h-1a1 1 0 0 0-1 1H2v2h7a1 1 0 0 0 1 1h4a1 1 0 0 0 1-1h7v-2h-7a1 1 0 0 0-1-1h-1v-4h-2Z"></path></svg></span> KSeF Status<a class="headerlink" href="#ksef-status" title="Permanent link">¶</a></h2>
+<p><em>Availability: Since version 4.0.0</em></p>
+<p>A quick check if everything works with KSeF:</p>
+<ul>
+<li>invoices and credit notes <strong>registered</strong> in KSeF and <strong>not sent</strong> yet in the chosen period,</li>
+<li>documents <strong>in progress</strong>, in <strong>offline mode</strong> and with <strong>errors</strong> (regardless of the period),</li>
+<li>the nearest deadline for sending offline documents,</li>
+<li>the latest errors with a link to the document,</li>
+<li>your KSeF profiles: status, mode, whether fetching and sending are enabled, and the date invoices were last fetched.</li>
+</ul>
+<p>Use <strong>Items to List</strong> to set how many errors are listed.</p>
 <h2 id="documents-behind-the-figures"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 24 24"><path d="M10.76 8.69a.76.76 0 0 0-.76.76V20.9c0 .42.34.76.76.76.19 0 .35-.06.48-.16l1.91-1.55 1.66 3.62c.13.27.4.43.69.43.11 0 .22 0 .33-.08l2.76-1.28c.38-.18.56-.64.36-1.01L17.28 18l2.41-.45a.88.88 0 0 0 .43-.26c.27-.32.23-.79-.12-1.08l-8.74-7.35-.01.01a.756.756 0 0 0-.49-.18M15 10V8h5v2h-5m-1.17-5.24 2.83-2.83 1.41 1.41-2.83 2.83-1.41-1.41M10 0h2v5h-2V0M3.93 14.66l2.83-2.83 1.41 1.41-2.83 2.83-1.41-1.41m0-11.32 1.41-1.41 2.83 2.83-1.41 1.41-2.83-2.83M7 10H2V8h5v2"></path></svg></span> Documents behind the figures<a class="headerlink" href="#documents-behind-the-figures" title="Permanent link">¶</a></h2>
-<p>Click a tile or a month in any finance dashlet to open the list of documents it is based on, with net, VAT and gross amounts and a link to each document. Receivables and payables show the amount due and due date. The list respects the dashlet options (KSeF profile, KSeF-only) and your access rights, and shows up to 500 documents.</p>
+<p>Click a tile, a month, a bar or a chart part in any finance dashlet to open the list of documents it is based on, with net, VAT and gross amounts and a link to each document. Receivables and payables show the amount due and due date. The list respects the dashlet options (KSeF profile, KSeF-only) and your access rights, and shows up to 500 documents.</p>
 <h2 id="which-documents-are-counted">Which documents are counted<a class="headerlink" href="#which-documents-are-counted" title="Permanent link">¶</a></h2>
 <table>
 <thead>
@@ -3275,7 +3545,7 @@
 </tr>
 </tbody>
 </table>
-<p>Expenses that were <a href="../purchases/#moving-expenses-to-supplier-bills">moved to supplier bills</a> are counted once, as supplier bills.</p></div>
+<p>Expenses that were <a href="../purchases/#moving-expenses-to-supplier-bills">moved to supplier bills</a> are counted once, as supplier bills. For expenses that were not moved, the expense type <em>Taxes</em> counts as taxes and <em>Mandatory Insurance</em> as ZUS.</p></div>
 
 
 
@@ -3298,7 +3568,7 @@
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1-2.1-2M12.5 7v5.2l4 2.4-1 1L11 13V7h1.5M11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2v1.8Z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 14, 2026 12:24:42 UTC">December 14, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 17, 2026 09:04:02 UTC">December 17, 2026</span>
   </span>
 
     

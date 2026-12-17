@@ -3293,6 +3293,10 @@
 <div><h1 id="profile-ksef"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 24 24"><path d="m21.71 20.29-1.42 1.42a1 1 0 0 1-1.41 0L7 9.85A3.81 3.81 0 0 1 6 10a4 4 0 0 1-3.78-5.3l2.54 2.54.53-.53 1.42-1.42.53-.53L4.7 2.22A4 4 0 0 1 10 6a3.81 3.81 0 0 1-.15 1l11.86 11.88a1 1 0 0 1 0 1.41M2.29 18.88a1 1 0 0 0 0 1.41l1.42 1.42a1 1 0 0 0 1.41 0l5.47-5.46-2.83-2.83M20 2l-4 2v2l-2.17 2.17 2 2L18 8h2l2-4Z"></path></svg></span> Profile KSeF<a class="headerlink" href="#profile-ksef" title="Permanent link">¶</a></h1>
 <p>Ta sekcja przeprowadzi Cię przez konfigurację i zarządzanie profilami KSeF. Dzięki ich ustawieniu możesz obsługiwać wiele podmiotów prawnych oraz różne metody uwierzytelniania w jednej instancji EspoCRM.</p>
 <p><strong>Szybki link:</strong> <a href="https://dubas.pro/redirect/#KsefProfile">Otwórz ustawienia profilu KSeF</a></p>
+<div class="admonition danger">
+<p class="admonition-title">Tokeny KSeF przestaną działać w 2027 r.</p>
+<p>Od 2027 r. KSeF przestanie przyjmować tokeny. Profile z <strong>Typem autoryzacji</strong> ustawionym na <strong>Token</strong> przestaną wysyłać i pobierać faktury. Przełącz je na <strong>Certyfikat</strong> przed końcem 2026 r. – zobacz <a href="../authorization/#jak-wygenerowac-certyfikaty-ksef">Autoryzacja</a>.</p>
+</div>
 <hr>
 <h2 id="jak-skonfigurowac-profil-ksef"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 24 24"><path d="M13.09 20H5V6H3v14a2 2 0 0 0 2 2h8.81a5.5 5.5 0 0 1-.72-2M19 2h-5v5l-2-1.5L10 7V2H9a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h4.09A6 6 0 0 1 21 13.34V4a2 2 0 0 0-2-2m1 13v3h3v2h-3v3h-2v-3h-3v-2h3v-3Z"></path></svg></span> Jak skonfigurować profil KSeF<a class="headerlink" href="#jak-skonfigurowac-profil-ksef" title="Permanent link">¶</a></h2>
 <p>Integracja obsługuje wiele profili KSeF, co umożliwia zarządzanie kilkoma firmami lub oddziałami z jednego centralnego pulpitu.</p>
@@ -3310,8 +3314,8 @@
     * <em>Uwaga: to pole jest zablokowane i nie można go edytować po zapisaniu profilu.</em></li>
 <li><strong>Typ:</strong> Wybierz środowisko KSeF (Produkcja, Demo lub Test), które odpowiada Twoim danym uwierzytelniającym.</li>
 <li><strong>Typ profilu:</strong> Wybierz <strong>Własny</strong>, jeśli profil reprezentuje Twój podstawowy podmiot gospodarczy.</li>
-<li><strong>Typ autoryzacji:</strong> Wybierz <strong>Token</strong> lub <strong>Certyfikat</strong> w zależności od preferowanej metody zabezpieczenia.</li>
-<li><strong>Token:</strong> Wklej token uwierzytelniający wygenerowany w portalu KSeF.</li>
+<li><strong>Typ autoryzacji:</strong> Wybierz <strong>Certyfikat</strong>. <strong>Token</strong> nadal działa, ale tylko do końca 2026 r.</li>
+<li><strong>Token:</strong> Wklej token uwierzytelniający wygenerowany w portalu KSeF. Tokeny przestaną działać w 2027 r.</li>
 <li><strong>Certyfikat autoryzacyjny:</strong> Certyfikat używany do nawiązania bezpiecznego połączenia z platformą KSeF.</li>
 <li><strong>Certyfikat offline:</strong> Certyfikat używany wyłącznie do podpisywania faktur w trybie offline. Bez niego nie da się wystawiać faktur, gdy KSeF jest niedostępny – zobacz <a href="../offline/">Tryb offline</a>.</li>
 </ul>
@@ -3373,7 +3377,7 @@
     <span class="md-icon" title="Ostatnia aktualizacja">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1-2.1-2M12.5 7v5.2l4 2.4-1 1L11 13V7h1.5M11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2v1.8Z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="24 listopada 2026 12:11:08 UTC">24 listopada 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="17 grudnia 2026 09:04:02 UTC">17 grudnia 2026</span>
   </span>
 
     
