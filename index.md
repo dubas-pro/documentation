@@ -14,11 +14,14 @@ Explore our [mobile application for EspoCRM](https://docs.dubas.pro/mobile/index
 
 The following extensions are available for purchase at [DevCRM Marketplace](https://dubas.pro/link/marketplace).
 
+- [Booking - Public booking pages](https://docs.dubas.pro/extensions/booking/index.md)
 - [Cal.com Integration](https://docs.dubas.pro/extensions/calcom/index.md)
+- [Chat - Live chat, team chat and portal support](https://docs.dubas.pro/extensions/chat/index.md)
 - [DAV Integration](https://docs.dubas.pro/extensions/dav/index.md)
 - [GUS Integration - Database of companies](https://docs.dubas.pro/extensions/gus/index.md)
 - [KSeF Integration - Invoices management for Polish companies](https://docs.dubas.pro/extensions/ksef/index.md)
 - [PayPal Integration](https://docs.dubas.pro/extensions/paypal/index.md)
+- [QuickBooks Integration](https://docs.dubas.pro/extensions/quickbooks/index.md)
 - [Send](https://docs.dubas.pro/extensions/send/index.md)
 - [Stripe Integration](https://docs.dubas.pro/extensions/stripe/index.md)
 - [Tawk.to Integration](https://docs.dubas.pro/extensions/tawk/index.md)
