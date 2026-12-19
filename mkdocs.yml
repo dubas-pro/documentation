@@ -85,9 +85,19 @@ nav:
         - Cal.com Integration: extensions/calcom.md
         - Chat:
             - Overview: extensions/chat/index.md
-            - Agents: extensions/chat/agents.md
-            - Portal Users: extensions/chat/portal-users.md
-            - Website Visitors: extensions/chat/website-visitors.md
+            - Installation: extensions/chat/installation.md
+            - Configuration: extensions/chat/configuration.md
+            - Widgets: extensions/chat/widgets.md
+            - Embedding the Widget: extensions/chat/embedding.md
+            - Chat Console: extensions/chat/console.md
+            - Team Chat and Portal: extensions/chat/team-chat.md
+            - Forms: extensions/chat/forms.md
+            - Knowledge Base: extensions/chat/knowledge-base.md
+            - Offline Messages and Tickets: extensions/chat/offline-and-tickets.md
+            - AI Assistant (n8n): extensions/chat/ai-assistant.md
+            - Hooks and Events: extensions/chat/hooks-and-events.md
+            - Security and Privacy: extensions/chat/security-and-privacy.md
+            - Troubleshooting: extensions/chat/troubleshooting.md
         - DAV Integration:
             - Overview: extensions/dav/index.md
             - Setting-up:
@@ -293,6 +303,17 @@ plugins:
             Projects: Projekty
             Employees & Vendors: Pracownicy i dostawcy
             Troubleshooting: Rozwiązywanie problemów
+            Chat: Czat
+            Widgets: Widżety
+            Embedding the Widget: Osadzanie widżetu
+            Chat Console: Konsola czatu
+            Team Chat and Portal: Czat zespołowy i portal
+            Forms: Formularze
+            Knowledge Base: Baza wiedzy
+            Offline Messages and Tickets: Wiadomości offline i zgłoszenia
+            AI Assistant (n8n): Asystent AI (n8n)
+            Hooks and Events: Hooki i zdarzenia
+            Security and Privacy: Bezpieczeństwo i prywatność
 
         - locale: de
           name: Deutsch
@@ -365,6 +386,17 @@ plugins:
             Projects: Projekte
             Employees & Vendors: Mitarbeiter & Lieferanten
             Troubleshooting: Fehlerbehebung
+            Chat: Chat
+            Widgets: Widgets
+            Embedding the Widget: Widget einbetten
+            Chat Console: Chat-Konsole
+            Team Chat and Portal: Team-Chat und Portal
+            Forms: Formulare
+            Knowledge Base: Wissensdatenbank
+            Offline Messages and Tickets: Offline-Nachrichten und Tickets
+            AI Assistant (n8n): KI-Assistent (n8n)
+            Hooks and Events: Hooks und Ereignisse
+            Security and Privacy: Sicherheit und Datenschutz
 
   - git-revision-date-localized:
       enable_creation_date: true
