@@ -82,6 +82,18 @@ nav:
   - Extensions:
       - Installing Extensions: extensions/how-to-install.md
       - Premium:
+        - Booking:
+            - Overview: extensions/booking/index.md
+            - Installation and Quick Start: extensions/booking/installation.md
+            - Booking Types: extensions/booking/booking-types.md
+            - Booking Forms: extensions/booking/booking-forms.md
+            - Calendar Sources: extensions/booking/calendar-sources.md
+            - Website and Links: extensions/booking/website-and-links.md
+            - E-mails and Self-Service: extensions/booking/emails.md
+            - Bookings in the CRM: extensions/booking/crm.md
+            - Automation: extensions/booking/automation.md
+            - Settings: extensions/booking/settings.md
+            - Security and Troubleshooting: extensions/booking/troubleshooting.md
         - Cal.com Integration: extensions/calcom.md
         - Chat:
             - Overview: extensions/chat/index.md
@@ -314,6 +326,16 @@ plugins:
             AI Assistant (n8n): Asystent AI (n8n)
             Hooks and Events: Hooki i zdarzenia
             Security and Privacy: Bezpieczeństwo i prywatność
+            Booking: Rezerwacje
+            Booking Types: Typy rezerwacji
+            Booking Forms: Formularze rezerwacji
+            Calendar Sources: Źródła kalendarzy
+            Bookings in the CRM: Rezerwacje w CRM
+            Installation and Quick Start: Instalacja i szybki start
+            Website and Links: Strona WWW i linki
+            E-mails and Self-Service: E-maile i samoobsługa klienta
+            Automation: Automatyzacja
+            Security and Troubleshooting: Bezpieczeństwo i rozwiązywanie problemów
 
         - locale: de
           name: Deutsch
@@ -397,6 +419,16 @@ plugins:
             AI Assistant (n8n): KI-Assistent (n8n)
             Hooks and Events: Hooks und Ereignisse
             Security and Privacy: Sicherheit und Datenschutz
+            Booking: Buchungen
+            Booking Types: Buchungstypen
+            Booking Forms: Buchungsformulare
+            Calendar Sources: Kalenderquellen
+            Bookings in the CRM: Buchungen im CRM
+            Installation and Quick Start: Installation und Schnellstart
+            Website and Links: Website und Links
+            E-mails and Self-Service: E-Mails und Self-Service
+            Automation: Automatisierung
+            Security and Troubleshooting: Sicherheit und Fehlerbehebung
 
   - git-revision-date-localized:
       enable_creation_date: true
