@@ -14,11 +14,14 @@ To get started with EspoCRM, please refer to the [official EspoCRM website](http
 
 The following extensions are available for purchase at [DevCRM Marketplace](https://dubas.pro/link/marketplace).
 
+- [Booking - Public booking pages](./extensions/booking/index.md)
 - [Cal.com Integration](./extensions/calcom.md)
+- [Chat - Live chat, team chat and portal support](./extensions/chat/index.md)
 - [DAV Integration](./extensions/dav/index.md)
 - [GUS Integration - Database of companies](./extensions/gus/index.md)
 - [KSeF Integration - Invoices management for Polish companies](./extensions/ksef/index.md)
 - [PayPal Integration](./extensions/paypal/index.md)
+- [QuickBooks Integration](./extensions/quickbooks/index.md)
 - [Send](./extensions/send/index.md)
 - [Stripe Integration](./extensions/stripe/index.md)
 - [Tawk.to Integration](./extensions/tawk/index.md)
