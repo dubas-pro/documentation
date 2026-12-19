@@ -127,12 +127,17 @@ nav:
             - Webhooks: extensions/paypal/webhooks.md
         - QuickBooks Integration:
             - Overview: extensions/quickbooks/index.md
-            # - Invoices: extensions/quickbooks/invoices.md
-            # - Payments: extensions/quickbooks/payments.md
+            - Features: extensions/quickbooks/features.md
+            - Authorization: extensions/quickbooks/authorization.md
+            - Configuration: extensions/quickbooks/configuration.md
+            - Webhooks: extensions/quickbooks/webhooks.md
+            - Invoices: extensions/quickbooks/invoices.md
+            - Purchase Orders: extensions/quickbooks/purchase-orders.md
+            - Customers: extensions/quickbooks/customers.md
+            - Payments: extensions/quickbooks/payments.md
             - Projects: extensions/quickbooks/projects.md
-            # - Employees: extensions/quickbooks/employees.md
-            # - Purchase Orders: extensions/quickbooks/purchase-orders.md
-            # - Webhooks: extensions/quickbooks/webhooks.md
+            - Employees & Vendors: extensions/quickbooks/users.md
+            - Troubleshooting: extensions/quickbooks/troubleshooting.md
         - Send:
             - Overview: extensions/send/index.md
             - Send Entity: extensions/send/send.md
@@ -278,6 +283,16 @@ plugins:
             Offline Mode: Tryb offline
             Time Tracking: Śledzenie czasu
             Backups: Kopie zapasowe
+            QuickBooks Integration: Integracja z QuickBooks
+            Features: Funkcjonalności
+            Configuration: Konfiguracja
+            Webhooks: Webhooki
+            Purchase Orders: Zamówienia zakupu
+            Customers: Klienci
+            Payments: Płatności
+            Projects: Projekty
+            Employees & Vendors: Pracownicy i dostawcy
+            Troubleshooting: Rozwiązywanie problemów
 
         - locale: de
           name: Deutsch
@@ -340,6 +355,16 @@ plugins:
             Offline Mode: Offline-Modus
             Time Tracking: Zeiterfassung
             Backups: Backups
+            QuickBooks Integration: QuickBooks-Integration
+            Features: Funktionen
+            Configuration: Konfiguration
+            Webhooks: Webhooks
+            Purchase Orders: Bestellungen
+            Customers: Kunden
+            Payments: Zahlungen
+            Projects: Projekte
+            Employees & Vendors: Mitarbeiter & Lieferanten
+            Troubleshooting: Fehlerbehebung
 
   - git-revision-date-localized:
       enable_creation_date: true

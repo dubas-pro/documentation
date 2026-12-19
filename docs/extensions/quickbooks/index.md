@@ -1,45 +1,62 @@
 ---
 title: Dubas QuickBooks Integration for EspoCRM
-summary: Documentation for QuickBooks Integration for EspoCRM
+description: Synchronize invoices, purchase orders, customers, payments, projects and employees between EspoCRM and QuickBooks Online.
 authors:
     - dubas s.c.
-date: 2025-03-19
 ---
-# Dubas QuickBooks Integration for EspoCRM
-<!-- ![QuickBooks Integration](../../images/quickbooks.png) -->
 
-The QuickBooks Integration for EspoCRM enables seamless synchronization between your EspoCRM and QuickBooks Online. This integration allows businesses to manage invoices, payments, and customer records efficiently while ensuring data consistency across both platforms.
+# Dubas QuickBooks Integration for EspoCRM
+
+## :material-information-outline: General Information
+
+The QuickBooks Integration connects EspoCRM with **QuickBooks Online**. It keeps invoices, purchase orders, customers, payments, projects, employees and vendors consistent between your CRM and your accounting system. You enter data in one place and avoid duplicates and manual copying.
+
+!!! tip "Purchase"
+    Please contact us [via our form](https://dubas.pro/form/contact) if you would like to order this extension.
+
+For a complete list of capabilities, see [Features](features.md).
 
 ## :material-playlist-check: Requirements
-- EspoCRM version 8.0.0 or higher.
-- PHP version 8.1 or higher.
-- Active QuickBooks Online account with API access.
+
+- EspoCRM **8.0.0** or higher.
+- PHP **8.1 – 8.4**.
+- **Sales Pack** extension installed (Invoices, Purchase Orders, Suppliers, Products).
+- A **QuickBooks Online** company. QuickBooks Desktop is not supported.
+- An app created in the [Intuit Developer portal](https://developer.intuit.com/app/developer/myapps). You need it for the API keys and the webhooks.
+- EspoCRM reachable from the internet over **HTTPS**, so QuickBooks can deliver webhooks.
+- EspoCRM cron configured and running. Synchronization runs in background jobs.
 
 ## :material-view-grid-plus: Installation
-1. Log in to your EspoCRM and go to the **Administration** section.
-2. Navigate to the **Extensions** tab.
-3. Install the extension provided by Dubas.
 
-## :material-tune: Initial Configuration
-1. Go to **Administration > Integrations**.
-2. Select **QuickBooks Integration**.
-3. Enable the integration.
-4. Connect your QuickBooks account by entering the required API credentials.
-5. Go to your user account in EspoCRM, click on **External Accounts** and choose **QuickBooks** from a list of integrations.
-6. Enable integration and connect it to QuickBooks accounts.
-7. Go to **Administration > QuickBooks Settings** and configure the synchronization settings for customers, invoices, and payments.
-8. Save settings.
+1. Log in to EspoCRM as an administrator.
+2. Go to **Administration > Extensions**.
+3. Upload the package provided by dubas s.c. and click **Install**.
+4. After installation, clear the cache and rebuild (**Administration > Clear Cache**, **Administration > Rebuild**).
 
-Now, you can start syncing financial data between EspoCRM and QuickBooks.
+## :material-rocket-launch-outline: Quick Start
 
-## :material-file-document-outline: How It Works
-1. **Customer Sync:** When a new customer is created in EspoCRM, it will automatically be added to QuickBooks.
-2. **Invoice Management:** Create invoices in EspoCRM and have them reflected in QuickBooks.
-3. **Payment Synchronization:** Payments recorded in QuickBooks can be pulled into EspoCRM for accurate financial tracking.
-4. **Two-Way Data Sync:** Ensure customer and financial data remains consistent between both systems.
+1. [Connect EspoCRM to QuickBooks](authorization.md).
+2. [Configure webhooks](webhooks.md) so changes made in QuickBooks reach EspoCRM automatically.
+3. [Adjust the synchronization settings](configuration.md).
+4. Optionally, [register QuickBooks Projects](projects.md).
+
+## :material-sync: What Gets Synchronized
+
+| Area | QuickBooks → EspoCRM | EspoCRM → QuickBooks |
+|---|---|---|
+| [Invoices](invoices.md) | Create, update, payment status, void, delete, PDF | Create, void, delete (optional) |
+| [Purchase Orders](purchase-orders.md) | Create, update, delete, "sent" status | Create on release |
+| [Customers](customers.md) | Create, update, delete, balance | Create (optional) |
+| [Payments](payments.md) | Create, update, delete | — |
+| [Projects](projects.md) | Related invoices and payments | — |
+| [Employees & Vendors](users.md) | Create, update, deactivate | Create, deactivate |
 
 ## :material-alert-circle-outline: Limitations
-- The integration supports **QuickBooks Online** and does not work with QuickBooks Desktop.
 
-This integration simplifies financial management by bridging your CRM with accounting software, reducing manual data entry, and enhancing workflow automation.
+- Only **QuickBooks Online** is supported.
+- Projects cannot be created through the QuickBooks API. They must be registered manually, see [Projects](projects.md).
+- Products are not synchronized as a separate catalog. They are matched or created only while importing invoice lines.
 
+## :material-lifebuoy: Support
+
+If something does not work as expected, check [Troubleshooting](troubleshooting.md) first. You can contact us at **contact@dubas.pro**.
