@@ -1,3 +1,7 @@
+---
+robots: noindex
+---
+
 Feel free to reach out to us via:
 
 1. Email us at [contact@dubas.pro](mailto:contact@dubas.pro).

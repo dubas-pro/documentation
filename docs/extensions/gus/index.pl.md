@@ -4,14 +4,16 @@ summary: Dokumentacja integracji GUS dla EspoCRM
 authors:
     - dubas s.c.
 date: 2025-03-01
+description: "Integracja Dubas GUS dla EspoCRM: szybko twórz rekordy klientów na podstawie numeru NIP, KRS lub REGON, z danymi firm pobieranymi bezpośrednio z rejestru GUS."
 ---
 # Integracja Dubas GUS dla EspoCRM
+
+!!! tip "Zakup, cena i demo"
+    [Dubas GUS Integration w devcrm.it](https://devcrm.it/pl/product/gus/?ref=docs) · Wymaga EspoCRM 8.1.0+
+
 ![GUS Integration](../../images/gus.png)
 
 Integracja GUS dla EspoCRM umożliwia szybkie i efektywne tworzenie rekordów klientów na podstawie numerów NIP, KRS lub REGON. Dzięki wykorzystaniu danych z polskiego rejestru GUS rozszerzenie automatyzuje pobieranie informacji o firmach, ogranicza ręczne wprowadzanie danych i zmniejsza liczbę błędów.
-
-!!! tip "Zamów teraz"
-    To rozszerzenie możesz kupić w naszym [marketplace](https://devcrm.it/product/gus).
 
 ### Czym jest GUS?
 Polska baza danych GUS, czyli Główny Urząd Statystyczny, jest wiarygodnym źródłem informacji o firmach i instytucjach zarejestrowanych w Polsce. Stanowi oficjalne repozytorium różnych danych, w tym informacji finansowych, szczegółów organizacyjnych i statusu prawnego. Baza obejmuje szeroki zakres podmiotów, w tym firmy prywatne, instytucje publiczne oraz organizacje non-profit.
@@ -62,3 +64,6 @@ Integracja GUS wymaga klucza API z rejestru GUS. Aby go uzyskać, należy wysła
 ## :material-alert-circle-outline: Ograniczenia
 - Integracja **na ten moment nie obsługuje aktualizacji** ani nadpisywania istniejących rekordów w EspoCRM.
 - Tworzy wyłącznie nowe rekordy klientów na podstawie podanych numerów identyfikacyjnych.
+
+!!! tip "Zakup, cena i demo"
+    [Dubas GUS Integration w devcrm.it](https://devcrm.it/pl/product/gus/?ref=docs) · Wymaga EspoCRM 8.1.0+

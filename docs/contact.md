@@ -1,3 +1,7 @@
+---
+description: "Contact dubas s.c., the team behind EspoCRM extensions: e-mail us or book an online meeting and get a cost estimate for your EspoCRM project in a few days."
+---
+
 # Contact
 
 Feel free to reach out to us via:

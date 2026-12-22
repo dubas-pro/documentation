@@ -9,27 +9,27 @@ authors:
 
 ## :material-code-tags: Einbettung auf Ihrer Website
 
-Fügen Sie eines dieser Snippets in Ihre Seite ein (in WordPress über einen Block **Individuelles HTML**):
+Fügen Sie eines dieser Snippets in Ihre Seite ein (in WordPress über einen Block **Individuelles HTML**). Ersetzen Sie `EMBED_SCRIPT_URL` durch die Adresse des Buchungsskripts in Ihrem EspoCRM und `BOOKING_PAGE_URL` durch den öffentlichen Link des Formulars. Wenn Sie die Skriptadresse nicht kennen, [kontaktieren Sie uns](https://dubas.pro/form/contact):
 
 === "Eingebettet"
 
     ```html
     <div id="booking"></div>
-    <script src="https://crm.example.com/client/custom/modules/dubas-booking/embed.js"
+    <script src="EMBED_SCRIPT_URL"
             data-form="contact" data-target="#booking"></script>
     ```
 
 === "Popup-Schaltfläche"
 
     ```html
-    <script src="https://crm.example.com/client/custom/modules/dubas-booking/embed.js"
+    <script src="EMBED_SCRIPT_URL"
             data-form="contact" data-mode="popup" data-button="Book a call"></script>
     ```
 
 === "Einfacher Link"
 
     ```html
-    <a href="https://crm.example.com/api/v1/Booking/contact" target="_blank">Book a call</a>
+    <a href="BOOKING_PAGE_URL" target="_blank">Book a call</a>
     ```
 
 Das Formular passt seine Höhe automatisch an und funktioniert ab einer Breite von etwa 320 px. Auf Smartphones öffnet sich das Popup im Vollbild.
@@ -81,7 +81,7 @@ In einer E-Mail-Vorlage für einen beliebigen Datensatz (zum Beispiel eine Verka
 
 Statt `https://crm.example.com/api/v1/Booking/contact` können Sie eine Adresse wie `https://book.example.com/contact` verwenden:
 
-1. Setzen Sie `'publicBaseUrl' => 'https://book.example.com'` in den [Einstellungen](settings.md).
+1. Setzen Sie `publicBaseUrl` auf `https://book.example.com` in den [Einstellungen](settings.md).
 2. Konfigurieren Sie Ihren Webserver oder Proxy so, dass die Domain an `https://crm.example.com/api/v1/Booking/` weitergeleitet wird. Zum Beispiel in nginx:
 
     ```nginx

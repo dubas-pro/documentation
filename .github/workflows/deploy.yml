@@ -34,4 +34,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
-      - run: mkdocs gh-deploy --force
+      - run: mkdocs build --strict
+      - run: python scripts/clean_sitemap.py site
+      - run: python scripts/build_llms.py site
+      - run: ghp-import -n -p -f site

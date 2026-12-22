@@ -12,7 +12,7 @@ To get started with EspoCRM, please refer to the [official EspoCRM website](http
 
 ### Premium Extensions
 
-The following extensions are available for purchase at [DevCRM Marketplace](https://dubas.pro/link/marketplace).
+The following extensions are available for purchase at [DevCRM Marketplace](https://devcrm.it/marketplace/).
 
 - [Booking - Public booking pages](./extensions/booking/index.md)
 - [Cal.com Integration](./extensions/calcom.md)

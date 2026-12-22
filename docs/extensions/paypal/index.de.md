@@ -1,11 +1,12 @@
 ---
 title: Dubas PayPal Integration for EspoCRM
+description: "Dubas PayPal-Integration für EspoCRM: PayPal-Produkte, Pläne, Abonnements, Rechnungen und Zahlungen im CRM, mit Webhooks und Sandbox- oder Live-Modus."
 ---
 
-Die PayPal-Integration wurde ursprünglich für den internen Einsatz in unserem Unternehmen entwickelt. Nach vielen Monaten der Entwicklung dieser Erweiterung und internen Tests haben wir uns entschieden, die PayPal-Integration als Erweiterung zu veröffentlichen.
+!!! tip "Kauf, Preis und Demo"
+    [PayPal Integration auf devcrm.it](https://devcrm.it/product/paypal/?ref=docs) · Erfordert EspoCRM 6.0.0+
 
-!!! tip "Order Now"
-    Sie können diese Erweiterung in unserem [Marktplatz](https://devcrm.it/product/paypal/) kaufen.
+Die PayPal-Integration wurde ursprünglich für den internen Einsatz in unserem Unternehmen entwickelt. Nach vielen Monaten der Entwicklung dieser Erweiterung und internen Tests haben wir uns entschieden, die PayPal-Integration als Erweiterung zu veröffentlichen.
 
 ![PayPal](../../images/paypal.png)
 
@@ -47,3 +48,6 @@ Sie können einige Funktionen dieser Erweiterung in unserer öffentlichen Demo t
 14. Speichern Sie den Webhook.
 
 Jetzt können Sie PayPal in Ihrem EspoCRM verwenden. Sie können PayPal-Entitäten zu Ihrem Menü hinzufügen.
+
+!!! tip "Kauf, Preis und Demo"
+    [PayPal Integration auf devcrm.it](https://devcrm.it/product/paypal/?ref=docs) · Erfordert EspoCRM 6.0.0+

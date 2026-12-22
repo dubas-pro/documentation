@@ -1,6 +1,6 @@
 ---
 title: Embedding the Widget – Dubas Chat
-description: Embedding the Dubas Chat widget on your website, embed attributes, JavaScript API and verified logged-in users.
+description: Embedding the Dubas Chat widget on your website, embed attributes and verified logged-in users.
 authors:
     - dubas s.c.
 ---
@@ -9,10 +9,10 @@ authors:
 
 ## :material-code-tags: Basic embed code
 
-Copy the snippet from the **Embed code** field of the widget and paste it before `</body>` on your website:
+Copy the snippet from the **Embed code** field of the widget and paste it before `</body>` on your website. In the examples below, `LOADER_URL` stands for the script address from that field:
 
 ```html
-<script src="https://crm.example.com/client/custom/modules/dubas-chat/widget/loader.js"
+<script src="LOADER_URL"
         data-key="YOUR_PUBLIC_KEY" async></script>
 ```
 
@@ -36,24 +36,13 @@ Before it works, add your website domain to **Allowed domains** on the widget. T
 
 ```html
 <div id="dubas-chat" style="max-width: 720px; margin: auto"></div>
-<script src="https://crm.example.com/client/custom/modules/dubas-chat/widget/loader.js"
+<script src="LOADER_URL"
         data-key="YOUR_PUBLIC_KEY" data-mode="inline" data-height="80vh" async></script>
 ```
 
 The inline chat always takes 100% of the container width. Control the width with CSS on the container. Invalid `data-height` values fall back to `640px`.
 
-## :material-language-javascript: JavaScript API
-
-The loader exposes `window.DubasChat`:
-
-```js
-DubasChat.open();
-DubasChat.close();
-DubasChat.toggle();
-DubasChat.setVisitor({ firstName: 'Anna', email: 'anna@example.com' });
-```
-
-With several widgets on one page, use the widget key: `DubasChat['YOUR_PUBLIC_KEY'].open()`.
+## :material-cursor-default-click-outline: Opening the chat from your page
 
 Any element with the `data-dubas-chat-open` attribute opens the chat on click:
 
@@ -62,7 +51,9 @@ Any element with the `data-dubas-chat-open` attribute opens the chat on click:
 <a href="#" data-dubas-chat-open="YOUR_PUBLIC_KEY">Chat with sales</a>
 ```
 
-`setVisitor` pre-fills the pre-chat form. Field names are the `name` values from the pre-chat form definition.
+With several widgets on one page, give the attribute the key of the widget to open.
+
+If your website needs to control the chat or pre-fill the pre-chat form from its own scripts, [contact us](https://dubas.pro/form/contact) and we will help you set it up.
 
 ## :material-account-check-outline: Logged-in users
 
@@ -70,20 +61,7 @@ If your website knows who the user is, it can mark the chat as verified, so agen
 
 1. Set **Identity verification secret** on the widget.
 2. On your server, compute an HMAC-SHA256 of the user's e-mail in lowercase, using that secret.
-3. Pass it to the widget together with the e-mail:
-
-```php
-<?php $hash = hash_hmac('sha256', strtolower(trim($user->email)), $widgetIdentitySecret); ?>
-<script>
-  window.addEventListener('load', function () {
-    DubasChat.setVisitor({
-      email: <?= json_encode($user->email) ?>,
-      firstName: <?= json_encode($user->firstName) ?>,
-      identityHash: <?= json_encode($hash) ?>
-    });
-  });
-</script>
-```
+3. Pass the e-mail and the hash to the widget when the page loads. [Contact us](https://dubas.pro/form/contact) and we will help you connect it to your website.
 
 !!! danger "Never expose the secret"
     Compute the hash on the server. The secret must never appear in the page source or in JavaScript.
@@ -103,7 +81,7 @@ Browsers partition storage per site, so a conversation does not continue between
 `widget.js` and `widget.css` are versioned automatically after each update. `loader.js` is included by your pages without a version, so a CDN or the browser may keep serving an old copy after an update. Either purge `loader.js` in your CDN after updates, or add a version parameter to the embed code and change it when you update:
 
 ```html
-<script src="https://crm.example.com/client/custom/modules/dubas-chat/widget/loader.js?v=19" data-key="…" async></script>
+<script src="LOADER_URL?v=19" data-key="…" async></script>
 ```
 
 ## :material-theme-light-dark: Dark websites

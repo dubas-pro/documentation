@@ -60,14 +60,7 @@ Each user can add a [Calendar Source](calendar-sources.md) so that busy times fr
 
 ## :material-file-sign: Step 4 – Set the Consent Links
 
-Add to `data/config.php`:
-
-```php
-'dubasBooking' => [
-    'termsUrl' => 'https://example.com/terms',
-    'privacyUrl' => 'https://example.com/privacy-policy',
-],
-```
+In `data/config.php`, set `termsUrl` and `privacyUrl` under the `dubasBooking` key to the addresses of your terms and privacy policy.
 
 Each form can override them in its *Consent and security* tab.
 

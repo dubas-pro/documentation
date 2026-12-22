@@ -1,18 +1,18 @@
 ---
 title: Dubas Chat für EspoCRM
-description: Selbst gehosteter Live-Chat für EspoCRM mit Website-Widget, Agenten-Konsole, Team-Chat, Portal-Support und optionalem KI-Assistenten.
+description: "Dubas Chat ist ein selbst gehosteter Live-Chat für EspoCRM: Website-Widget, Agenten-Konsole, Team-Chat, Portal-Support und optionaler KI-Assistent im CRM."
 authors:
     - dubas s.c.
 ---
 
 # Dubas Chat für EspoCRM
 
+!!! tip "Kauf, Preis und Demo"
+    [Chat auf devcrm.it](https://devcrm.it/product/chat/?ref=docs) · Erfordert EspoCRM 10+
+
 ## :material-information-outline: Allgemeine Informationen
 
 Dubas Chat ist ein selbst gehosteter Live-Chat für EspoCRM. Besucher sprechen über ein auf Ihrer Website eingebettetes Widget mit Ihrem Team, Agenten antworten in der **Chat Console** direkt in EspoCRM, und alle Unterhaltungen, Nachrichten und Kontaktdaten bleiben in Ihrer eigenen CRM-Datenbank.
-
-!!! tip "Kauf"
-    Bitte kontaktieren Sie uns [über unser Formular](https://dubas.pro/form/contact), wenn Sie diese Erweiterung bestellen möchten.
 
 Die meisten Chat-Integrationen binden ein SaaS-Widget eines Drittanbieters an das CRM an und synchronisieren die Verläufe nachträglich. Dubas Chat geht den umgekehrten Weg: **Die Unterhaltung liegt ab der ersten Nachricht im CRM.** Besucher, Agent, Kontakt, Account, Ticket, Wissensdatenbank und Audit-Trail sind dieselben Datensätze. Kein externer Dienst speichert Kundendaten, und es gibt keine Synchronisierung, die ausfallen könnte.
 
@@ -52,3 +52,6 @@ Die meisten Chat-Integrationen binden ein SaaS-Widget eines Drittanbieters an da
 3. [Betten Sie es auf Ihrer Website ein](embedding.md).
 4. Geben Sie Agenten Zugriff auf die [Chat Console](console.md).
 5. Verbinden Sie optional den [KI-Assistenten](ai-assistant.md).
+
+!!! tip "Kauf, Preis und Demo"
+    [Chat auf devcrm.it](https://devcrm.it/product/chat/?ref=docs) · Erfordert EspoCRM 10+

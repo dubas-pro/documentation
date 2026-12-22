@@ -1,18 +1,18 @@
 ---
 title: Dubas Booking for EspoCRM
-description: Public booking pages for EspoCRM – clients pick a time from your team's real availability and a Call or Meeting is created in the CRM.
+description: "Dubas Booking adds public booking pages to EspoCRM: clients pick a time from your team's real availability and a Call or Meeting is created in the CRM."
 authors:
     - dubas s.c.
 ---
 
 # Dubas Booking for EspoCRM
 
+!!! tip "Buy, pricing and demo"
+    [Dubas Booking on dubas.pro](https://dubas.pro/product/booking-extension/?ref=docs) · Requires EspoCRM 8.0+
+
 ## :material-information-outline: General Information
 
 **Dubas Booking** adds public booking pages to EspoCRM. A client opens a link or a form embedded on your website, picks a time from your team's real availability and fills in a short form. A **Call** (or **Meeting**) is then created in the CRM and linked to the right Contact or Lead. The client can later reschedule or cancel through a secure link in their e-mail.
-
-!!! tip "Purchase"
-    Please contact us [via our form](https://dubas.pro/form/contact) if you would like to order this extension.
 
 ## :material-star-outline: Features
 
@@ -52,3 +52,6 @@ Clients can book in three modes:
 2. [Connect your calendars](calendar-sources.md).
 3. [Put the form on your website](website-and-links.md).
 4. [Send confirmation e-mails](emails.md).
+
+!!! tip "Buy, pricing and demo"
+    [Dubas Booking on dubas.pro](https://dubas.pro/product/booking-extension/?ref=docs) · Requires EspoCRM 8.0+

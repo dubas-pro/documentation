@@ -7,15 +7,7 @@ authors:
 
 # Settings
 
-Global settings are set under the `dubasBooking` key in `data/config.php`. Add only the keys you want to change:
-
-```php
-'dubasBooking' => [
-    'termsUrl' => 'https://example.com/terms',
-    'privacyUrl' => 'https://example.com/privacy-policy',
-    'publicBaseUrl' => 'https://book.example.com',
-],
-```
+Global settings are set under the `dubasBooking` key in `data/config.php`. Add only the keys you want to change. All keys are listed in the tables below.
 
 Changes take effect immediately.
 
@@ -36,18 +28,13 @@ Changes take effect immediately.
 | `manageLinkDays` | `180` | Validity of client self-service links. |
 | `manageMinNoticeHours` | `2` | Clients cannot change a booking later than this before it starts. |
 | `checkEmailDomain` | `true` | Rejects e-mail addresses whose domain cannot receive e-mail. |
-| `captcha` | built-in | Captcha provider for all forms, e.g. `['provider' => 'turnstile', 'siteKey' => '…', 'secretKey' => '…']`. |
+| `captcha` | built-in | Captcha provider for all forms, e.g. Turnstile, with `provider`, `siteKey` and `secretKey`. |
 
-Working hours come from EspoCRM's **Working Time Calendar**. If you do not use it, set `workHours`, e.g. `1 => ['08:00', '16:00']` for Monday.
+Working hours come from EspoCRM's **Working Time Calendar**. If you do not use it, set `workHours` with the start and end hour for each day of the week (1 = Monday).
 
 ## :material-ip-network-outline: Client IP Behind a Proxy { #client-ip-behind-a-proxy }
 
-If EspoCRM runs behind a reverse proxy or Cloudflare, tell the extension where to find the real client IP:
-
-```php
-'ipHeader' => 'X-Forwarded-For',
-'trustedProxies' => ['203.0.113.10'],
-```
+If EspoCRM runs behind a reverse proxy or Cloudflare, tell the extension where to find the real client IP: set `ipHeader` to the header that carries the client address (for example `X-Forwarded-For`) and list the addresses of your proxies in `trustedProxies`.
 
 Without this, all clients share the proxy's IP address and its rate limit. Behind Cloudflare, add Cloudflare's IP ranges to `trustedProxies`.
 

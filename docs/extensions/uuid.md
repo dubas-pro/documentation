@@ -1,7 +1,11 @@
 # Dubas UUID field for EspoCRM
+
+!!! tip "Buy, pricing and demo"
+    [UUID Field on devcrm.it](https://devcrm.it/product/uuid-field/?ref=docs) · Requires EspoCRM 6.1.0+
+
 ![Screenshot of Dubas UUID field for EspoCRM](https://devcrm.it/files/2020-12-13_01-20-31_6df171-uF-779948_65b07ac0379e20.png)
 Free extension which will add new field type to your EspoCRM and let you to create new field which will generate UUID for every single record.
-Extension created by devcrm.it to EspoCRM. Extension is available for download as an extension to EspoCRM at [https://devcrm.it/uuid](https://devcrm.it/uuid).
+Extension created by devcrm.it to EspoCRM. Extension is available for download as an extension to EspoCRM at [https://devcrm.it/product/uuid-field/](https://devcrm.it/product/uuid-field/).
 
 Our extension support two versions of UUID. The [first(time-based)](https://uuid.ramsey.dev/en/latest/rfc4122/version1.html) and [fourth(random)](https://uuid.ramsey.dev/en/latest/rfc4122/version4.html). We've integrated [ramsey/uuid composer package](https://github.com/ramsey/uuid) to generate UUID's in proper way.
 
@@ -19,7 +23,7 @@ This repo is for comments only, but we do not give any warranty for the extensio
 - [ext-bcmath](https://www.php.net/manual/en/book.bc.php)
 
 ## :material-book-plus-multiple: Getting started
-1. Open our website [https://devcrm.it/uuid](https://devcrm.it/uuid) and download installer;
+1. Open our website [https://devcrm.it/product/uuid-field/](https://devcrm.it/product/uuid-field/) and download installer;
 2. Login to your EspoCRM as admin;
 3. Go to admin section and open extensions page;
 4. Choose installer from you computer and start installation process;
@@ -33,3 +37,6 @@ This repo is for comments only, but we do not give any warranty for the extensio
 ## :material-lifebuoy: Support
 This extension is shared without any support. Extension is available as it is.
 If you want to order some service, all information about us you can find on our website [https://devcrm.it/](https://devcrm.it/).
+
+!!! tip "Buy, pricing and demo"
+    [UUID Field on devcrm.it](https://devcrm.it/product/uuid-field/?ref=docs) · Requires EspoCRM 6.1.0+

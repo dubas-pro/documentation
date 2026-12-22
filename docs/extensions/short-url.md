@@ -5,12 +5,13 @@ authors:
     - dubas s.c.
 ---
 # Dubas Short Url Extension
+
+!!! tip "Buy, pricing and demo"
+    [Short URL on devcrm.it](https://devcrm.it/product/short-url/?ref=docs) · Requires EspoCRM 6.1.0+
+
 ![Dubas Short Url Extension](../images/short-url.png)
 ## :material-information-outline: General Information
 Short Url extension will allow you to create shortened links without any restrictions inside EspoCRM. You will not need any additional application, just EspoCRM. After installation, you just need to configure htaccess and you can create your first shortened link. In addition to creating shortened links you can check how many people have used it, you can also define your own aliases and expiration date.
-
-!!! info
-    There is a product page for this extension: [devcrm.it/short-url](https://devcrm.it/short-url)
 
 ## :material-playlist-check:  Requirements
 - EspoCRM in version 6.1.0 or higher.
@@ -84,3 +85,6 @@ Current limit of characters in Full Url field is 300 characters. If you want to 
     }   
 }
 ```
+
+!!! tip "Buy, pricing and demo"
+    [Short URL on devcrm.it](https://devcrm.it/product/short-url/?ref=docs) · Requires EspoCRM 6.1.0+

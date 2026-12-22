@@ -5,12 +5,13 @@ authors:
     - dubas s.c.
 ---
 # Dubas Cal.com Integration
+
+!!! tip "Buy, pricing and demo"
+    [Cal.com Integration on devcrm.it](https://devcrm.it/product/cal-com/?ref=docs) · Requires EspoCRM 7+
+
 <!-- ![Dubas Send Extension](../images/send.png) -->
 ## :material-information-outline: General Information
 The Cal.com Integration for EspoCRM offers a robust solution to streamline your scheduling and customer relationship management tasks. This extension integrates seamlessly with EspoCRM, providing both cloud and self-hosting options to suit your needs. It enhances your ability to manage calls, meetings, and customer interactions efficiently, making it an ideal tool for businesses of all sizes. By automating key processes and improving collaboration, the Cal.com Integration ensures that you have a comprehensive view of your customer engagements, enabling more effective communication and better overall CRM management.
-
-!!! info
-    There is a product page for this extension: [https://devcrm.it/product/cal-com/](https://devcrm.it/product/cal-com/)
 
 ## :material-playlist-check:  Requirements
 - EspoCRM in version 7 or higher.
@@ -50,3 +51,6 @@ For more information, check out the Official EspoCRM documentation on [Managing 
 9. Go back to Webhook created in EspoCRM and copy `Secret`. Paste it in Cal.com webhook settings as a `secret`.
 10. Choose from list events which should trigger webhook submission.
 11. Save webhook.
+
+!!! tip "Buy, pricing and demo"
+    [Cal.com Integration on devcrm.it](https://devcrm.it/product/cal-com/?ref=docs) · Requires EspoCRM 7+

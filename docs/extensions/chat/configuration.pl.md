@@ -32,11 +32,7 @@ Większość ustawień znajduje się w widżecie. Ustawienia dla całego serwera
 
 ## :material-shield-check-outline: Zaufane serwery proxy { #trusted-proxies }
 
-Limity żądań, blokady i śledzenie odwiedzających opierają się na adresie IP odwiedzającego. Gdy EspoCRM działa za reverse proxy, w sieci kontenerów lub za Cloudflare, PHP widzi zamiast niego adres serwera proxy. Wpisz sieci serwerów proxy, aby rzeczywisty adres był odczytywany z przekazywanych nagłówków:
-
-```php
-'dubasChatTrustedProxies' => ['172.16.0.0/12', '10.0.0.0/8', '192.168.0.0/16'],
-```
+Limity żądań, blokady i śledzenie odwiedzających opierają się na adresie IP odwiedzającego. Gdy EspoCRM działa za reverse proxy, w sieci kontenerów lub za Cloudflare, PHP widzi zamiast niego adres serwera proxy. Wpisz sieci serwerów proxy, aby rzeczywisty adres był odczytywany z przekazywanych nagłówków. Wpisz je w `dubasChatTrustedProxies`, np. `172.16.0.0/12`, `10.0.0.0/8` i `192.168.0.0/16`.
 
 !!! danger "Zablokuj bezpośredni dostęp"
     Przekazywane nagłówki może sfałszować każdy, kto dociera do Twojego serwera z pominięciem proxy. Upewnij się, że serwer WWW przyjmuje ruch wyłącznie od proxy: powiąż publikowane porty z `127.0.0.1`, użyj zapory, która przepuszcza tylko Twoje proxy (dla Cloudflare: jego zakresy IP), albo skorzystaj z tunelu.

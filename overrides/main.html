@@ -1,6 +1,40 @@
 {% extends "base.html" %}
 
+{% block extrahead %}
+  {{ super() }}
+  {% if page and page.meta and page.meta.robots %}
+  <meta name="robots" content="{{ page.meta.robots }}">
+  {% elif page and page.meta and page.meta.i18n_fallback %}
+  <meta name="robots" content="noindex, follow">
+  {% elif page and page.meta and page.meta.i18n_alternates %}
+  {% for lang, url in page.meta.i18n_alternates.items() %}
+  <link rel="alternate" hreflang="{{ lang }}" href="{{ url }}">
+  {% endfor %}
+  <link rel="alternate" hreflang="x-default" href="{{ page.meta.i18n_alternates['en'] or page.canonical_url }}">
+  {% endif %}
+  {% if page %}
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="{{ config.site_name }}">
+  <meta property="og:title" content="{{ (page.meta.title or page.title) | striptags }}">
+  <meta property="og:url" content="{{ page.canonical_url }}">
+  <meta property="og:image" content="{{ config.site_url }}images/og-card.png">
+  {% if page.meta.description %}<meta property="og:description" content="{{ page.meta.description }}">{% endif %}
+  <script type="application/ld+json">{{ {"@context": "https://schema.org", "@type": "TechArticle", "headline": (page.meta.title or page.title) | striptags, "url": page.canonical_url, "inLanguage": i18n_page_locale or "en", "dateModified": page.meta.git_revision_date_localized_raw_iso_date or "", "publisher": {"@id": "https://dubas.pro/#organization", "@type": "Organization", "name": "dubas s.c.", "url": "https://dubas.pro/"}} | tojson }}</script>
+  {% endif %}
+{% endblock %}
+
 {% block scripts %}
   {{ super() }}
-  <script src="https://crm.dubas.pro/client/custom/modules/dubas-chat/widget/loader.js" data-key="6828a41aa56eba43d79dc56af58ee7bb" async></script>
+  <script>
+    (function () {
+      var consent = typeof __md_get === "function" ? __md_get("__consent") : null;
+      if (consent && consent.chat) {
+        var s = document.createElement("script");
+        s.src = "https://crm.dubas.pro/client/custom/modules/dubas-chat/widget/loader.js";
+        s.setAttribute("data-key", "6828a41aa56eba43d79dc56af58ee7bb");
+        s.async = true;
+        document.body.appendChild(s);
+      }
+    })();
+  </script>
 {% endblock %}

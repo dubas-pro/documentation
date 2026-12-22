@@ -1,20 +1,20 @@
 ---
 title: Integracja Dubas KSeF dla EspoCRM
-description: Zarządzaj fakturami KSeF bezpośrednio w EspoCRM dzięki naszej integracji.
+description: "Integracja Dubas KSeF dla EspoCRM: pobieranie faktur zakupowych z KSeF, wysyłka faktur i korekt z Sales Pack, certyfikaty KSeF i tryb Offline24."
 authors:
   - dubas s.c.
 ---
 
 # Integracja Dubas KSeF
 
+!!! tip "Zakup, cena i demo"
+    [KSeF Integration w devcrm.it](https://devcrm.it/pl/product/ksef/?ref=docs) · Wymaga EspoCRM 9.3.0+, Sales Pack 4.x+
+
 ![Integracja Dubas KSeF](../../images/ksef.png)
 
 ## :material-information-outline: Informacje ogólne
 
 Integracja Dubas KSeF to dedykowane rozszerzenie, które umożliwia płynną komunikację między EspoCRM a Krajowym Systemem e-Faktur (KSeF). Dzięki temu rozszerzeniu możesz automatycznie pobierać faktury od kontrahentów z KSeF bezpośrednio do EspoCRM, a także wysyłać własne faktury i faktury korygujące do KSeF z wykorzystaniem funkcji Sales Pack. To rozwiązanie usprawnia zarządzanie dokumentami finansowymi i zapewnia bezpieczną oraz wydajną obsługę w Twoim CRM.
-
-!!! tip "Zakup"
-    Skontaktuj się z nami [przez formularz](https://dubas.pro/form/contact), jeśli chcesz zamówić to rozszerzenie.
 
 !!! danger "Koniec autoryzacji tokenem w 2027 r."
     Od 2027 r. KSeF przestanie przyjmować autoryzację tokenem. Jeśli któryś profil KSeF nadal łączy się tokenem, przełącz go na certyfikat przed końcem 2026 r., inaczej przestanie wysyłać i pobierać faktury. Zobacz [Autoryzacja](./authorization.md#jak-wygenerowac-certyfikaty-ksef).
@@ -118,3 +118,6 @@ Domyślnie to zadanie automatycznie pobiera faktury przychodzące z KSeF co **5 
 * [Jak zarządzać rachunkami i numerami NIP](./accounts.md)
 * [Dokumenty zakupowe](./purchases.md)
 * [Wydatki (archiwum, przed 4.0.0)](./expenses.md)
+
+!!! tip "Zakup, cena i demo"
+    [KSeF Integration w devcrm.it](https://devcrm.it/pl/product/ksef/?ref=docs) · Wymaga EspoCRM 9.3.0+, Sales Pack 4.x+

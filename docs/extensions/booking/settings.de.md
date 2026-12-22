@@ -7,15 +7,7 @@ authors:
 
 # Einstellungen
 
-Globale Einstellungen werden unter dem Schlüssel `dubasBooking` in `data/config.php` festgelegt. Ergänzen Sie nur die Schlüssel, die Sie ändern möchten:
-
-```php
-'dubasBooking' => [
-    'termsUrl' => 'https://example.com/terms',
-    'privacyUrl' => 'https://example.com/privacy-policy',
-    'publicBaseUrl' => 'https://book.example.com',
-],
-```
+Globale Einstellungen werden unter dem Schlüssel `dubasBooking` in `data/config.php` festgelegt. Ergänzen Sie nur die Schlüssel, die Sie ändern möchten. Alle Schlüssel finden Sie in den Tabellen unten.
 
 Änderungen werden sofort wirksam.
 
@@ -36,18 +28,13 @@ Globale Einstellungen werden unter dem Schlüssel `dubasBooking` in `data/config
 | `manageLinkDays` | `180` | Gültigkeit der Self-Service-Links für Kunden. |
 | `manageMinNoticeHours` | `2` | Kunden können eine Buchung nicht später als so viele Stunden vor Beginn ändern. |
 | `checkEmailDomain` | `true` | Lehnt E-Mail-Adressen ab, deren Domain keine E-Mails empfangen kann. |
-| `captcha` | integriert | Captcha-Anbieter für alle Formulare, z. B. `['provider' => 'turnstile', 'siteKey' => '…', 'secretKey' => '…']`. |
+| `captcha` | integriert | Captcha-Anbieter für alle Formulare, z. B. Turnstile, mit `provider`, `siteKey` und `secretKey`. |
 
-Die Arbeitszeiten stammen aus dem **Arbeitszeitkalender** von EspoCRM. Wenn Sie ihn nicht verwenden, setzen Sie `workHours`, z. B. `1 => ['08:00', '16:00']` für Montag.
+Die Arbeitszeiten stammen aus dem **Arbeitszeitkalender** von EspoCRM. Wenn Sie ihn nicht verwenden, setzen Sie `workHours` mit Beginn und Ende für jeden Wochentag (1 = Montag).
 
 ## :material-ip-network-outline: Client-IP hinter einem Proxy { #client-ip-behind-a-proxy }
 
-Läuft EspoCRM hinter einem Reverse Proxy oder Cloudflare, teilen Sie der Erweiterung mit, wo sie die tatsächliche IP-Adresse des Kunden findet:
-
-```php
-'ipHeader' => 'X-Forwarded-For',
-'trustedProxies' => ['203.0.113.10'],
-```
+Läuft EspoCRM hinter einem Reverse Proxy oder Cloudflare, teilen Sie der Erweiterung mit, wo sie die tatsächliche IP-Adresse des Kunden findet: Setzen Sie `ipHeader` auf den Header mit der Client-Adresse (z. B. `X-Forwarded-For`) und tragen Sie die Adressen Ihrer Proxys in `trustedProxies` ein.
 
 Ohne diese Einstellung teilen sich alle Kunden die IP-Adresse des Proxys und damit auch dessen Ratenbegrenzung. Fügen Sie hinter Cloudflare die IP-Bereiche von Cloudflare zu `trustedProxies` hinzu.
 

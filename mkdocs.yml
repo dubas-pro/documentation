@@ -1,13 +1,13 @@
 ---
-site_name: Documentation
+site_name: dubas s.c. Docs
 
 repo_url: https://github.com/dubas-pro/documentation/
 edit_uri: edit/main/docs/
 site_url: https://docs.dubas.pro/
 site_author: dubas s.c.
 site_description: >-
-  Check out how to use the plugins for EspoCRM.
-  Documentation contains detailed description of plugins prepared by dubas s.c. for EspoCRM.
+  Documentation of EspoCRM extensions by dubas s.c.: installation, configuration
+  and reference for KSeF, PayPal, Stripe, QuickBooks, DAV, Booking, Chat and more.
 
 extra_css:
   - css/extra.css
@@ -67,6 +67,10 @@ theme:
 
   features:
     - navigation.tracking
+    - navigation.footer
+    - navigation.top
+    - content.code.copy
+    - toc.follow
     - content.tabs.link
     - search.suggest
     - search.highlight
@@ -230,16 +234,6 @@ nav:
 plugins:
   - search
   - mkdocs-video
-  # https://pypi.org/project/mkdocs-llmstxt/
-  - llmstxt:
-      full_output: llms-full.txt
-      markdown_description: dubas s.c. develops specialized plugins, integrations, and custom themes for EspoCRM. This documentation provides user guides, installation steps, configuration instructions, and technical specifications for both open-source tools and commercial extensions.
-      sections:
-        Extensions:
-        - index.md: Main documentation page
-        - llms/index.md: Main documentation page in Polish language
-        Contact & Support:
-        - llms/contact.md: Contact information
   - i18n:
       docs_structure: suffix
       fallback_to_default: true
@@ -250,6 +244,7 @@ plugins:
           build: true
         - locale: pl
           name: Polski
+          site_name: Dokumentacja dubas s.c.
           build: true
           # Nadpisanie domyślnych słów z interfejsu i nawigacji
           nav_translations:
@@ -339,6 +334,7 @@ plugins:
 
         - locale: de
           name: Deutsch
+          site_name: dubas s.c. Dokumentation
           build: true
           # Nadpisanie domyślnych słów z interfejsu i nawigacji
           nav_translations:
@@ -464,10 +460,16 @@ extra:
       - accept
       - reject
       - manage
+    cookies:
+      analytics: Matomo
+      chat: Live chat
     description: >-
       We use cookies to recognize your repeated visits and preferences, as well
       as to measure the effectiveness of our documentation and whether users
       find what they're searching for. With your consent, you're helping us to
       make our documentation better.
 
-copyright: Copyright &copy; 2016 - <script>document.write(new Date().getFullYear())</script> dubas s.c. <br /> <a href="#__consent">Change cookie settings</a>
+copyright: <a href="#__consent">Change cookie settings</a>
+
+hooks:
+  - hooks/seo.py

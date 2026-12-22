@@ -1,0 +1,53 @@
+{
+  "name": "MkDocs - Claude Code",
+  "image": "mcr.microsoft.com/devcontainers/python:3.12",
+  "features": {
+    "ghcr.io/devcontainers/features/node:1": {
+      "version": "22"
+    }
+  },
+  "postCreateCommand": "make venv && npm install -g @anthropic-ai/claude-code",
+  "remoteUser": "vscode",
+
+  // Podgląd dokumentacji: mkdocs serve
+  "forwardPorts": [8000],
+  "portsAttributes": {
+    "8000": { "label": "MkDocs", "onAutoForward": "openBrowser" }
+  },
+
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-python.python",
+        "redhat.vscode-yaml",
+        "yzhang.markdown-all-in-one"
+      ],
+      "settings": {
+        "python.defaultInterpreterPath": "/home/vscode/.venv/bin/python",
+        // Żeby rozszerzenie YAML nie zgłaszało błędów na tagach w mkdocs.yml
+        "yaml.customTags": [
+          "!ENV scalar",
+          "!ENV sequence",
+          "!relative scalar",
+          "tag:yaml.org,2002:python/name:material.extensions.emoji.to_svg",
+          "tag:yaml.org,2002:python/name:material.extensions.emoji.twemoji",
+          "tag:yaml.org,2002:python/name:pymdownx.superfences.fence_code_format"
+        ]
+      }
+    }
+  },
+
+  // Konto Claude: claude-company (firmowe) / claude-personal (prywatne)
+  "mounts": [
+    "source=claude-company,target=/home/vscode/.claude,type=volume"
+  ],
+  "containerEnv": {
+    "CLAUDE_CONFIG_DIR": "/home/vscode/.claude",
+    // venv poza repo, żeby nie gryzł się z .venv z hosta
+    "VENVDIR": "/home/vscode/.venv"
+  },
+  "remoteEnv": {
+    // mkdocs dostępne bezpośrednio w terminalu, bez aktywowania venv
+    "PATH": "/home/vscode/.venv/bin:${containerEnv:PATH}"
+  }
+}

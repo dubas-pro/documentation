@@ -7,12 +7,13 @@ date: 2022-11-21
 ---
 
 # Dubas WooCommerce Integration for EspoCRM
+
+!!! tip "Buy, pricing and demo"
+    [WooCommerce Integration on devcrm.it](https://devcrm.it/product/woocommerce/?ref=docs) · Requires EspoCRM 7.0.0+, Sales Pack
+
 ![WooCommerce Integration](../../images/woocommerce.png)
 
 The WooCommerce integration is designed to seamlessly connect your WooCommerce store with EspoCRM. This integration enables you to import order information from WooCommerce into EspoCRM, facilitating advanced automation and order invoicing using the Advanced Pack and Sales Pack extensions.
-
-!!! tip "Order Now"
-    You can purchase this extension from our [marketplace](https://devcrm.it/woocommerce).
 
 ## :material-playlist-check: Requirements
 - **EspoCRM** version 7.0.0 or higher.
@@ -38,3 +39,6 @@ The WooCommerce integration is designed to seamlessly connect your WooCommerce s
 10. Create two new webhooks for creating and updating orders.
 
 Now you can start using WooCommerce within EspoCRM. You can add the WooCommerce Orders entity to your menu. To test the integration, create a new order on your WooCommerce website.
+
+!!! tip "Buy, pricing and demo"
+    [WooCommerce Integration on devcrm.it](https://devcrm.it/product/woocommerce/?ref=docs) · Requires EspoCRM 7.0.0+, Sales Pack

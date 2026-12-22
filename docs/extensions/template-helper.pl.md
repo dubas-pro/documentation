@@ -1,4 +1,8 @@
 # Dubas Template Helper dla EspoCRM
+
+!!! tip "Zakup, cena i demo"
+    [Template Helper w devcrm.it](https://devcrm.it/pl/product/template-helper/?ref=docs) · Wymaga EspoCRM 10+
+
 Helpery do szablonów PDF i e-mail w EspoCRM:
 + tłumaczenia;
 + kwoty i liczby słownie;
@@ -9,7 +13,7 @@ Helpery do szablonów PDF i e-mail w EspoCRM:
 + konfigurowalne kody QR, także do płatności.
 
 ## :material-book-plus-multiple: Pierwsze kroki
-1. Pobierz instalator z naszej [strony](https://devcrm.it/template-helper);
+1. Pobierz instalator z naszej [strony](https://devcrm.it/pl/product/template-helper/);
 2. Zainstaluj rozszerzenie;
 3. Otwórz menedżer szablonów PDF lub e-mail;
 4. Utwórz nowy szablon do testów;
@@ -401,3 +405,6 @@ Wypisuje wartość, a gdy jest pusta – tekst zastępczy.
 ## :material-lifebuoy: Wsparcie
 Rozszerzenie jest udostępniane bez wsparcia technicznego, w stanie „takim, jakie jest”.
 Jeśli chcesz zamówić usługę, wszystkie informacje o nas znajdziesz na naszej stronie [https://devcrm.it/](https://devcrm.it/).
+
+!!! tip "Zakup, cena i demo"
+    [Template Helper w devcrm.it](https://devcrm.it/pl/product/template-helper/?ref=docs) · Wymaga EspoCRM 10+

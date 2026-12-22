@@ -1,6 +1,6 @@
 ---
 title: Widget einbetten – Dubas Chat
-description: Das Dubas-Chat-Widget auf Ihrer Website einbetten – Attribute, JavaScript-API und verifizierte angemeldete Benutzer.
+description: Das Dubas-Chat-Widget auf Ihrer Website einbetten – Attribute und verifizierte angemeldete Benutzer.
 authors:
     - dubas s.c.
 ---
@@ -9,10 +9,10 @@ authors:
 
 ## :material-code-tags: Einfacher Einbettungscode
 
-Kopieren Sie den Code aus dem Feld **Embed code** des Widgets und fügen Sie ihn auf Ihrer Website vor `</body>` ein:
+Kopieren Sie den Code aus dem Feld **Embed code** des Widgets und fügen Sie ihn auf Ihrer Website vor `</body>` ein. In den Beispielen unten steht `LOADER_URL` für die Skriptadresse aus diesem Feld:
 
 ```html
-<script src="https://crm.example.com/client/custom/modules/dubas-chat/widget/loader.js"
+<script src="LOADER_URL"
         data-key="YOUR_PUBLIC_KEY" async></script>
 ```
 
@@ -36,24 +36,13 @@ Damit das Widget funktioniert, tragen Sie zuvor die Domain Ihrer Website unter *
 
 ```html
 <div id="dubas-chat" style="max-width: 720px; margin: auto"></div>
-<script src="https://crm.example.com/client/custom/modules/dubas-chat/widget/loader.js"
+<script src="LOADER_URL"
         data-key="YOUR_PUBLIC_KEY" data-mode="inline" data-height="80vh" async></script>
 ```
 
 Der eingebettete Chat nimmt immer 100 % der Containerbreite ein. Steuern Sie die Breite per CSS am Container. Ungültige Werte für `data-height` werden durch `640px` ersetzt.
 
-## :material-language-javascript: JavaScript-API
-
-Der Loader stellt `window.DubasChat` bereit:
-
-```js
-DubasChat.open();
-DubasChat.close();
-DubasChat.toggle();
-DubasChat.setVisitor({ firstName: 'Anna', email: 'anna@example.com' });
-```
-
-Bei mehreren Widgets auf einer Seite verwenden Sie den Widget-Schlüssel: `DubasChat['YOUR_PUBLIC_KEY'].open()`.
+## :material-cursor-default-click-outline: Chat von Ihrer Seite öffnen
 
 Jedes Element mit dem Attribut `data-dubas-chat-open` öffnet den Chat per Klick:
 
@@ -62,7 +51,9 @@ Jedes Element mit dem Attribut `data-dubas-chat-open` öffnet den Chat per Klick
 <a href="#" data-dubas-chat-open="YOUR_PUBLIC_KEY">Chat with sales</a>
 ```
 
-`setVisitor` füllt das Formular vor dem Chat vorab aus. Die Feldnamen entsprechen den `name`-Werten aus der Definition des Formulars.
+Bei mehreren Widgets auf einer Seite geben Sie im Attribut den Schlüssel des zu öffnenden Widgets an.
+
+Wenn Ihre Website den Chat aus eigenen Skripten steuern oder das Formular vor dem Chat vorab ausfüllen soll, [kontaktieren Sie uns](https://dubas.pro/form/contact) – wir helfen bei der Einrichtung.
 
 ## :material-account-check-outline: Angemeldete Benutzer { #logged-in-users }
 
@@ -70,20 +61,7 @@ Wenn Ihre Website weiß, wer der Benutzer ist, kann sie den Chat als verifiziert
 
 1. Legen Sie am Widget das **Identity verification secret** fest.
 2. Berechnen Sie auf Ihrem Server mit diesem Secret einen HMAC-SHA256 der E-Mail-Adresse des Benutzers in Kleinbuchstaben.
-3. Übergeben Sie ihn zusammen mit der E-Mail-Adresse an das Widget:
-
-```php
-<?php $hash = hash_hmac('sha256', strtolower(trim($user->email)), $widgetIdentitySecret); ?>
-<script>
-  window.addEventListener('load', function () {
-    DubasChat.setVisitor({
-      email: <?= json_encode($user->email) ?>,
-      firstName: <?= json_encode($user->firstName) ?>,
-      identityHash: <?= json_encode($hash) ?>
-    });
-  });
-</script>
-```
+3. Übergeben Sie beim Laden der Seite die E-Mail-Adresse und den Hash an das Widget. [Kontaktieren Sie uns](https://dubas.pro/form/contact) – wir helfen bei der Anbindung an Ihre Website.
 
 !!! danger "Das Secret niemals offenlegen"
     Berechnen Sie den Hash auf dem Server. Das Secret darf niemals im Quelltext der Seite oder in JavaScript erscheinen.
@@ -103,7 +81,7 @@ Browser trennen den Speicher pro Website, daher wird eine Unterhaltung nicht üb
 `widget.js` und `widget.css` werden nach jeder Aktualisierung automatisch versioniert. `loader.js` wird von Ihren Seiten ohne Version eingebunden, sodass ein CDN oder der Browser nach einer Aktualisierung möglicherweise weiterhin eine alte Kopie ausliefert. Leeren Sie entweder `loader.js` nach Aktualisierungen in Ihrem CDN, oder ergänzen Sie den Einbettungscode um einen Versionsparameter und ändern Sie ihn bei jeder Aktualisierung:
 
 ```html
-<script src="https://crm.example.com/client/custom/modules/dubas-chat/widget/loader.js?v=19" data-key="…" async></script>
+<script src="LOADER_URL?v=19" data-key="…" async></script>
 ```
 
 ## :material-theme-light-dark: Dunkle Websites

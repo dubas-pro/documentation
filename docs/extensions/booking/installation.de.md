@@ -60,14 +60,7 @@ Jeder Benutzer kann eine [Kalenderquelle](calendar-sources.md) hinzufügen, dami
 
 ## :material-file-sign: Schritt 4 – Links für die Einwilligung festlegen
 
-Ergänzen Sie in `data/config.php`:
-
-```php
-'dubasBooking' => [
-    'termsUrl' => 'https://example.com/terms',
-    'privacyUrl' => 'https://example.com/privacy-policy',
-],
-```
+Setzen Sie in `data/config.php` unter dem Schlüssel `dubasBooking` die Werte `termsUrl` und `privacyUrl` auf die Adressen Ihrer AGB und Datenschutzerklärung.
 
 Jedes Formular kann sie im Tab *Consent and security* überschreiben.
 

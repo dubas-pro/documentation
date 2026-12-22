@@ -10,10 +10,12 @@ serve: requirements venv ## Start the development server
 .PHONY: build
 build: requirements venv ## Build the documentation
 	$(VENV)/mkdocs build
+	$(VENV)/python scripts/clean_sitemap.py site
+	$(VENV)/python scripts/build_llms.py site
 
 .PHONY: deploy
 deploy: build ## Deploy the documentation
-	$(VENV)/mkdocs gh-deploy
+	$(VENV)/ghp-import -n -p -f site
 
 .PHONY: clean
 clean: venv ## Clean directory

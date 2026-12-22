@@ -17,8 +17,7 @@ authors:
 
 Browsers paint an opaque background behind an iframe when the color scheme of the page and the frame differ. Current versions set a matching scheme, so this means the page still loads an old `loader.js`:
 
-1. Check what is served: `curl -s https://crm.example.com/client/custom/modules/dubas-chat/widget/loader.js | grep -o "color-scheme:[a-z]*"` should return `color-scheme:light`.
-2. If it returns another value, purge `loader.js` in your CDN or add `?v=<number>` to the loader URL in the embed code.
+Purge `loader.js` in your CDN or add `?v=<number>` to the loader URL in the embed code.
 
 ## :material-update: Changes do not show up after an update
 
@@ -50,9 +49,6 @@ The visitor's session was revoked or the conversation was closed. The visitor ca
 ## :material-hook-off: My hook does not run
 
 - Run **Clear Cache** after adding a hook; EspoCRM caches the hook list.
-- Check that the namespace and class name match the file path, and that no other hook class for `ChatConversation` has the same short class name.
-- Look for `DubasChat event` entries in `data/logs`. Exceptions in hooks are caught and logged there.
-- Remember that `info` log messages are not written with the default log level.
 - Check the conversation fields `lifecycleEvent` and `lifecycleEventAt` to see which event was recorded last.
 
 ## :material-alert-outline: "Content Security Policy … worker-src 'none'" in the browser console

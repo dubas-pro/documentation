@@ -1,8 +1,12 @@
 # Dubas Template Helper for EspoCRM
+
+!!! tip "Buy, pricing and demo"
+    [Template Helper on devcrm.it](https://devcrm.it/product/template-helper/?ref=docs) · Requires EspoCRM 10+
+
 Template helpers for EspoCRM PDF and email templates: translations, amounts and numbers in words, Polish plural forms, dates, currencies, VAT, tax identifiers, bank accounts, address blocks and customizable QR codes (including payment QR codes).
 
 ## :material-book-plus-multiple: Getting started
-1. Download the installer from our [website](https://devcrm.it/template-helper);
+1. Download the installer from our [website](https://devcrm.it/product/template-helper/);
 2. Install the extension;
 3. Open the template manager for PDFs or emails;
 4. Create a new template for testing purposes;
@@ -394,3 +398,6 @@ Prints a value, or a fallback when the value is empty.
 ## :material-lifebuoy: Support
 This extension is shared without any support. The extension is available as it is.
 If you want to order a service, all information about us is available on our website [https://devcrm.it/](https://devcrm.it/).
+
+!!! tip "Buy, pricing and demo"
+    [Template Helper on devcrm.it](https://devcrm.it/product/template-helper/?ref=docs) · Requires EspoCRM 10+

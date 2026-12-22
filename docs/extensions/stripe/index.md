@@ -4,14 +4,16 @@ summary: A brief description of my document.
 authors:
     - dubas s.c.
 date: 2023-05-10
+description: "Dubas Stripe Integration for EspoCRM: let customers pay Sales Pack invoices by card or digital wallet through Stripe, and track transactions and payouts."
 ---
 # Dubas Stripe Integration for EspoCRM
+
+!!! tip "Buy, pricing and demo"
+    [Stripe Integration on devcrm.it](https://devcrm.it/product/stripe/?ref=docs) · Requires EspoCRM 7.0.0+
+
 ![Stripe](../../images/stripe.png)
 
 Stripe is a reputable payment processing platform known for its security and flexibility. With our integration, you can easily incorporate Stripe's payment processing capabilities into your own systems or applications. Our experienced team is dedicated to providing seamless and efficient integration services that meet your unique business needs.
-
-!!! tip "Order Now"
-    You can purchase this extension in our [marketplace](https://devcrm.it/stripe).
 
 ## :material-cube-scan: Demo instance
 You can check few features of this extension on our public demo. Go to [demo.devcrm.it](https://demo.devcrm.it) and login:
@@ -45,3 +47,6 @@ Password: **dubas**
 14.	Save webhook.
 
 Now you can start using Stripe in your EspoCRM. You can add Stripe entities to your menu.
+
+!!! tip "Buy, pricing and demo"
+    [Stripe Integration on devcrm.it](https://devcrm.it/product/stripe/?ref=docs) · Requires EspoCRM 7.0.0+

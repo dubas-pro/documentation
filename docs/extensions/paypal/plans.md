@@ -1,3 +1,7 @@
+---
+description: "How to create and activate PayPal Plans in EspoCRM with the Dubas PayPal Integration: trials, setup fees, failure threshold and billing cycles."
+---
+
 # PayPal Plans
 
 ![PayPal Plans](../../images/paypal-plans.png "PayPal Plans")

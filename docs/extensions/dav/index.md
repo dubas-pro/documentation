@@ -1,13 +1,14 @@
 ---
 title: DAV for EspoCRM
+description: "Dubas DAV Integration for EspoCRM: sync calendar events over CalDAV, contacts and leads over CardDAV, and files with EspoCRM Documents over WebDAV."
 ---
+
+!!! tip "Buy, pricing and demo"
+    [DAV Integration on devcrm.it](https://devcrm.it/product/dav/?ref=docs) · Requires EspoCRM 7.4.0+
 
 ## :material-book-plus-multiple: Introduction
 
 DAV is an HTTP protocol that allows the use of CalDAV, CardDAV, and WebDAV. Our integration adds DAV features to EspoCRM, enabling functionalities such as CalDAV for synchronizing events from the calendar in EspoCRM, CardDAV for syncing contacts and leads with your phone, and WebDAV for syncing files, like documents from your computer, with EspoCRM's Documents feature.
-
-!!! tip "Order Now"
-    You can buy this extension on our [marketplace](https://devcrm.it/product/dav/).
 
 ## :material-cube-scan: Demo
 
@@ -30,3 +31,6 @@ URL for connecting from the DAV client: `https://demo.devcrm.it/dav/server.php`.
 
     - [Apache Web Server Configuration](web-server/apache.md)
     - [Nginx Web Server Configuration](web-server/nginx.md)
+
+!!! tip "Buy, pricing and demo"
+    [DAV Integration on devcrm.it](https://devcrm.it/product/dav/?ref=docs) · Requires EspoCRM 7.4.0+

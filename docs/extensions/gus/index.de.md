@@ -4,14 +4,16 @@ summary: Dokumentation für die GUS-Integration für EspoCRM
 authors:
     - dubas s.c.
 date: 2025-03-01
+description: "Dubas GUS-Integration für EspoCRM: Kundendatensätze schnell anhand polnischer NIP-, KRS- oder REGON-Nummern mit Daten aus dem GUS-Register anlegen."
 ---
 # Dubas GUS Integration for EspoCRM
+
+!!! tip "Kauf, Preis und Demo"
+    [Dubas GUS Integration auf devcrm.it](https://devcrm.it/product/gus/?ref=docs) · Erfordert EspoCRM 8.1.0+
+
 ![GUS Integration](../../images/gus.png)
 
 Die GUS-Integration für EspoCRM ermöglicht die schnelle und effiziente Erstellung von Kundendatensätzen auf Basis von NIP-, KRS- oder REGON-Nummern. Durch die Nutzung von Daten aus dem polnischen GUS-Register automatisiert die Erweiterung das Abrufen von Unternehmensinformationen, minimiert die manuelle Dateneingabe und reduziert Fehler.
-
-!!! tip "Jetzt bestellen"
-    Sie können diese Erweiterung in unserem [Marketplace](https://devcrm.it/product/gus) erwerben.
 
 ### Was ist GUS?
 Die polnische Regierungsdatenbank GUS (Hauptamt für Statistik in Polen) ist die maßgebliche Informationsquelle über in Polen registrierte Unternehmen und Institutionen. Sie dient als offizielles Verzeichnis für verschiedene Daten, darunter Finanzinformationen, organisatorische Details und Rechtsstatus. Die Datenbank umfasst eine breite Palette von Einheiten, einschließlich privater Unternehmen, öffentlicher Einrichtungen und gemeinnütziger Organisationen.
@@ -62,3 +64,6 @@ Die GUS-Integration erfordert einen API-Schlüssel aus dem GUS-Register. Um eine
 ## :material-alert-circle-outline: Einschränkungen
 - Die Integration unterstützt derzeit **keine Aktualisierung** oder Überschreibung vorhandener Datensätze in EspoCRM.
 - Sie erstellt nur neue Kundendatensätze auf Basis der angegebenen Identifikationsnummern.
+
+!!! tip "Kauf, Preis und Demo"
+    [Dubas GUS Integration auf devcrm.it](https://devcrm.it/product/gus/?ref=docs) · Erfordert EspoCRM 8.1.0+

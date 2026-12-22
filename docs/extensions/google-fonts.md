@@ -5,12 +5,13 @@ authors:
     - dubas s.c.
 ---
 # Dubas Google Fonts Extension
+
+!!! tip "Buy, pricing and demo"
+    [Google Fonts on devcrm.it](https://devcrm.it/product/google-fonts/?ref=docs) · Requires EspoCRM 6.1.0+
+
 ![Dubas Google Fonts Extension](../images/google-fonts.png)
 ## :material-information-outline: General Information
 Dubas Google Fonts is an extension that will let you to use most popular fonts from Google Fonts inside your PDF's templates. This will allow you to beautify your PDF documents. Extension is really easy to use. Just have to install it and then, after rebuild, you'll see new fonts in PDF Template creator. 
-!!! info
-    There is a product page for this extension: [devcrm.it/google-fonts](https://devcrm.it/google-fonts)
-
 ## :material-playlist-check:  Requirements
 - EspoCRM in version 6.1.0 or higher.
 - PHP in version 7.3 or higher.
@@ -99,3 +100,5 @@ You can check this extension on our demo instance: [demo.devcrm.it](https://demo
 Username: **send**  
 Password: **dubas** -->
 
+!!! tip "Buy, pricing and demo"
+    [Google Fonts on devcrm.it](https://devcrm.it/product/google-fonts/?ref=docs) · Requires EspoCRM 6.1.0+

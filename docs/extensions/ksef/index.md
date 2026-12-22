@@ -1,20 +1,20 @@
 ---
 title: Dubas KSeF Integration for EspoCRM
-description: Manage KSeF invoices directly inside EspoCRM with our integration.
+description: "Dubas KSeF Integration for EspoCRM: download supplier invoices from KSeF, send Sales Pack invoices and credit notes, certificate auth and Offline24 mode."
 authors:
   - dubas s.c.
 ---
 
 # Dubas KSeF Integration
 
+!!! tip "Buy, pricing and demo"
+    [KSeF Integration on devcrm.it](https://devcrm.it/product/ksef/?ref=docs) · Requires EspoCRM 9.3.0+, Sales Pack 4.x+
+
 ![Dubas KSeF Integration](../../images/ksef.png)
 
 ## :material-information-outline: General Information
 
 The Dubas KSeF Integration is a custom extension that enables seamless communication between EspoCRM and the Polish National e-Invoicing System (KSeF). With this extension, you can automatically download contractor invoices from KSeF directly into EspoCRM, as well as issue your own invoices and credit notes to KSeF using the Sales Pack functionality. This solution streamlines your financial document management and ensures secure, efficient handling within your CRM.
-
-!!! tip "Purchase"
-    Please contact us [via our form](https://dubas.pro/form/contact) if you would like to order this extension.
 
 !!! danger "Token authorization ends in 2027"
     From 2027, KSeF will stop accepting token authorization. If any KSeF Profile still connects with a token, switch it to a certificate before the end of 2026, or it will stop sending and receiving invoices. See [Authorization](./authorization.md#how-to-generate-ksef-certificates).
@@ -118,3 +118,6 @@ By default, this job will automatically download incoming invoices from KSeF eve
 * [How to manage accounts and tax IDs](./accounts.md)
 * [Purchase documents](./purchases.md)
 * [Expenses (before 4.0.0)](./expenses.md)
+
+!!! tip "Buy, pricing and demo"
+    [KSeF Integration on devcrm.it](https://devcrm.it/product/ksef/?ref=docs) · Requires EspoCRM 9.3.0+, Sales Pack 4.x+

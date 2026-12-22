@@ -32,11 +32,7 @@ Die meisten Einstellungen befinden sich am Widget. Serverweite Einstellungen sin
 
 ## :material-shield-check-outline: Vertrauenswürdige Proxys { #trusted-proxies }
 
-Ratenbegrenzung, Sperren und Besucher-Tracking basieren auf der IP-Adresse des Besuchers. Läuft EspoCRM hinter einem Reverse Proxy, in einem Container-Netzwerk oder hinter Cloudflare, sieht PHP stattdessen die Adresse des Proxys. Tragen Sie die Proxy-Netzwerke ein, damit die echte Adresse aus den weitergeleiteten Headern gelesen wird:
-
-```php
-'dubasChatTrustedProxies' => ['172.16.0.0/12', '10.0.0.0/8', '192.168.0.0/16'],
-```
+Ratenbegrenzung, Sperren und Besucher-Tracking basieren auf der IP-Adresse des Besuchers. Läuft EspoCRM hinter einem Reverse Proxy, in einem Container-Netzwerk oder hinter Cloudflare, sieht PHP stattdessen die Adresse des Proxys. Tragen Sie die Proxy-Netzwerke ein, damit die echte Adresse aus den weitergeleiteten Headern gelesen wird. Tragen Sie sie in `dubasChatTrustedProxies` ein, z. B. `172.16.0.0/12`, `10.0.0.0/8` und `192.168.0.0/16`.
 
 !!! danger "Direkten Zugriff unterbinden"
     Weitergeleitete Header kann jeder fälschen, der Ihren Server unter Umgehung des Proxys erreicht. Stellen Sie sicher, dass der Webserver nur Datenverkehr vom Proxy annimmt: Binden Sie veröffentlichte Ports an `127.0.0.1`, verwenden Sie eine Firewall, die nur Ihren Proxy zulässt (bei Cloudflare: dessen IP-Bereiche), oder nutzen Sie einen Tunnel.

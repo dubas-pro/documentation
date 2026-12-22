@@ -1,9 +1,13 @@
 # Dubas Address field for EspoCRM
+
+!!! tip "Buy, pricing and demo"
+    [Address Field on devcrm.it](https://devcrm.it/product/address/?ref=docs) · Requires EspoCRM 6.0.0+
+
 ![Screenshot of Dubas Address for EspoCRM](https://devcrm.it/files/2020-12-13_02-16-07_0002ae-Ez-859608_7789aacfd57032.png)
 Free extension which will add new field type to your EspoCRM and let you to create new field with enum list of countries instead of varchar. 
-Extension created by devcrm.it to EspoCRM. Extension is available for download as an extension to EspoCRM at [https://devcrm.it/address](https://devcrm.it/address).
+Extension created by devcrm.it to EspoCRM. Extension is available for download as an extension to EspoCRM at [https://devcrm.it/product/address/](https://devcrm.it/product/address/).
 
-Our extension already have imported list of countries. We've managed to import all countries thanks to [https://github.com/umpirsky/country-list](https://github.com/umpirsky/country-list). Extension have simple structure. As `value` we used country codes in [ISO 3166-1 alpha-2 format](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2#Officially_assigned_code_elements)(for United States it will be US). As label we've created translation files in 29 languages. Example of structure for United States in `en_US` language: `'US' => 'United States'`.
+Our extension already have imported list of countries. We've managed to import all countries thanks to [https://github.com/umpirsky/country-list](https://github.com/umpirsky/country-list). Extension have simple structure. As `value` we used country codes in [ISO 3166-1 alpha-2 format](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2#Officially_assigned_code_elements)(for United States it will be US). As label we've created translation files in 29 languages. Example of structure for United States in `en_US` language: `US` = `United States`.
 
 This repo is for comments only, but we do not give any warranty for the theme or installer. You install this theme on your own responsibility. We do not provide additional free support.
 
@@ -52,7 +56,7 @@ If you want to add own translation, you can do so by yourself. Just copy a [fold
 
 
 ## :material-book-plus-multiple: Getting started
-1. Open our website [https://devcrm.it/address](https://devcrm.it/address) and download installer;
+1. Open our website [https://devcrm.it/product/address/](https://devcrm.it/product/address/) and download installer;
 2. Login to your EspoCRM as admin;
 3. Go to admin section and open extensions page;
 4. Choose installer from you computer and start installation process;
@@ -79,3 +83,6 @@ You can also change that field to `DubasAddress`. Here you have an example for `
 ## :material-lifebuoy: Support
 This extension is shared without any support. Extension is available as it is.
 If you want to order some service, all information about us you can find on our website [https://devcrm.it/](https://devcrm.it/).
+
+!!! tip "Buy, pricing and demo"
+    [Address Field on devcrm.it](https://devcrm.it/product/address/?ref=docs) · Requires EspoCRM 6.0.0+

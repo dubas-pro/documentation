@@ -7,15 +7,7 @@ authors:
 
 # Ustawienia
 
-Ustawienia globalne definiujesz pod kluczem `dubasBooking` w pliku `data/config.php`. Dodaj tylko te klucze, które chcesz zmienić:
-
-```php
-'dubasBooking' => [
-    'termsUrl' => 'https://example.com/terms',
-    'privacyUrl' => 'https://example.com/privacy-policy',
-    'publicBaseUrl' => 'https://book.example.com',
-],
-```
+Ustawienia globalne definiujesz pod kluczem `dubasBooking` w pliku `data/config.php`. Dodaj tylko te klucze, które chcesz zmienić. Wszystkie klucze znajdziesz w tabelach poniżej.
 
 Zmiany działają natychmiast.
 
@@ -36,18 +28,13 @@ Zmiany działają natychmiast.
 | `manageLinkDays` | `180` | Ważność linków samoobsługowych klienta. |
 | `manageMinNoticeHours` | `2` | Na ile godzin przed rozpoczęciem klient najpóźniej może zmienić rezerwację. |
 | `checkEmailDomain` | `true` | Odrzuca adresy e-mail, których domena nie może odbierać poczty. |
-| `captcha` | wbudowana | Dostawca captcha dla wszystkich formularzy, np. `['provider' => 'turnstile', 'siteKey' => '…', 'secretKey' => '…']`. |
+| `captcha` | wbudowana | Dostawca captcha dla wszystkich formularzy, np. Turnstile, z kluczami `provider`, `siteKey` i `secretKey`. |
 
-Godziny pracy pochodzą z **Kalendarza czasu pracy** EspoCRM. Jeśli go nie używasz, ustaw `workHours`, np. `1 => ['08:00', '16:00']` dla poniedziałku.
+Godziny pracy pochodzą z **Kalendarza czasu pracy** EspoCRM. Jeśli go nie używasz, ustaw `workHours`, podając godzinę rozpoczęcia i zakończenia dla każdego dnia tygodnia (1 = poniedziałek).
 
 ## :material-ip-network-outline: Adres IP klienta za proxy { #client-ip-behind-a-proxy }
 
-Jeśli EspoCRM działa za reverse proxy lub Cloudflare, wskaż rozszerzeniu, gdzie znaleźć rzeczywisty adres IP klienta:
-
-```php
-'ipHeader' => 'X-Forwarded-For',
-'trustedProxies' => ['203.0.113.10'],
-```
+Jeśli EspoCRM działa za reverse proxy lub Cloudflare, wskaż rozszerzeniu, gdzie znaleźć rzeczywisty adres IP klienta: w `ipHeader` podaj nagłówek z adresem klienta (np. `X-Forwarded-For`), a w `trustedProxies` wpisz adresy swoich serwerów proxy.
 
 Bez tego wszyscy klienci współdzielą adres IP proxy i jego limit żądań. Za Cloudflare dodaj zakresy IP Cloudflare do `trustedProxies`.
 

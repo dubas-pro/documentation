@@ -1,6 +1,6 @@
 ---
 title: Osadzanie widżetu – Dubas Chat
-description: Osadzanie widżetu Dubas Chat na stronie internetowej, atrybuty kodu osadzenia, API JavaScript i zweryfikowani zalogowani użytkownicy.
+description: Osadzanie widżetu Dubas Chat na stronie internetowej, atrybuty kodu osadzenia i zweryfikowani zalogowani użytkownicy.
 authors:
     - dubas s.c.
 ---
@@ -9,10 +9,10 @@ authors:
 
 ## :material-code-tags: Podstawowy kod osadzenia
 
-Skopiuj fragment kodu z pola **Embed code** widżetu i wklej go na swojej stronie przed `</body>`:
+Skopiuj fragment kodu z pola **Embed code** widżetu i wklej go na swojej stronie przed `</body>`. W przykładach poniżej `LOADER_URL` oznacza adres skryptu z tego pola:
 
 ```html
-<script src="https://crm.example.com/client/custom/modules/dubas-chat/widget/loader.js"
+<script src="LOADER_URL"
         data-key="YOUR_PUBLIC_KEY" async></script>
 ```
 
@@ -36,24 +36,13 @@ Aby widżet zadziałał, dodaj domenę swojej strony w polu **Allowed domains** 
 
 ```html
 <div id="dubas-chat" style="max-width: 720px; margin: auto"></div>
-<script src="https://crm.example.com/client/custom/modules/dubas-chat/widget/loader.js"
+<script src="LOADER_URL"
         data-key="YOUR_PUBLIC_KEY" data-mode="inline" data-height="80vh" async></script>
 ```
 
 Czat osadzony w treści zawsze zajmuje 100% szerokości kontenera. Szerokość ustawisz za pomocą CSS kontenera. Nieprawidłowe wartości `data-height` są zastępowane wartością `640px`.
 
-## :material-language-javascript: API JavaScript
-
-Skrypt ładujący udostępnia obiekt `window.DubasChat`:
-
-```js
-DubasChat.open();
-DubasChat.close();
-DubasChat.toggle();
-DubasChat.setVisitor({ firstName: 'Anna', email: 'anna@example.com' });
-```
-
-Jeśli na jednej stronie jest kilka widżetów, użyj klucza widżetu: `DubasChat['YOUR_PUBLIC_KEY'].open()`.
+## :material-cursor-default-click-outline: Otwieranie czatu ze strony
 
 Każdy element z atrybutem `data-dubas-chat-open` otwiera czat po kliknięciu:
 
@@ -62,7 +51,9 @@ Każdy element z atrybutem `data-dubas-chat-open` otwiera czat po kliknięciu:
 <a href="#" data-dubas-chat-open="YOUR_PUBLIC_KEY">Chat with sales</a>
 ```
 
-`setVisitor` wstępnie wypełnia formularz przed rozmową. Nazwy pól to wartości `name` z definicji tego formularza.
+Jeśli na jednej stronie jest kilka widżetów, podaj w atrybucie klucz widżetu, który ma się otworzyć.
+
+Jeśli Twoja strona ma sterować czatem albo wstępnie wypełniać formularz przed rozmową z własnych skryptów, [skontaktuj się z nami](https://dubas.pro/form/contact) – pomożemy to skonfigurować.
 
 ## :material-account-check-outline: Zalogowani użytkownicy { #logged-in-users }
 
@@ -70,20 +61,7 @@ Jeśli Twoja strona wie, kim jest użytkownik, może oznaczyć rozmowę jako zwe
 
 1. Ustaw **Identity verification secret** w widżecie.
 2. Na swoim serwerze oblicz HMAC-SHA256 adresu e-mail użytkownika zapisanego małymi literami, używając tego sekretu.
-3. Przekaż wynik do widżetu razem z adresem e-mail:
-
-```php
-<?php $hash = hash_hmac('sha256', strtolower(trim($user->email)), $widgetIdentitySecret); ?>
-<script>
-  window.addEventListener('load', function () {
-    DubasChat.setVisitor({
-      email: <?= json_encode($user->email) ?>,
-      firstName: <?= json_encode($user->firstName) ?>,
-      identityHash: <?= json_encode($hash) ?>
-    });
-  });
-</script>
-```
+3. Przekaż adres e-mail i wynik do widżetu przy ładowaniu strony. [Skontaktuj się z nami](https://dubas.pro/form/contact) – pomożemy podłączyć to do Twojej strony.
 
 !!! danger "Nigdy nie ujawniaj sekretu"
     Obliczaj skrót na serwerze. Sekret nie może pojawić się w źródle strony ani w kodzie JavaScript.
@@ -103,7 +81,7 @@ Przeglądarki rozdzielają pamięć według witryn, więc rozmowa nie jest konty
 `widget.js` i `widget.css` są wersjonowane automatycznie po każdej aktualizacji. `loader.js` jest dołączany do Twoich stron bez wersji, więc CDN lub przeglądarka mogą po aktualizacji nadal serwować starą kopię. Po aktualizacji wyczyść `loader.js` w CDN albo dodaj parametr wersji do kodu osadzenia i zmieniaj go przy każdej aktualizacji:
 
 ```html
-<script src="https://crm.example.com/client/custom/modules/dubas-chat/widget/loader.js?v=19" data-key="…" async></script>
+<script src="LOADER_URL?v=19" data-key="…" async></script>
 ```
 
 ## :material-theme-light-dark: Ciemne strony

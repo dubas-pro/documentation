@@ -1,3 +1,7 @@
+---
+description: "How to install an extension in EspoCRM: upload the package in Administration > Extensions, confirm the installation and wait for the notice."
+---
+
 # How to install extension in EspoCRM
 
 1. Log in to user with admin permissions.

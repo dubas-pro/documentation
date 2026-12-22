@@ -60,14 +60,7 @@ Każdy użytkownik może dodać [źródło kalendarza](calendar-sources.md), aby
 
 ## :material-file-sign: Krok 4 – ustaw linki do zgód
 
-Dodaj do `data/config.php`:
-
-```php
-'dubasBooking' => [
-    'termsUrl' => 'https://example.com/terms',
-    'privacyUrl' => 'https://example.com/privacy-policy',
-],
-```
+W pliku `data/config.php` ustaw pod kluczem `dubasBooking` wartości `termsUrl` i `privacyUrl` na adresy Twojego regulaminu i polityki prywatności.
 
 Każdy formularz może je nadpisać na karcie *Consent and security*.
 

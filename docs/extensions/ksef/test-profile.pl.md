@@ -1,3 +1,7 @@
+---
+description: "Jak skonfigurować profil testowy KSeF w EspoCRM z Integracją Dubas KSeF: wygeneruj token w środowisku testowym KSeF i użyj testowych NIP-ów."
+---
+
 ## :material-download-box: Jak skonfigurować profil testowy?
 
 !!! warning "Tokeny działają tylko do końca 2026 r."

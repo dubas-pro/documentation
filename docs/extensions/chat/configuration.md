@@ -32,11 +32,7 @@ Most settings live on the widget. Server-wide settings are keys in `data/config.
 
 ## :material-shield-check-outline: Trusted proxies
 
-Rate limits, bans and visitor tracking rely on the visitor IP address. When EspoCRM runs behind a reverse proxy, a container network or Cloudflare, PHP sees the proxy's address instead. List the proxy networks so the real address is read from the forwarded headers:
-
-```php
-'dubasChatTrustedProxies' => ['172.16.0.0/12', '10.0.0.0/8', '192.168.0.0/16'],
-```
+Rate limits, bans and visitor tracking rely on the visitor IP address. When EspoCRM runs behind a reverse proxy, a container network or Cloudflare, PHP sees the proxy's address instead. List the proxy networks so the real address is read from the forwarded headers. Enter them in `dubasChatTrustedProxies`, for example `172.16.0.0/12`, `10.0.0.0/8` and `192.168.0.0/16`.
 
 !!! danger "Close direct access"
     Forwarded headers can be forged by anyone who reaches your server without passing through the proxy. Make sure the web server accepts traffic only from the proxy: bind published ports to `127.0.0.1`, use a firewall that allows only your proxy (for Cloudflare: its IP ranges), or use a tunnel.

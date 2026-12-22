@@ -17,8 +17,7 @@ authors:
 
 Browser zeichnen einen undurchsichtigen Hintergrund hinter einem iframe, wenn sich das Farbschema der Seite und des Frames unterscheiden. Aktuelle Versionen setzen ein passendes Schema – die Seite lädt also noch eine alte `loader.js`:
 
-1. Prüfen Sie, was ausgeliefert wird: `curl -s https://crm.example.com/client/custom/modules/dubas-chat/widget/loader.js | grep -o "color-scheme:[a-z]*"` sollte `color-scheme:light` zurückgeben.
-2. Wird ein anderer Wert zurückgegeben, leeren Sie `loader.js` in Ihrem CDN oder ergänzen Sie die Loader-URL im Einbettungscode um `?v=<number>`.
+Leeren Sie `loader.js` in Ihrem CDN oder ergänzen Sie die Loader-URL im Einbettungscode um `?v=<number>`.
 
 ## :material-update: Änderungen sind nach einer Aktualisierung nicht sichtbar
 
@@ -50,9 +49,6 @@ Die Sitzung des Besuchers wurde widerrufen oder die Unterhaltung geschlossen. De
 ## :material-hook-off: Mein Hook wird nicht ausgeführt
 
 - Führen Sie nach dem Hinzufügen eines Hooks **Cache leeren** aus; EspoCRM speichert die Hook-Liste im Cache.
-- Prüfen Sie, ob Namespace und Klassenname zum Dateipfad passen und ob keine andere Hook-Klasse für `ChatConversation` denselben kurzen Klassennamen hat.
-- Suchen Sie in `data/logs` nach Einträgen `DubasChat event`. Ausnahmen in Hooks werden abgefangen und dort protokolliert.
-- Beachten Sie, dass Protokollmeldungen der Stufe `info` mit der Standard-Protokollstufe nicht geschrieben werden.
 - Prüfen Sie die Felder `lifecycleEvent` und `lifecycleEventAt` der Unterhaltung, um zu sehen, welches Ereignis zuletzt erfasst wurde.
 
 ## :material-alert-outline: „Content Security Policy … worker-src 'none'“ in der Browserkonsole

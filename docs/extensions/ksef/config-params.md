@@ -25,7 +25,7 @@
 **Usage:** This parameter allows you to customize the status text that represents an issued invoice state. If not configured, the system will use the default value "Issued". You can override this to match your business requirements or localization needs.
 
 !!! example "Example Configuration"
-    `'ksefInvoiceIssuedStatusValue' => 'Sent'`
+    `ksefInvoiceIssuedStatusValue` = `Sent`
 
 ### Custom Account Number Field
 
@@ -46,7 +46,7 @@
 If not configured (or conditions are not met), the client number is not added to the invoice payload.
 
 !!! example "Example Configuration"
-    `'ksefAccountNumberField' => 'customClientNumber'`
+    `ksefAccountNumberField` = `customClientNumber`
 
 ### Custom Opportunity Number Field
 
@@ -67,7 +67,7 @@ If not configured (or conditions are not met), the client number is not added to
 Set this parameter only if the number is kept in a field with a different name. If none of the fields is filled in, the opportunity number is skipped.
 
 !!! example "Example Configuration"
-    `'ksefOpportunityNumberField' => 'customOpportunityNumber'`
+    `ksefOpportunityNumberField` = `customOpportunityNumber`
 
 ### Custom Contact Number Field
 
@@ -82,4 +82,4 @@ Set this parameter only if the number is kept in a field with a different name. 
 **Usage:** Used only when **Billing contact details** is selected in **Additional Information** of the KSeF profile and the invoice has a billing contact.
 
 !!! example "Example Configuration"
-    `'ksefContactNumberField' => 'billingContactEmployeeNumber'`
+    `ksefContactNumberField` = `billingContactEmployeeNumber`

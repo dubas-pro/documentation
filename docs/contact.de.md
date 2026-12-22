@@ -1,3 +1,7 @@
+---
+description: "Kontakt zu dubas s.c., dem Team hinter den EspoCRM-Erweiterungen: Schreiben Sie uns oder buchen Sie ein Online-Meeting und erhalten Sie ein Angebot."
+---
+
 # Kontakt
 
 Sie können uns gerne auf folgenden Wegen erreichen:

@@ -9,27 +9,27 @@ authors:
 
 ## :material-code-tags: Embedding on Your Website
 
-Paste one of these snippets into your page (in WordPress, use a **Custom HTML** block):
+Paste one of these snippets into your page (in WordPress, use a **Custom HTML** block). Replace `EMBED_SCRIPT_URL` with the address of the booking script in your EspoCRM and `BOOKING_PAGE_URL` with the public link of the form. If you do not know the script address, [contact us](https://dubas.pro/form/contact):
 
 === "Inline"
 
     ```html
     <div id="booking"></div>
-    <script src="https://crm.example.com/client/custom/modules/dubas-booking/embed.js"
+    <script src="EMBED_SCRIPT_URL"
             data-form="contact" data-target="#booking"></script>
     ```
 
 === "Popup button"
 
     ```html
-    <script src="https://crm.example.com/client/custom/modules/dubas-booking/embed.js"
+    <script src="EMBED_SCRIPT_URL"
             data-form="contact" data-mode="popup" data-button="Book a call"></script>
     ```
 
 === "Plain link"
 
     ```html
-    <a href="https://crm.example.com/api/v1/Booking/contact" target="_blank">Book a call</a>
+    <a href="BOOKING_PAGE_URL" target="_blank">Book a call</a>
     ```
 
 The form adjusts its height automatically and works from about 320 px wide. On phones the popup opens full screen.
@@ -81,7 +81,7 @@ In an e-mail template of any record (for example an Opportunity), `{{bookingLink
 
 Instead of `https://crm.example.com/api/v1/Booking/contact` you can use an address such as `https://book.example.com/contact`:
 
-1. Set `'publicBaseUrl' => 'https://book.example.com'` in [Settings](settings.md).
+1. Set `publicBaseUrl` to `https://book.example.com` in [Settings](settings.md).
 2. Configure your web server or proxy to forward the domain to `https://crm.example.com/api/v1/Booking/`. For example, in nginx:
 
     ```nginx

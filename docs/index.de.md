@@ -8,7 +8,7 @@ Um mit EspoCRM zu beginnen, besuchen Sie bitte die [offizielle EspoCRM-Website](
 
 ### Premium-Erweiterungen
 
-Die folgenden Erweiterungen sind im [DevCRM Marketplace](https://dubas.pro/link/marketplace) erhältlich.
+Die folgenden Erweiterungen sind im [DevCRM Marketplace](https://devcrm.it/marketplace/) erhältlich.
 
 - [Booking - Öffentliche Buchungsseiten](./extensions/booking/index.md)
 - [Cal.com Integration](./extensions/calcom.md)

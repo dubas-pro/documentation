@@ -8,7 +8,7 @@ Aby rozpocząć pracę z EspoCRM, prosimy o zapoznanie się z [oficjalną stron�
 
 ### Rozszerzenia premium
 
-Poniższe rozszerzenia są dostępne do zakupu w [DevCRM Marketplace](https://dubas.pro/link/marketplace).
+Poniższe rozszerzenia są dostępne do zakupu w [DevCRM Marketplace](https://devcrm.it/pl/marketplace/).
 
 - [Booking - Publiczne strony rezerwacji](./extensions/booking/index.md)
 - [Integracja z Cal.com](./extensions/calcom.md)

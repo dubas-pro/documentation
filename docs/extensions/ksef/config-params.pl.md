@@ -25,7 +25,7 @@
 **Zastosowanie:** Ten parametr pozwala dostosować tekst statusu reprezentującego stan wystawionej faktury. Jeśli nie zostanie skonfigurowany, system użyje domyślnej wartości "Issued". Możesz ją zmienić, aby dopasować do wymagań biznesowych lub potrzeb lokalizacyjnych.
 
 !!! example "Example Configuration"
-    `'ksefInvoiceIssuedStatusValue' => 'Sent'`
+    `ksefInvoiceIssuedStatusValue` = `Sent`
 
 ### Niestandardowe pole numeru konta
 
@@ -46,7 +46,7 @@
 Jeśli nie zostanie skonfigurowane (lub warunki nie zostaną spełnione), numer klienta nie zostanie dodany do payloadu faktury.
 
 !!! example "Example Configuration"
-    `'ksefAccountNumberField' => 'customClientNumber'`
+    `ksefAccountNumberField` = `customClientNumber`
 
 ### Niestandardowe pole numeru szansy sprzedaży
 
@@ -67,7 +67,7 @@ Jeśli nie zostanie skonfigurowane (lub warunki nie zostaną spełnione), numer 
 Parametr ustaw tylko wtedy, gdy numer jest w polu o innej nazwie. Jeśli żadne z pól nie jest wypełnione, numer szansy jest pomijany.
 
 !!! example "Example Configuration"
-    `'ksefOpportunityNumberField' => 'customOpportunityNumber'`
+    `ksefOpportunityNumberField` = `customOpportunityNumber`
 
 ### Niestandardowe pole numeru kontaktu
 
@@ -82,4 +82,4 @@ Parametr ustaw tylko wtedy, gdy numer jest w polu o innej nazwie. Jeśli żadne 
 **Zastosowanie:** Używane tylko wtedy, gdy w **Dodatkowych informacjach** profilu KSeF wybrano **Dane reprezentanta**, a faktura ma kontakt rozliczeniowy.
 
 !!! example "Przykładowa konfiguracja"
-    `'ksefContactNumberField' => 'billingContactEmployeeNumber'`
+    `ksefContactNumberField` = `billingContactEmployeeNumber`

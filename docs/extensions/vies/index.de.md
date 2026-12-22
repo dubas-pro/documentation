@@ -6,12 +6,13 @@ authors:
 date: 2025-03-19
 ---
 # Dubas VAT/VIES Integration for EspoCRM
+
+!!! tip "Kauf, Preis und Demo"
+    [VIES Integration auf devcrm.it](https://devcrm.it/product/vies/?ref=docs) · Erfordert EspoCRM 8.1.0+
+
 ![VAT/VIES Integration](../../images/vies.png)
 
 Die VAT/VIES-Integration für EspoCRM ermöglicht es Benutzern, die Umsatzsteuer-Identifikationsnummern ihrer Kunden anhand der VIES-Datenbank (VAT Information Exchange System) zu validieren. Dadurch wird sichergestellt, dass die von Kunden angegebenen Umsatzsteuer-Identifikationsnummern korrekt und gültig sind. Dies unterstützt die Einhaltung von Vorschriften und reduziert Fehler.
-
-!!! tip "Order Now"
-    Sie können diese Erweiterung in unserem [Marketplace](https://devcrm.it/product/vies) erwerben.
 
 ## :material-playlist-check: Requirements
 - EspoCRM-Version 8.1.0 oder höher.
@@ -66,3 +67,6 @@ Jeder Account verfügt über die folgenden Felder:
 4. `VAT Verifications` – Beziehung/Liste aller Verifizierungen
 
 Außerdem wurde eine zusätzliche Entität erstellt, die historische Daten speichert.
+
+!!! tip "Kauf, Preis und Demo"
+    [VIES Integration auf devcrm.it](https://devcrm.it/product/vies/?ref=docs) · Erfordert EspoCRM 8.1.0+

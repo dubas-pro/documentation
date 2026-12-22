@@ -7,12 +7,12 @@ authors:
 
 # Dubas Booking dla EspoCRM
 
+!!! tip "Zakup, cena i demo"
+    [Dubas Booking w dubas.pro](https://dubas.pro/product/booking-extension/?ref=docs) · Wymaga EspoCRM 8.0+
+
 ## :material-information-outline: Informacje ogólne
 
 **Dubas Booking** dodaje do EspoCRM publiczne strony rezerwacji. Klient otwiera link lub formularz osadzony na Twojej stronie, wybiera termin z rzeczywistej dostępności zespołu i wypełnia krótki formularz. W CRM powstaje wtedy **połączenie (Call)** lub **spotkanie (Meeting)** powiązane z właściwym Kontaktem lub Potencjalnym klientem (Lead). Później klient może przełożyć lub odwołać rezerwację za pomocą bezpiecznego linku z wiadomości e-mail.
-
-!!! tip "Zakup"
-    Skontaktuj się z nami [przez formularz](https://dubas.pro/form/contact), jeśli chcesz zamówić to rozszerzenie.
 
 ## :material-star-outline: Funkcjonalności
 
@@ -52,3 +52,6 @@ Klient może rezerwować w trzech trybach:
 2. [Podłącz kalendarze](calendar-sources.md).
 3. [Umieść formularz na swojej stronie](website-and-links.md).
 4. [Wysyłaj e-maile z potwierdzeniem](emails.md).
+
+!!! tip "Zakup, cena i demo"
+    [Dubas Booking w dubas.pro](https://dubas.pro/product/booking-extension/?ref=docs) · Wymaga EspoCRM 8.0+

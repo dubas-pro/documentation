@@ -1,8 +1,13 @@
-# Dubas Custom Formulas
-This extension will add new formulas to your EspoCRM. Thanks to that you'll be able to modify dates and strings without coding skills.
+---
+description: "Dubas Custom Formulas adds new EspoCRM formula functions to modify dates and strings: dubasDate, dubasSha1, dubasUniqueId, Base64 and URL encoding."
+---
 
-!!! note
-    You can download extension from [official website](https://devcrm.it/custom-formulas).
+# Dubas Custom Formulas
+
+!!! tip "Buy, pricing and demo"
+    [Custom Formulas on devcrm.it](https://devcrm.it/product/custom-formulas/?ref=docs) · Requires EspoCRM 6.1.0+
+
+This extension will add new formulas to your EspoCRM. Thanks to that you'll be able to modify dates and strings without coding skills.
 
 !!! info
     If you want to find out how to use Formulas in EspoCRM, check [official documentation](https://docs.espocrm.com/administration/formula/).
@@ -155,3 +160,6 @@ Enter in formula field: `string\dubasBase64Decode(value)`.
 
 ## :material-lifebuoy: Support
 This extension is shared without any support. Extension is available as it is. If you want to order some service, all information about us you can find on our website [https://devcrm.it/](https://devcrm.it/).
+
+!!! tip "Buy, pricing and demo"
+    [Custom Formulas on devcrm.it](https://devcrm.it/product/custom-formulas/?ref=docs) · Requires EspoCRM 6.1.0+

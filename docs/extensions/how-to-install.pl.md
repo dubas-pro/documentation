@@ -1,3 +1,7 @@
+---
+description: "Jak zainstalować rozszerzenie w EspoCRM krok po kroku: wgraj pakiet w Administracja > Rozszerzenia, potwierdź instalację i poczekaj na powiadomienie."
+---
+
 # Jak zainstalować rozszerzenie w EspoCRM
 
 1. Zaloguj się na konto użytkownika z uprawnieniami administratora.

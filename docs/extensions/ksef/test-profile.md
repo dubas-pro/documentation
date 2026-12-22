@@ -1,3 +1,7 @@
+---
+description: "How to configure a KSeF test profile in EspoCRM with the Dubas KSeF Integration: generate a token in the KSeF test environment and use test NIPs."
+---
+
 ## :material-download-box: How to configure test profile?
 
 !!! warning "Tokens work only until the end of 2026"

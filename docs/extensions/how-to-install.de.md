@@ -1,3 +1,7 @@
+---
+description: "So installieren Sie eine Erweiterung in EspoCRM Schritt für Schritt: Paket unter Administration > Erweiterungen hochladen und Installation bestätigen."
+---
+
 # So installieren Sie eine Erweiterung in EspoCRM
 
 1. Melden Sie sich als Benutzer mit Administratorrechten an.

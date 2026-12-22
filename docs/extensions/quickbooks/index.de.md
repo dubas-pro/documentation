@@ -7,12 +7,12 @@ authors:
 
 # Dubas QuickBooks-Integration für EspoCRM
 
+!!! tip "Kauf, Preis und Demo"
+    [QuickBooks Online Integration auf devcrm.it](https://devcrm.it/product/quickbooks/?ref=docs) · Erfordert EspoCRM 8.0.0+, Sales Pack
+
 ## :material-information-outline: Allgemeine Informationen
 
 Die QuickBooks-Integration verbindet EspoCRM mit **QuickBooks Online**. Sie hält Rechnungen, Bestellungen, Kunden, Zahlungen, Projekte, Mitarbeiter und Lieferanten zwischen Ihrem CRM und Ihrer Buchhaltung konsistent. Sie erfassen Daten nur an einer Stelle und vermeiden Duplikate sowie manuelles Übertragen.
-
-!!! tip "Kauf"
-    Bitte kontaktieren Sie uns [über unser Formular](https://dubas.pro/form/contact), wenn Sie diese Erweiterung bestellen möchten.
 
 Eine vollständige Übersicht aller Möglichkeiten finden Sie unter [Funktionen](features.md).
 
@@ -60,3 +60,6 @@ Eine vollständige Übersicht aller Möglichkeiten finden Sie unter [Funktionen]
 ## :material-lifebuoy: Support
 
 Wenn etwas nicht wie erwartet funktioniert, lesen Sie zuerst die [Fehlerbehebung](troubleshooting.md). Sie erreichen uns unter **contact@dubas.pro**.
+
+!!! tip "Kauf, Preis und Demo"
+    [QuickBooks Online Integration auf devcrm.it](https://devcrm.it/product/quickbooks/?ref=docs) · Erfordert EspoCRM 8.0.0+, Sales Pack

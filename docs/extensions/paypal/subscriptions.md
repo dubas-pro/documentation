@@ -1,3 +1,7 @@
+---
+description: "How to create PayPal Subscriptions in EspoCRM with the Dubas PayPal Integration: link plans and accounts, shipping options and payment methods."
+---
+
 # PayPal Subscriptions
 
 ![PayPal Subscriptions](../../images/paypal-subscriptions.png "PayPal Subscriptions")

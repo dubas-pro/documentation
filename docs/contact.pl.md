@@ -1,3 +1,7 @@
+---
+description: "Kontakt z dubas s.c., twórcami rozszerzeń EspoCRM: napisz e-mail lub umów spotkanie online, a w ciągu kilku dni roboczych przygotujemy wycenę usług."
+---
+
 # Kontakt
 
 Prosimy o kontakt z nami poprzez:

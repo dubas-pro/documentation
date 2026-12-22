@@ -1,20 +1,20 @@
 ---
 title: Dubas KSeF-Integration für EspoCRM
-description: Verwalten Sie KSeF-Rechnungen direkt in EspoCRM mit unserer Integration.
+description: "Dubas KSeF-Integration für EspoCRM: Eingangsrechnungen aus KSeF abrufen und Rechnungen sowie Gutschriften aus dem Sales Pack direkt an KSeF senden."
 authors:
   - dubas s.c.
 ---
 
 # Dubas KSeF-Integration
 
+!!! tip "Kauf, Preis und Demo"
+    [KSeF Integration auf devcrm.it](https://devcrm.it/product/ksef/?ref=docs) · Erfordert EspoCRM 9.3.0+, Sales Pack 4.x+
+
 ![Dubas KSeF Integration](../../images/ksef.png)
 
 ## :material-information-outline: Allgemeine Informationen
 
 Die Dubas KSeF-Integration ist eine benutzerdefinierte Erweiterung, die eine nahtlose Kommunikation zwischen EspoCRM und dem polnischen nationalen E-Rechnungssystem KSeF ermöglicht. Mit dieser Erweiterung können Sie Rechnungen von Auftragnehmern automatisch aus KSeF direkt in EspoCRM herunterladen sowie eigene Rechnungen über die Sales-Pack-Funktionalität an KSeF übermitteln. Diese Lösung optimiert die Verwaltung Ihrer Finanzdokumente und sorgt für eine sichere, effiziente Verarbeitung innerhalb Ihres CRM.
-
-!!! tip "Purchase"
-    Bitte kontaktieren Sie uns [über unser Formular](https://dubas.pro/form/contact), wenn Sie diese Erweiterung bestellen möchten.
 
 ### Hauptfunktionen
 
@@ -87,3 +87,6 @@ Standardmäßig lädt dieser Job für alle aktiven Profile alle **5 Minuten** au
 * [So laden Sie ein Paket mit Finanzdokumenten herunter](./download-documents.md)
 * [So konfigurieren Sie ein Profil für die KSeF-Testumgebung](./test-profile.md)
 * [So verwalten Sie Konten und Steuernummern](./accounts.md)
+
+!!! tip "Kauf, Preis und Demo"
+    [KSeF Integration auf devcrm.it](https://devcrm.it/product/ksef/?ref=docs) · Erfordert EspoCRM 9.3.0+, Sales Pack 4.x+

@@ -9,27 +9,27 @@ authors:
 
 ## :material-code-tags: Osadzanie na Twojej stronie
 
-Wklej jeden z poniższych fragmentów kodu na swoją stronę (w WordPressie użyj bloku **Własny HTML**):
+Wklej jeden z poniższych fragmentów kodu na swoją stronę (w WordPressie użyj bloku **Własny HTML**). Zastąp `EMBED_SCRIPT_URL` adresem skryptu rezerwacji w Twoim EspoCRM, a `BOOKING_PAGE_URL` publicznym linkiem formularza. Jeśli nie znasz adresu skryptu, [skontaktuj się z nami](https://dubas.pro/form/contact):
 
 === "Osadzony"
 
     ```html
     <div id="booking"></div>
-    <script src="https://crm.example.com/client/custom/modules/dubas-booking/embed.js"
+    <script src="EMBED_SCRIPT_URL"
             data-form="contact" data-target="#booking"></script>
     ```
 
 === "Przycisk z okienkiem"
 
     ```html
-    <script src="https://crm.example.com/client/custom/modules/dubas-booking/embed.js"
+    <script src="EMBED_SCRIPT_URL"
             data-form="contact" data-mode="popup" data-button="Book a call"></script>
     ```
 
 === "Zwykły link"
 
     ```html
-    <a href="https://crm.example.com/api/v1/Booking/contact" target="_blank">Book a call</a>
+    <a href="BOOKING_PAGE_URL" target="_blank">Book a call</a>
     ```
 
 Formularz automatycznie dopasowuje wysokość i działa od szerokości około 320 px. Na telefonach okienko otwiera się na pełnym ekranie.
@@ -81,7 +81,7 @@ W szablonie e-mail dowolnego rekordu (na przykład szansy sprzedaży) `{{booking
 
 Zamiast `https://crm.example.com/api/v1/Booking/contact` możesz używać adresu takiego jak `https://book.example.com/contact`:
 
-1. Ustaw `'publicBaseUrl' => 'https://book.example.com'` w [Ustawieniach](settings.md).
+1. Ustaw `publicBaseUrl` na `https://book.example.com` w [Ustawieniach](settings.md).
 2. Skonfiguruj serwer WWW lub proxy tak, aby przekierowywał domenę na `https://crm.example.com/api/v1/Booking/`. Na przykład w nginx:
 
     ```nginx

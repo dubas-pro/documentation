@@ -1,18 +1,18 @@
 ---
 title: Dubas Booking für EspoCRM
-description: Öffentliche Buchungsseiten für EspoCRM – Kunden wählen einen Termin aus der tatsächlichen Verfügbarkeit Ihres Teams, und im CRM wird ein Anruf (Call) oder Meeting angelegt.
+description: "Öffentliche Buchungsseiten für EspoCRM: Kunden wählen einen Termin aus der echten Verfügbarkeit Ihres Teams, im CRM entsteht ein Anruf oder Meeting."
 authors:
     - dubas s.c.
 ---
 
 # Dubas Booking für EspoCRM
 
+!!! tip "Kauf, Preis und Demo"
+    [Dubas Booking auf dubas.pro](https://dubas.pro/product/booking-extension/?ref=docs) · Erfordert EspoCRM 8.0+
+
 ## :material-information-outline: Allgemeine Informationen
 
 **Dubas Booking** ergänzt EspoCRM um öffentliche Buchungsseiten. Ein Kunde öffnet einen Link oder ein auf Ihrer Website eingebettetes Formular, wählt einen Termin aus der tatsächlichen Verfügbarkeit Ihres Teams und füllt ein kurzes Formular aus. Anschließend wird im CRM ein **Anruf (Call)** (oder ein **Meeting**) angelegt und mit dem passenden Kontakt oder Lead verknüpft. Später kann der Kunde den Termin über einen sicheren Link in seiner E-Mail verschieben oder stornieren.
-
-!!! tip "Kauf"
-    Bitte kontaktieren Sie uns [über unser Formular](https://dubas.pro/form/contact), wenn Sie diese Erweiterung bestellen möchten.
 
 ## :material-star-outline: Funktionen
 
@@ -52,3 +52,6 @@ Kunden können auf drei Arten buchen:
 2. [Verbinden Sie Ihre Kalender](calendar-sources.md).
 3. [Binden Sie das Formular auf Ihrer Website ein](website-and-links.md).
 4. [Versenden Sie Bestätigungs-E-Mails](emails.md).
+
+!!! tip "Kauf, Preis und Demo"
+    [Dubas Booking auf dubas.pro](https://dubas.pro/product/booking-extension/?ref=docs) · Erfordert EspoCRM 8.0+
