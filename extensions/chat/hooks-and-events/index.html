@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Reacting to conversation lifecycle events with EspoCRM hooks and delivering verification and conversation codes.">
+        <meta name="description" content="Conversation lifecycle events in Dubas Chat for EspoCRM Workflows and BPM, and how verification and conversation codes are delivered.">
       
       
         <meta name="author" content="dubas s.c.">
@@ -26,7 +26,7 @@
     
     
       
-        <title>Hooks and Events – Dubas Chat - Documentation</title>
+        <title>Hooks and Events – Dubas Chat - dubas s.c. Docs</title>
       
     
     
@@ -61,6 +61,27 @@
     
     
     
+  
+  
+  
+  <link rel="alternate" hreflang="en" href="https://docs.dubas.pro/extensions/chat/hooks-and-events/">
+  
+  <link rel="alternate" hreflang="pl" href="https://docs.dubas.pro/pl/extensions/chat/hooks-and-events/">
+  
+  <link rel="alternate" hreflang="de" href="https://docs.dubas.pro/de/extensions/chat/hooks-and-events/">
+  
+  <link rel="alternate" hreflang="x-default" href="https://docs.dubas.pro/extensions/chat/hooks-and-events/">
+  
+  
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="dubas s.c. Docs">
+  <meta property="og:title" content="Hooks and Events – Dubas Chat">
+  <meta property="og:url" content="https://docs.dubas.pro/extensions/chat/hooks-and-events/">
+  <meta property="og:image" content="https://docs.dubas.pro/images/og-card.png">
+  <meta property="og:description" content="Conversation lifecycle events in Dubas Chat for EspoCRM Workflows and BPM, and how verification and conversation codes are delivered.">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "dateModified": "2026-12-19", "headline": "Hooks and Events \u2013 Dubas Chat", "inLanguage": "en", "publisher": {"@id": "https://dubas.pro/#organization", "@type": "Organization", "name": "dubas s.c.", "url": "https://dubas.pro/"}, "url": "https://docs.dubas.pro/extensions/chat/hooks-and-events/"}</script>
+  
+
   </head>
   
   
@@ -96,7 +117,7 @@
 
 <header class="md-header md-header--shadow" data-md-component="header">
   <nav class="md-header__inner md-grid" aria-label="Header">
-    <a href="../../.." title="Documentation" class="md-header__button md-logo" aria-label="Documentation" data-md-component="logo">
+    <a href="../../.." title="dubas s.c. Docs" class="md-header__button md-logo" aria-label="dubas s.c. Docs" data-md-component="logo">
       
   <img src="../../../images/logo.png" alt="logo">
 
@@ -109,7 +130,7 @@
       <div class="md-header__ellipsis">
         <div class="md-header__topic">
           <span class="md-ellipsis">
-            Documentation
+            dubas s.c. Docs
           </span>
         </div>
         <div class="md-header__topic" data-md-component="header-topic">
@@ -267,12 +288,12 @@
 
 <nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
   <label class="md-nav__title" for="__drawer">
-    <a href="../../.." title="Documentation" class="md-nav__button md-logo" aria-label="Documentation" data-md-component="logo">
+    <a href="../../.." title="dubas s.c. Docs" class="md-nav__button md-logo" aria-label="dubas s.c. Docs" data-md-component="logo">
       
   <img src="../../../images/logo.png" alt="logo">
 
     </a>
-    Documentation
+    dubas s.c. Docs
   </label>
   
     <div class="md-nav__source">
@@ -1033,21 +1054,6 @@
        Lifecycle events
     </span>
   </a>
-  
-    <nav class="md-nav" aria-label="Lifecycle events">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#good-practice" class="md-nav__link">
-    <span class="md-ellipsis">
-      Good practice
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
   
 </li>
       
@@ -3876,21 +3882,6 @@
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Lifecycle events">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#good-practice" class="md-nav__link">
-    <span class="md-ellipsis">
-      Good practice
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
 </li>
       
         <li class="md-nav__item">
@@ -3921,160 +3912,75 @@
 
 
 <div><h1 id="hooks-and-events">Hooks and events<a class="headerlink" href="#hooks-and-events" title="Permanent link">¶</a></h1>
-<p>Dubas Chat lets you react to conversation events with standard EspoCRM hooks. Put your hooks in <code>custom/Espo/Custom/Hooks/ChatConversation/</code> (or in your own module) so that extension updates never overwrite them.</p>
-<p>After adding or renaming a hook class, run <strong>Clear Cache</strong>: EspoCRM caches the list of hooks.</p>
+<p>Dubas Chat records every important moment of a conversation as a lifecycle event. You can react to these events with EspoCRM Workflows, BPM or your own EspoCRM hooks.</p>
 <h2 id="lifecycle-events"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 24 24"><path d="M4 2v6H2V2h2M2 22v-6h2v6H2m3-10c0 1.11-.89 2-2 2a2 2 0 1 1 2-2m19-6v12c0 1.11-.89 2-2 2H10a2 2 0 0 1-2-2v-4l-2-2 2-2V6a2 2 0 0 1 2-2h12c1.11 0 2 .89 2 2M10 6v12h12V6H10Z"></path></svg></span> Lifecycle events<a class="headerlink" href="#lifecycle-events" title="Permanent link">¶</a></h2>
-<p>Each lifecycle event saves the conversation (so EspoCRM Workflows and BPM can react to it) and calls the hook method <code>afterChatEvent</code>.</p>
-<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span>
-
-<span class="k">declare</span><span class="p">(</span><span class="nx">strict_types</span><span class="o">=</span><span class="mi">1</span><span class="p">);</span>
-
-<span class="k">namespace</span> <span class="nx">Espo\Custom\Hooks\ChatConversation</span><span class="p">;</span>
-
-<span class="k">use</span> <span class="nx">Espo\Core\Utils\Log</span><span class="p">;</span>
-<span class="k">use</span> <span class="nx">Espo\ORM\Entity</span><span class="p">;</span>
-
-<span class="k">class</span> <span class="nc">NotifyNewChat</span>
-<span class="p">{</span>
-    <span class="k">public</span> <span class="k">function</span> <span class="fm">__construct</span><span class="p">(</span>
-        <span class="k">private</span> <span class="nx">Log</span> <span class="nv">$log</span>
-    <span class="p">)</span> <span class="p">{}</span>
-
-    <span class="sd">/**</span>
-<span class="sd">     * @param array&lt;string, mixed&gt; $options</span>
-<span class="sd">     * @param array&lt;string, mixed&gt; $hookData</span>
-<span class="sd">     */</span>
-    <span class="k">public</span> <span class="k">function</span> <span class="nf">afterChatEvent</span><span class="p">(</span><span class="nx">Entity</span> <span class="nv">$entity</span><span class="p">,</span> <span class="k">array</span> <span class="nv">$options</span><span class="p">,</span> <span class="k">array</span> <span class="nv">$hookData</span><span class="p">)</span><span class="o">:</span> <span class="nx">void</span>
-    <span class="p">{</span>
-        <span class="k">if</span> <span class="p">(</span><span class="o">!</span><span class="nb">in_array</span><span class="p">(</span><span class="nv">$hookData</span><span class="p">[</span><span class="s1">'event'</span><span class="p">]</span> <span class="o">??</span> <span class="k">null</span><span class="p">,</span> <span class="p">[</span><span class="s1">'waiting'</span><span class="p">,</span> <span class="s1">'missed'</span><span class="p">],</span> <span class="k">true</span><span class="p">))</span> <span class="p">{</span>
-            <span class="k">return</span><span class="p">;</span>
-        <span class="p">}</span>
-
-        <span class="nv">$this</span><span class="o">-&gt;</span><span class="na">log</span><span class="o">-&gt;</span><span class="na">warning</span><span class="p">(</span><span class="s1">'Chat #'</span> <span class="o">.</span> <span class="nv">$entity</span><span class="o">-&gt;</span><span class="na">get</span><span class="p">(</span><span class="s1">'number'</span><span class="p">)</span> <span class="o">.</span> <span class="s1">' needs an agent'</span><span class="p">);</span>
-    <span class="p">}</span>
-<span class="p">}</span>
-</code></pre></div>
+<p>Each lifecycle event saves the conversation, so EspoCRM Workflows and BPM can react to it.</p>
 <table>
 <thead>
 <tr>
 <th>Event</th>
 <th>When</th>
-<th>Extra <code>$hookData</code></th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><code>started</code></td>
 <td>A visitor started a new conversation in the widget.</td>
-<td><code>status</code> (<code>Bot</code>, <code>Waiting</code> or <code>Offline</code>), <code>ignored</code>, <code>message</code></td>
 </tr>
 <tr>
 <td><code>waiting</code></td>
 <td>The conversation entered the agent queue (directly or from the assistant).</td>
-<td>–</td>
 </tr>
 <tr>
 <td><code>missed</code></td>
 <td>Nobody accepted it in time, or no agent was available at handoff.</td>
-<td>–</td>
 </tr>
 <tr>
 <td><code>assigned</code></td>
 <td>An agent was assigned.</td>
-<td>–</td>
 </tr>
 <tr>
 <td><code>joined</code></td>
 <td>The conversation became active: an agent took it or the customer joined with a code.</td>
-<td>–</td>
 </tr>
 <tr>
 <td><code>transferRequested</code>, <code>transferred</code></td>
 <td>Transfer between agents.</td>
-<td>–</td>
 </tr>
 <tr>
 <td><code>invited</code></td>
 <td>An agent created a conversation with a code.</td>
-<td>–</td>
 </tr>
 <tr>
 <td><code>verificationRequested</code>, <code>verified</code></td>
 <td>Identity verification.</td>
-<td>–</td>
 </tr>
 <tr>
 <td><code>formSubmitted</code></td>
 <td>The visitor submitted a chat form.</td>
-<td>–</td>
 </tr>
 <tr>
 <td><code>banned</code></td>
 <td>The visitor was ignored or blocked.</td>
-<td>–</td>
 </tr>
 <tr>
 <td><code>handedToBot</code></td>
 <td>An agent handed the conversation to the assistant.</td>
-<td><code>agentId</code></td>
 </tr>
 <tr>
 <td><code>resumedBot</code></td>
 <td>The visitor continued a missed chat with the assistant.</td>
-<td>–</td>
 </tr>
 <tr>
 <td><code>closed</code></td>
 <td>The conversation was closed.</td>
-<td>–</td>
 </tr>
 </tbody>
 </table>
-<p>The last event and its time are also stored on the conversation in the fields <code>lifecycleEvent</code> and <code>lifecycleEventAt</code>, which is useful for workflows and debugging.</p>
-<h3 id="good-practice">Good practice<a class="headerlink" href="#good-practice" title="Permanent link">¶</a></h3>
-<ul>
-<li><strong>Hooks must be fast and must not throw.</strong> Exceptions are caught and logged as <code>DubasChat event "&lt;event&gt;": …</code>, but slow code delays the request. Use short timeouts for HTTP calls.</li>
-<li><strong>Check types.</strong> <code>number</code> is an integer, not a string.</li>
-<li><strong>Treat visitor data as untrusted.</strong> The conversation name contains the name typed by the visitor. Escape or strip it before putting it into HTML, Markdown or chat cards (Teams, Slack).</li>
-<li><strong>Keep secrets in configuration.</strong> Store webhook URLs and tokens in <code>data/config.php</code> and hide them from the browser with <code>Resources/metadata/app/config.json</code> (<code>"level": "system"</code>), not in code.</li>
-<li><strong>Log at <code>warning</code> level or higher</strong> when debugging. EspoCRM ignores <code>info</code> and <code>debug</code> with the default log level.</li>
-</ul>
+<p>The last event and its time are stored on the conversation in the fields <code>lifecycleEvent</code> and <code>lifecycleEventAt</code>. Use them as conditions in workflows.</p>
 <h2 id="delivering-codes"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 24 24"><path d="m4 6.03 7.5 3.22-7.5-1V6.03m7.5 8.72L4 17.97v-2.22l7.5-1M2 3v7l15 2-15 2v7l21-9L2 3Z"></path></svg></span> Delivering codes<a class="headerlink" href="#delivering-codes" title="Permanent link">¶</a></h2>
-<p>Dubas Chat does not send e-mails or SMS on its own. When a code must be delivered, it calls a hook and your code decides how to send it:</p>
-<table>
-<thead>
-<tr>
-<th>Hook method</th>
-<th>When</th>
-<th><code>$hookData</code></th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>afterVerificationRequested</code></td>
-<td>An agent sent a verification code.</td>
-<td><code>code</code>, <code>expiresInMinutes</code>, <code>conversationId</code>, <code>conversationNumber</code>, <code>language</code>, <code>recordType</code>, <code>recordId</code>, <code>email</code>, <code>phone</code>, <code>visitorName</code>, <code>visitorEmail</code>, <code>agentId</code>, <code>agentName</code>, <code>trusted</code>, <code>result</code></td>
-</tr>
-<tr>
-<td><code>afterInviteCreated</code></td>
-<td>An agent created a conversation for a Contact or Lead.</td>
-<td><code>code</code>, <code>link</code>, <code>expiresAt</code>, <code>conversationId</code>, <code>conversationNumber</code>, <code>language</code>, <code>recordType</code>, <code>recordId</code>, <code>email</code>, <code>phone</code>, <code>customerEmail</code>, <code>customerName</code>, <code>message</code>, <code>agentId</code>, <code>agentName</code>, <code>result</code></td>
-</tr>
-</tbody>
-</table>
-<p>After a successful delivery, call <code>$hookData['result']-&gt;markDelivered($channel, $address, $toRecord)</code>. Call it <strong>only after the message was actually sent</strong>. <code>email</code> and <code>phone</code> are the CRM record's addresses; deliver codes only there, never to the address typed by the visitor.</p>
-<div class="highlight"><pre><span></span><code><span class="x">public function afterVerificationRequested(Entity $entity, array $options, array $hookData): void</span>
-<span class="x">{</span>
-<span class="x">    $email = $hookData['email'] ?? '';</span>
-
-<span class="x">    if (!is_string($email) || $email === '') {</span>
-<span class="x">        return;</span>
-<span class="x">    }</span>
-
-<span class="x">    $this-&gt;sendCodeEmail($email, (string) $hookData['code'], (int) $hookData['expiresInMinutes']);</span>
-<span class="x">    $hookData['result']-&gt;markDelivered('email', $email, true);</span>
-<span class="x">}</span>
-</code></pre></div>
+<p>Dubas Chat does not send e-mails or SMS on its own. Verification codes and conversation codes are delivered by a hook in your EspoCRM, so you decide which channel and provider to use. Codes are delivered only to the e-mail address or phone number stored on the CRM record, never to an address typed by the visitor.</p>
+<p>If you need code delivery by e-mail or SMS, <a href="https://dubas.pro/form/contact">contact us</a> and we will help you set it up.</p>
 <div class="admonition danger">
 <p class="admonition-title">Never log codes</p>
 <p>Do not write codes to logs, notes or external systems. Anyone who can read them can verify as the customer.</p>
@@ -4133,19 +4039,64 @@
 <script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
         </div>
         
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12Z"/></svg>
+  Back to top
+</button>
+        
       </main>
       
         <footer class="md-footer">
   
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../ai-assistant/" class="md-footer__link md-footer__link--prev" aria-label="Previous: AI Assistant (n8n)">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11h12Z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                AI Assistant (n8n)
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../security-and-privacy/" class="md-footer__link md-footer__link--next" aria-label="Next: Security and Privacy">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Security and Privacy
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11H4Z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
   <div class="md-footer-meta md-typeset">
     <div class="md-footer-meta__inner md-grid">
       <div class="md-copyright">
-  
-    <div class="md-copyright__highlight">
-      Copyright &copy; 2016 - <script>document.write(new Date().getFullYear())</script> dubas s.c. <br /> <a href="#__consent">Change cookie settings</a>
-    </div>
-  
-  
+  <div class="md-copyright__highlight">
+    Copyright &copy; 2016–2026 <a href="https://dubas.pro/">dubas s.c.</a> · <a href="https://devcrm.it/marketplace/">devcrm.it Marketplace</a>
+    <br>
+    <a href="#__consent">Change cookie settings</a>
+  </div>
 </div>
       
         <div class="md-social">
@@ -4186,8 +4137,6 @@
 
 
   
-    
-  
 
 
 
@@ -4197,6 +4146,32 @@
 <input class="md-toggle" type="checkbox" id="__settings" >
 <div class="md-consent__settings">
   <ul class="task-list">
+    
+      
+      
+        
+        
+      
+      <li class="task-list-item">
+        <label class="task-list-control">
+          <input type="checkbox" name="analytics" checked>
+          <span class="task-list-indicator"></span>
+          Matomo
+        </label>
+      </li>
+    
+      
+      
+        
+        
+      
+      <li class="task-list-item">
+        <label class="task-list-control">
+          <input type="checkbox" name="chat" checked>
+          <span class="task-list-indicator"></span>
+          Live chat
+        </label>
+      </li>
     
       
       
@@ -4239,7 +4214,7 @@
       </div>
       <script>var consent=__md_get("__consent");if(consent)for(var input of document.forms.consent.elements)input.name&&(input.checked=consent[input.name]||!1);else"file:"!==location.protocol&&setTimeout(function(){document.querySelector("[data-md-component=consent]").hidden=!1},250);var action,form=document.forms.consent;for(action of["submit","reset"])form.addEventListener(action,function(e){if(e.preventDefault(),"reset"===e.type)for(var n of document.forms.consent.elements)n.name&&(n.checked=!1);__md_set("__consent",Object.fromEntries(Array.from(new FormData(form).keys()).map(function(e){return[e,!0]}))),location.hash="",location.reload()})</script>
     
-    <script id="__config" type="application/json">{"base": "../../..", "features": ["navigation.tracking", "content.tabs.link", "search.suggest", "search.highlight", "search.share"], "search": "../../../assets/javascripts/workers/search.f886a092.min.js", "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}}</script>
+    <script id="__config" type="application/json">{"base": "../../..", "features": ["navigation.tracking", "navigation.footer", "navigation.top", "content.code.copy", "toc.follow", "content.tabs.link", "search.suggest", "search.highlight", "search.share"], "search": "../../../assets/javascripts/workers/search.f886a092.min.js", "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}}</script>
     
     
   
@@ -4248,7 +4223,18 @@
         <script src="../../../js/matomo.js"></script>
       
     
-  <script src="https://crm.dubas.pro/client/custom/modules/dubas-chat/widget/loader.js" data-key="6828a41aa56eba43d79dc56af58ee7bb" async></script>
+  <script>
+    (function () {
+      var consent = typeof __md_get === "function" ? __md_get("__consent") : null;
+      if (consent && consent.chat) {
+        var s = document.createElement("script");
+        s.src = "https://crm.dubas.pro/client/custom/modules/dubas-chat/widget/loader.js";
+        s.setAttribute("data-key", "6828a41aa56eba43d79dc56af58ee7bb");
+        s.async = true;
+        document.body.appendChild(s);
+      }
+    })();
+  </script>
 
   </body>
 </html>

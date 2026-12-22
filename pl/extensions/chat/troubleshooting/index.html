@@ -26,7 +26,7 @@
     
     
       
-        <title>Rozwiązywanie problemów – Dubas Chat - Documentation</title>
+        <title>Rozwiązywanie problemów – Dubas Chat - Dokumentacja dubas s.c.</title>
       
     
     
@@ -61,6 +61,27 @@
     
     
     
+  
+  
+  
+  <link rel="alternate" hreflang="en" href="https://docs.dubas.pro/extensions/chat/troubleshooting/">
+  
+  <link rel="alternate" hreflang="pl" href="https://docs.dubas.pro/pl/extensions/chat/troubleshooting/">
+  
+  <link rel="alternate" hreflang="de" href="https://docs.dubas.pro/de/extensions/chat/troubleshooting/">
+  
+  <link rel="alternate" hreflang="x-default" href="https://docs.dubas.pro/extensions/chat/troubleshooting/">
+  
+  
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Dokumentacja dubas s.c.">
+  <meta property="og:title" content="Rozwiązywanie problemów – Dubas Chat">
+  <meta property="og:url" content="https://docs.dubas.pro/pl/extensions/chat/troubleshooting/">
+  <meta property="og:image" content="https://docs.dubas.pro/images/og-card.png">
+  <meta property="og:description" content="Najczęstsze problemy z Dubas Chat i sposoby ich rozwiązania.">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "dateModified": "2026-12-19", "headline": "Rozwi\u0105zywanie problem\u00f3w \u2013 Dubas Chat", "inLanguage": "pl", "publisher": {"@id": "https://dubas.pro/#organization", "@type": "Organization", "name": "dubas s.c.", "url": "https://dubas.pro/"}, "url": "https://docs.dubas.pro/pl/extensions/chat/troubleshooting/"}</script>
+  
+
   </head>
   
   
@@ -96,7 +117,7 @@
 
 <header class="md-header md-header--shadow" data-md-component="header">
   <nav class="md-header__inner md-grid" aria-label="Nagłówek">
-    <a href="../../../" title="Documentation" class="md-header__button md-logo" aria-label="Documentation" data-md-component="logo">
+    <a href="../../../" title="Dokumentacja dubas s.c." class="md-header__button md-logo" aria-label="Dokumentacja dubas s.c." data-md-component="logo">
       
   <img src="../../../../images/logo.png" alt="logo">
 
@@ -109,7 +130,7 @@
       <div class="md-header__ellipsis">
         <div class="md-header__topic">
           <span class="md-ellipsis">
-            Documentation
+            Dokumentacja dubas s.c.
           </span>
         </div>
         <div class="md-header__topic" data-md-component="header-topic">
@@ -267,12 +288,12 @@
 
 <nav class="md-nav md-nav--primary" aria-label="Nawigacja" data-md-level="0">
   <label class="md-nav__title" for="__drawer">
-    <a href="../../../" title="Documentation" class="md-nav__button md-logo" aria-label="Documentation" data-md-component="logo">
+    <a href="../../../" title="Dokumentacja dubas s.c." class="md-nav__button md-logo" aria-label="Dokumentacja dubas s.c." data-md-component="logo">
       
   <img src="../../../../images/logo.png" alt="logo">
 
     </a>
-    Documentation
+    Dokumentacja dubas s.c.
   </label>
   
     <div class="md-nav__source">
@@ -4043,10 +4064,7 @@
 </ul>
 <h2 id="white-background-around-the-widget"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 24 24"><path d="M3 3h18v18H3V3m2 2v14h14V5H5Z"></path></svg></span> Białe tło wokół widżetu<a class="headerlink" href="#white-background-around-the-widget" title="Permanent link">¶</a></h2>
 <p>Przeglądarki rysują nieprzezroczyste tło za elementem iframe, gdy schemat kolorów strony i ramki się różni. Aktualne wersje ustawiają zgodny schemat, więc oznacza to, że strona nadal wczytuje stary <code>loader.js</code>:</p>
-<ol>
-<li>Sprawdź, co jest serwowane: <code>curl -s https://crm.example.com/client/custom/modules/dubas-chat/widget/loader.js | grep -o "color-scheme:[a-z]*"</code> powinno zwrócić <code>color-scheme:light</code>.</li>
-<li>Jeśli zwraca inną wartość, wyczyść <code>loader.js</code> w CDN lub dodaj <code>?v=&lt;number&gt;</code> do adresu URL skryptu ładującego w kodzie osadzenia.</li>
-</ol>
+<p>Wyczyść <code>loader.js</code> w CDN lub dodaj <code>?v=&lt;number&gt;</code> do adresu URL skryptu ładującego w kodzie osadzenia.</p>
 <h2 id="zmiany-nie-sa-widoczne-po-aktualizacji"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 24 24"><path d="M21 10.12h-6.78l2.74-2.82c-2.73-2.7-7.15-2.8-9.88-.1a6.887 6.887 0 0 0 0 9.8c2.73 2.7 7.15 2.7 9.88 0 1.36-1.35 2.04-2.92 2.04-4.9h2c0 1.98-.88 4.55-2.64 6.29-3.51 3.48-9.21 3.48-12.72 0-3.5-3.47-3.53-9.11-.02-12.58a8.987 8.987 0 0 1 12.65 0L21 3v7.12M12.5 8v4.25l3.5 2.08-.72 1.21L11 13V8h1.5Z"></path></svg></span> Zmiany nie są widoczne po aktualizacji<a class="headerlink" href="#zmiany-nie-sa-widoczne-po-aktualizacji" title="Permanent link">¶</a></h2>
 <ul>
 <li>Uruchom <strong>Przebuduj</strong> i <strong>Wyczyść pamięć podręczną</strong>, a następnie odśwież przeglądarkę z pominięciem pamięci podręcznej.</li>
@@ -4073,9 +4091,6 @@
 <h2 id="moj-hook-sie-nie-uruchamia"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 24 24"><path d="M13 9.86v1.32l2 2V9.86c2.14-.55 3.43-2.73 2.87-4.86A4 4 0 0 0 13 2.11 4.008 4.008 0 0 0 10.13 7c.37 1.4 1.46 2.5 2.87 2.86M14 4a2 2 0 0 1 2 2 2 2 0 0 1-2 2 2 2 0 0 1-2-2 2 2 0 0 1 2-2m4.73 18-3.87-3.87a5.015 5.015 0 0 1-6.03 3.69C6.6 21.28 5 19.29 5 17v-5l5 5H7a3 3 0 0 0 3 3 3 3 0 0 0 3-3v-.73l-11-11L3.28 4 13 13.72l2 2 5 5L18.73 22Z"></path></svg></span> Mój hook się nie uruchamia<a class="headerlink" href="#moj-hook-sie-nie-uruchamia" title="Permanent link">¶</a></h2>
 <ul>
 <li>Po dodaniu hooka uruchom <strong>Wyczyść pamięć podręczną</strong>; EspoCRM przechowuje listę hooków w pamięci podręcznej.</li>
-<li>Sprawdź, czy przestrzeń nazw i nazwa klasy odpowiadają ścieżce pliku oraz czy żadna inna klasa hooka dla <code>ChatConversation</code> nie ma tej samej krótkiej nazwy klasy.</li>
-<li>Poszukaj wpisów <code>DubasChat event</code> w <code>data/logs</code>. Wyjątki z hooków są tam przechwytywane i logowane.</li>
-<li>Pamiętaj, że przy domyślnym poziomie logowania komunikaty <code>info</code> nie są zapisywane.</li>
 <li>Sprawdź pola rozmowy <code>lifecycleEvent</code> i <code>lifecycleEventAt</code>, aby zobaczyć, które zdarzenie zostało zarejestrowane jako ostatnie.</li>
 </ul>
 <h2 id="content-security-policy-worker-src-none-w-konsoli-przegladarki"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 24 24"><path d="M12 2 1 21h22M12 6l7.53 13H4.47M11 10v4h2v-4m-2 6v2h2v-2"></path></svg></span> „Content Security Policy … worker-src 'none'” w konsoli przeglądarki<a class="headerlink" href="#content-security-policy-worker-src-none-w-konsoli-przegladarki" title="Permanent link">¶</a></h2>
@@ -4139,19 +4154,64 @@
 <script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
         </div>
         
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12Z"/></svg>
+  Powrót do góry
+</button>
+        
       </main>
       
         <footer class="md-footer">
   
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Stopka" >
+        
+          
+          <a href="../security-and-privacy/" class="md-footer__link md-footer__link--prev" aria-label="Poprzednia strona: Bezpieczeństwo i prywatność">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11h12Z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Poprzednia strona
+              </span>
+              <div class="md-ellipsis">
+                Bezpieczeństwo i prywatność
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../../dav/" class="md-footer__link md-footer__link--next" aria-label="Następna strona: Ogólne">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Następna strona
+              </span>
+              <div class="md-ellipsis">
+                Ogólne
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11H4Z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
   <div class="md-footer-meta md-typeset">
     <div class="md-footer-meta__inner md-grid">
       <div class="md-copyright">
-  
-    <div class="md-copyright__highlight">
-      Copyright &copy; 2016 - <script>document.write(new Date().getFullYear())</script> dubas s.c. <br /> <a href="#__consent">Change cookie settings</a>
-    </div>
-  
-  
+  <div class="md-copyright__highlight">
+    Copyright &copy; 2016–2026 <a href="https://dubas.pro/">dubas s.c.</a> · <a href="https://devcrm.it/marketplace/">devcrm.it Marketplace</a>
+    <br>
+    <a href="#__consent">Change cookie settings</a>
+  </div>
 </div>
       
         <div class="md-social">
@@ -4192,8 +4252,6 @@
 
 
   
-    
-  
 
 
 
@@ -4203,6 +4261,32 @@
 <input class="md-toggle" type="checkbox" id="__settings" >
 <div class="md-consent__settings">
   <ul class="task-list">
+    
+      
+      
+        
+        
+      
+      <li class="task-list-item">
+        <label class="task-list-control">
+          <input type="checkbox" name="analytics" checked>
+          <span class="task-list-indicator"></span>
+          Matomo
+        </label>
+      </li>
+    
+      
+      
+        
+        
+      
+      <li class="task-list-item">
+        <label class="task-list-control">
+          <input type="checkbox" name="chat" checked>
+          <span class="task-list-indicator"></span>
+          Live chat
+        </label>
+      </li>
     
       
       
@@ -4245,7 +4329,7 @@
       </div>
       <script>var consent=__md_get("__consent");if(consent)for(var input of document.forms.consent.elements)input.name&&(input.checked=consent[input.name]||!1);else"file:"!==location.protocol&&setTimeout(function(){document.querySelector("[data-md-component=consent]").hidden=!1},250);var action,form=document.forms.consent;for(action of["submit","reset"])form.addEventListener(action,function(e){if(e.preventDefault(),"reset"===e.type)for(var n of document.forms.consent.elements)n.name&&(n.checked=!1);__md_set("__consent",Object.fromEntries(Array.from(new FormData(form).keys()).map(function(e){return[e,!0]}))),location.hash="",location.reload()})</script>
     
-    <script id="__config" type="application/json">{"base": "../../../..", "features": ["navigation.tracking", "content.tabs.link", "search.suggest", "search.highlight", "search.share"], "search": "../../../../assets/javascripts/workers/search.f886a092.min.js", "translations": {"clipboard.copied": "Skopiowano do schowka", "clipboard.copy": "Kopiuj do schowka", "search.result.more.one": "1 wi\u0119cej na tej stronie", "search.result.more.other": "# wi\u0119cej na tej stronie", "search.result.none": "Brak wynik\u00f3w wyszukiwania", "search.result.one": "Wyniki wyszukiwania: 1", "search.result.other": "Wyniki wyszukiwania: #", "search.result.placeholder": "Zacznij pisa\u0107, aby szuka\u0107", "search.result.term.missing": "Brak", "select.version": "Wybierz wersj\u0119"}}</script>
+    <script id="__config" type="application/json">{"base": "../../../..", "features": ["navigation.tracking", "navigation.footer", "navigation.top", "content.code.copy", "toc.follow", "content.tabs.link", "search.suggest", "search.highlight", "search.share"], "search": "../../../../assets/javascripts/workers/search.f886a092.min.js", "translations": {"clipboard.copied": "Skopiowano do schowka", "clipboard.copy": "Kopiuj do schowka", "search.result.more.one": "1 wi\u0119cej na tej stronie", "search.result.more.other": "# wi\u0119cej na tej stronie", "search.result.none": "Brak wynik\u00f3w wyszukiwania", "search.result.one": "Wyniki wyszukiwania: 1", "search.result.other": "Wyniki wyszukiwania: #", "search.result.placeholder": "Zacznij pisa\u0107, aby szuka\u0107", "search.result.term.missing": "Brak", "select.version": "Wybierz wersj\u0119"}}</script>
     
     
   
@@ -4254,7 +4338,18 @@
         <script src="../../../../js/matomo.js"></script>
       
     
-  <script src="https://crm.dubas.pro/client/custom/modules/dubas-chat/widget/loader.js" data-key="6828a41aa56eba43d79dc56af58ee7bb" async></script>
+  <script>
+    (function () {
+      var consent = typeof __md_get === "function" ? __md_get("__consent") : null;
+      if (consent && consent.chat) {
+        var s = document.createElement("script");
+        s.src = "https://crm.dubas.pro/client/custom/modules/dubas-chat/widget/loader.js";
+        s.setAttribute("data-key", "6828a41aa56eba43d79dc56af58ee7bb");
+        s.async = true;
+        document.body.appendChild(s);
+      }
+    })();
+  </script>
 
   </body>
 </html>

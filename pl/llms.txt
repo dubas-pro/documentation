@@ -1,0 +1,153 @@
+# dubas s.c. – EspoCRM Extensions Documentation
+
+> Dokumentacja rozszerzeń EspoCRM tworzonych przez dubas s.c. (Warszawa): instalacja, konfiguracja i opis rozszerzeń płatnych i open source. Rozszerzenia można kupić na https://devcrm.it/pl/marketplace/.
+
+## Produkty
+
+Wszystkie publiczne rozszerzenia EspoCRM od dubas s.c. Ceny i warunki licencji są na stronie każdego produktu.
+
+- Booking (płatne, cena do wyceny): [dokumentacja](https://docs.dubas.pro/pl/extensions/booking/), [strona produktu](https://dubas.pro/product/booking-extension/)
+- Cal.com Integration (płatne, cena na stronie produktu): [dokumentacja](https://docs.dubas.pro/extensions/calcom/), [strona produktu](https://devcrm.it/pl/product/cal-com/)
+- Chat (płatne, cena do wyceny): [dokumentacja](https://docs.dubas.pro/pl/extensions/chat/), [strona produktu](https://devcrm.it/pl/product/chat/)
+- DAV Integration (płatne, cena na stronie produktu): [dokumentacja](https://docs.dubas.pro/extensions/dav/), [strona produktu](https://devcrm.it/pl/product/dav/)
+- GUS Integration (płatne, cena do wyceny): [dokumentacja](https://docs.dubas.pro/pl/extensions/gus/), [strona produktu](https://devcrm.it/pl/product/gus/)
+- KSeF Integration (płatne, cena do wyceny): [dokumentacja](https://docs.dubas.pro/pl/extensions/ksef/), [strona produktu](https://devcrm.it/pl/product/ksef/)
+- PayPal Integration (płatne, cena na stronie produktu): [dokumentacja](https://docs.dubas.pro/pl/extensions/paypal/), [strona produktu](https://devcrm.it/pl/product/paypal/)
+- QuickBooks Online Integration (płatne, cena do wyceny): [dokumentacja](https://docs.dubas.pro/pl/extensions/quickbooks/), [strona produktu](https://devcrm.it/pl/product/quickbooks/)
+- Send (płatne, cena na stronie produktu): [dokumentacja](https://docs.dubas.pro/pl/extensions/send/), [strona produktu](https://devcrm.it/pl/product/send/)
+- Stripe Integration (płatne, cena na stronie produktu): [dokumentacja](https://docs.dubas.pro/extensions/stripe/), [strona produktu](https://devcrm.it/pl/product/stripe/)
+- Tawk.to Integration (płatne, cena na stronie produktu): [dokumentacja](https://docs.dubas.pro/extensions/tawk/), [strona produktu](https://devcrm.it/pl/product/tawk/)
+- Time Tracker (płatne, cena na stronie produktu): [dokumentacja](https://docs.dubas.pro/pl/extensions/time-tracker/), [strona produktu](https://devcrm.it/pl/product/time-tracker/)
+- VIES Integration (płatne, cena na stronie produktu): [dokumentacja](https://docs.dubas.pro/pl/extensions/vies/), [strona produktu](https://devcrm.it/pl/product/vies/)
+- WooCommerce Integration (płatne, cena na stronie produktu): [dokumentacja](https://docs.dubas.pro/extensions/woocommerce/), [strona produktu](https://devcrm.it/pl/product/woocommerce/)
+- Address Field (darmowe, open source): [dokumentacja](https://docs.dubas.pro/extensions/address/), [strona produktu](https://devcrm.it/pl/product/address/)
+- Custom Formulas (darmowe, open source): [dokumentacja](https://docs.dubas.pro/extensions/custom-formulas/), [strona produktu](https://devcrm.it/pl/product/custom-formulas/)
+- Dark Theme (darmowe, open source): [dokumentacja](https://docs.dubas.pro/extensions/themes/dark/), [strona produktu](https://devcrm.it/pl/product/dark-theme/)
+- Google Fonts (darmowe, open source): [dokumentacja](https://docs.dubas.pro/extensions/google-fonts/), [strona produktu](https://devcrm.it/pl/product/google-fonts/)
+- Light Theme (darmowe, open source): [dokumentacja](https://docs.dubas.pro/extensions/themes/light/), [strona produktu](https://devcrm.it/pl/product/light-theme/)
+- Shipping Manager (darmowe, open source): [dokumentacja](https://docs.dubas.pro/extensions/shipping-manager/), [strona produktu](https://devcrm.it/pl/product/shipping-manager/)
+- Short URL (darmowe, open source): [dokumentacja](https://docs.dubas.pro/extensions/short-url/), [strona produktu](https://devcrm.it/pl/product/short-url/)
+- Template Helper (darmowe, open source): [dokumentacja](https://docs.dubas.pro/pl/extensions/template-helper/), [strona produktu](https://devcrm.it/pl/product/template-helper/)
+- UUID Field (darmowe, open source): [dokumentacja](https://docs.dubas.pro/extensions/uuid/), [strona produktu](https://devcrm.it/pl/product/uuid-field/)
+
+## General
+
+- [Kontakt](https://docs.dubas.pro/pl/contact/): Kontakt z dubas s.c., twórcami rozszerzeń EspoCRM: napisz e-mail lub umów spotkanie online, a w ciągu kilku dni roboczych przygotujemy wycenę usług.
+- [Jak kupić nasze rozszerzenia?](https://docs.dubas.pro/pl/extensions/how-to-buy/): Jak kupić rozszerzenia EspoCRM od dubas s.c.: wybierz rozszerzenia w marketplace devcrm.it, dodaj je do koszyka, wybierz metodę płatności i opłać zamówienie.
+- [Jak zainstalować rozszerzenie w EspoCRM](https://docs.dubas.pro/pl/extensions/how-to-install/): Jak zainstalować rozszerzenie w EspoCRM krok po kroku: wgraj pakiet w Administracja > Rozszerzenia, potwierdź instalację i poczekaj na powiadomienie.
+- [Dubas Template Helper dla EspoCRM](https://docs.dubas.pro/pl/extensions/template-helper/)
+- [Dokumentacja](https://docs.dubas.pro/pl/)
+- [Licencja](https://docs.dubas.pro/pl/license/): Licencje rozszerzeń EspoCRM od dubas s.c.: większość rozszerzeń open source korzysta z GNU GPL v3, ale każdy produkt może mieć własną licencję.
+- [Wiele kont](https://docs.dubas.pro/pl/mobile/accounts/)
+- [Automatyzacja (Tasker / MacroDroid)](https://docs.dubas.pro/pl/mobile/automation/)
+- [Kopia zapasowa](https://docs.dubas.pro/pl/mobile/backup/)
+- [Kalendarz](https://docs.dubas.pro/pl/mobile/calendar/)
+- [Pulpit](https://docs.dubas.pro/pl/mobile/dashboard/)
+- [E-mail](https://docs.dubas.pro/pl/mobile/email/)
+- [Pliki i dokumenty](https://docs.dubas.pro/pl/mobile/files/)
+- [Pierwsze kroki](https://docs.dubas.pro/pl/mobile/getting-started/)
+- [EspoCRM dla Androida](https://docs.dubas.pro/pl/mobile/)
+- [Języki](https://docs.dubas.pro/pl/mobile/languages/)
+- [Notatki lokalne](https://docs.dubas.pro/pl/mobile/notes/)
+- [Powiadomienia](https://docs.dubas.pro/pl/mobile/notifications/)
+- [Praca offline](https://docs.dubas.pro/pl/mobile/offline/)
+- [Zlecenia i faktury](https://docs.dubas.pro/pl/mobile/orders-invoices/)
+- [Rekordy](https://docs.dubas.pro/pl/mobile/records/)
+- [Zrzuty ekranu](https://docs.dubas.pro/pl/mobile/screenshots/)
+- [Wyszukiwanie i skanowanie](https://docs.dubas.pro/pl/mobile/search/)
+- [Bezpieczeństwo i prywatność](https://docs.dubas.pro/pl/mobile/security/)
+- [Ustawienia](https://docs.dubas.pro/pl/mobile/settings/)
+- [Czas pracy](https://docs.dubas.pro/pl/mobile/time-tracking/)
+- [System wersjonowania rozszerzeń Dubas](https://docs.dubas.pro/pl/versioning/)
+
+## Booking
+
+- [Automatyzacja](https://docs.dubas.pro/pl/extensions/booking/automation/): Reaguj na rezerwacje za pomocą Workflows, BPM i webhooków oraz wyszukuj najbliższy wolny termin funkcją formuły.
+- [Formularze rezerwacji](https://docs.dubas.pro/pl/extensions/booking/booking-forms/): Określ, jak prezentowane są typy rezerwacji – teksty, pola, wygląd, zgody i osadzanie.
+- [Typy rezerwacji](https://docs.dubas.pro/pl/extensions/booking/booking-types/): Określ, co można zarezerwować – czas trwania, dostępność, zatwierdzanie, przydzielanie i sposoby kontaktu.
+- [Źródła kalendarzy](https://docs.dubas.pro/pl/extensions/booking/calendar-sources/): Podłącz kalendarze Google, Outlook i iCloud, aby zajęte w nich godziny blokowały terminy rezerwacji.
+- [Rezerwacje w CRM](https://docs.dubas.pro/pl/extensions/booking/crm/): Zatwierdzaj, odrzucaj i edytuj rezerwacje w EspoCRM, obsługuj prośby o kontakt zwrotny i skonfiguruj role.
+- [E-maile i samoobsługa klienta](https://docs.dubas.pro/pl/extensions/booking/emails/): Wysyłaj potwierdzenia rezerwacji z przyciskami przełożenia i odwołania oraz zaproszeniami kalendarzowymi i pozwól klientom zarządzać rezerwacjami.
+- [Dubas Booking dla EspoCRM](https://docs.dubas.pro/pl/extensions/booking/): Publiczne strony rezerwacji dla EspoCRM – klient wybiera termin z rzeczywistej dostępności Twojego zespołu, a w CRM powstaje połączenie lub spotkanie.
+- [Instalacja i szybki start](https://docs.dubas.pro/pl/extensions/booking/installation/): Zainstaluj Dubas Booking i utwórz pierwszą stronę rezerwacji w około dziesięć minut.
+- [Ustawienia](https://docs.dubas.pro/pl/extensions/booking/settings/): Globalne ustawienia Dubas Booking w data/config.php, limity żądań i tłumaczenia.
+- [Bezpieczeństwo i rozwiązywanie problemów](https://docs.dubas.pro/pl/extensions/booking/troubleshooting/): Zalecana konfiguracja bezpieczeństwa i rozwiązania typowych problemów z Dubas Booking.
+- [Strona WWW i linki](https://docs.dubas.pro/pl/extensions/booking/website-and-links/): Osadź stronę rezerwacji na swojej stronie, uzupełniaj ją parametrami linku, używaj własnej domeny i zachowaj działanie linków Cal.com.
+
+## Chat
+
+- [Asystent AI (n8n)](https://docs.dubas.pro/pl/extensions/chat/ai-assistant/): Podłączenie asystenta AI działającego w n8n – tryby, zdarzenia, podpisane żądania, odpowiedzi i zalecenia bezpieczeństwa.
+- [Konfiguracja](https://docs.dubas.pro/pl/extensions/chat/configuration/): Klucze konfiguracyjne serwera, zaufane serwery proxy i ustawienia wydajności aktualizacji w czasie rzeczywistym w Dubas Chat.
+- [Chat Console](https://docs.dubas.pro/pl/extensions/chat/console/): Obsługa rozmów w Chat Console – statusy, przekazywanie, weryfikacja tożsamości, gotowe odpowiedzi, blokady i powiadomienia.
+- [Osadzanie widżetu](https://docs.dubas.pro/pl/extensions/chat/embedding/): Osadzanie widżetu Dubas Chat na stronie internetowej, atrybuty kodu osadzenia i zweryfikowani zalogowani użytkownicy.
+- [Formularze](https://docs.dubas.pro/pl/extensions/chat/forms/): Formularze przed rozmową oraz formularze czatu wysyłane przez agentów lub asystenta AI w trakcie rozmowy.
+- [Hooki i zdarzenia](https://docs.dubas.pro/pl/extensions/chat/hooks-and-events/): Zdarzenia cyklu życia rozmowy w Dubas Chat dla Workflows i BPM w EspoCRM oraz sposób dostarczania kodów weryfikacyjnych i kodów rozmów.
+- [Dubas Chat dla EspoCRM](https://docs.dubas.pro/pl/extensions/chat/): Dubas Chat to czat na żywo dla EspoCRM we własnej infrastrukturze: widżet na stronę, konsola agenta, czat zespołowy, obsługa portalu i opcjonalny asystent AI.
+- [Instalacja](https://docs.dubas.pro/pl/extensions/chat/installation/): Instalacja, aktualizacja i odinstalowanie Dubas Chat oraz nadawanie dostępu agentom.
+- [Baza wiedzy](https://docs.dubas.pro/pl/extensions/chat/knowledge-base/): Wyszukiwanie i udostępnianie artykułów z Bazy wiedzy EspoCRM w widżecie czatu i w konsoli.
+- [Wiadomości offline i zgłoszenia](https://docs.dubas.pro/pl/extensions/chat/offline-and-tickets/): Tryb offline, tworzenie zgłoszeń z wiadomości offline i nieodebrane rozmowy.
+- [Bezpieczeństwo i prywatność](https://docs.dubas.pro/pl/extensions/chat/security-and-privacy/): Jak Dubas Chat chroni Twój CRM, za co odpowiadasz Ty oraz ustawienia związane z RODO.
+- [Czat zespołowy i wiadomości w portalu](https://docs.dubas.pro/pl/extensions/chat/team-chat/): Wewnętrzny czat zespołowy dla pracowników oraz wiadomości i wsparcie na żywo dla użytkowników portalu EspoCRM.
+- [Rozwiązywanie problemów](https://docs.dubas.pro/pl/extensions/chat/troubleshooting/): Najczęstsze problemy z Dubas Chat i sposoby ich rozwiązania.
+- [Widżety](https://docs.dubas.pro/pl/extensions/chat/widgets/): Tworzenie i konfiguracja widżetów czatu – przydzielanie rozmów, godziny pracy, wygląd, teksty, języki i funkcje.
+
+## Gus
+
+- [Integracja Dubas GUS dla EspoCRM](https://docs.dubas.pro/pl/extensions/gus/): Integracja Dubas GUS dla EspoCRM: szybko twórz rekordy klientów na podstawie numeru NIP, KRS lub REGON, z danymi firm pobieranymi bezpośrednio z rejestru GUS.
+
+## Ksef
+
+- [:material-download-box: Zarządzanie kontami w KSeF](https://docs.dubas.pro/pl/extensions/ksef/accounts/)
+- [:material-tools: Autoryzacja](https://docs.dubas.pro/pl/extensions/ksef/authorization/)
+- [:material-download-box: Zarządzanie rachunkami bankowymi w KSeF](https://docs.dubas.pro/pl/extensions/ksef/bank-accounts/)
+- [:material-tools: Dodatkowe parametry w pliku Config](https://docs.dubas.pro/pl/extensions/ksef/config-params/)
+- [Faktury korygujące w KSeF](https://docs.dubas.pro/pl/extensions/ksef/credit-notes/)
+- [Generowanie pakietu z dokumentami finansowymi](https://docs.dubas.pro/pl/extensions/ksef/download-documents/)
+- [Wydatki (archiwum)](https://docs.dubas.pro/pl/extensions/ksef/expenses/)
+- [:material-chart-box: Dashlety finansowe](https://docs.dubas.pro/pl/extensions/ksef/finance-dashlets/)
+- [Integracja Dubas KSeF](https://docs.dubas.pro/pl/extensions/ksef/): Integracja Dubas KSeF dla EspoCRM: pobieranie faktur zakupowych z KSeF, wysyłka faktur i korekt z Sales Pack, certyfikaty KSeF i tryb Offline24.
+- [Zarządzanie Fakturami](https://docs.dubas.pro/pl/extensions/ksef/invoices/)
+- [Migracja z Wydatków (3.0.0)](https://docs.dubas.pro/pl/extensions/ksef/migration-3/)
+- [:material-wifi-off: Tryb offline](https://docs.dubas.pro/pl/extensions/ksef/offline/)
+- [:material-tools: Profile KSeF](https://docs.dubas.pro/pl/extensions/ksef/profiles/)
+- [Dokumenty zakupowe](https://docs.dubas.pro/pl/extensions/ksef/purchases/)
+
+## Paypal
+
+- [Integracja PayPal firmy Dubas dla EspoCRM](https://docs.dubas.pro/pl/extensions/paypal/): Integracja Dubas PayPal dla EspoCRM: produkty, plany, subskrypcje, faktury i płatności PayPal w CRM, z webhookami oraz trybem sandbox lub produkcyjnym.
+
+## Quickbooks
+
+- [Połączenie z QuickBooks](https://docs.dubas.pro/pl/extensions/quickbooks/authorization/): Jak utworzyć klucze API QuickBooks i autoryzować dostęp EspoCRM do firmy w QuickBooks Online.
+- [Konfiguracja](https://docs.dubas.pro/pl/extensions/quickbooks/configuration/): Ustawienia synchronizacji, zadanie zaplanowane i uprawnienia integracji QuickBooks.
+- [Klienci](https://docs.dubas.pro/pl/extensions/quickbooks/customers/): Synchronizacja kont EspoCRM z klientami QuickBooks.
+- [Funkcjonalności](https://docs.dubas.pro/pl/extensions/quickbooks/features/): Pełna lista funkcjonalności integracji Dubas QuickBooks dla EspoCRM.
+- [Integracja Dubas QuickBooks dla EspoCRM](https://docs.dubas.pro/pl/extensions/quickbooks/): Synchronizacja faktur, zamówień zakupu, klientów, płatności, projektów i pracowników między EspoCRM a QuickBooks Online.
+- [Faktury](https://docs.dubas.pro/pl/extensions/quickbooks/invoices/): Synchronizacja faktur między EspoCRM Sales Pack a QuickBooks Online.
+- [Płatności](https://docs.dubas.pro/pl/extensions/quickbooks/payments/): Import płatności z QuickBooks do EspoCRM.
+- [Projekty QuickBooks](https://docs.dubas.pro/pl/extensions/quickbooks/projects/): Śledzenie projektów QuickBooks wraz z ich fakturami i płatnościami w EspoCRM.
+- [Zamówienia zakupu](https://docs.dubas.pro/pl/extensions/quickbooks/purchase-orders/): Synchronizacja zamówień zakupu między EspoCRM Sales Pack a QuickBooks Online.
+- [Rozwiązywanie problemów](https://docs.dubas.pro/pl/extensions/quickbooks/troubleshooting/): Najczęstsze problemy z integracją QuickBooks i sposoby ich rozwiązania.
+- [Pracownicy i dostawcy](https://docs.dubas.pro/pl/extensions/quickbooks/users/): Powiązanie użytkowników EspoCRM z pracownikami i dostawcami w QuickBooks.
+- [Webhooki](https://docs.dubas.pro/pl/extensions/quickbooks/webhooks/): Odbieranie zmian z QuickBooks Online w EspoCRM w czasie rzeczywistym.
+
+## Send
+
+- [Rozszerzenie Dubas Send dla EspoCRM](https://docs.dubas.pro/pl/extensions/send/): Dubas Send dla EspoCRM: udostępniaj klientom pliki i notatki przez bezpieczne publiczne linki z datą wygaśnięcia, limitem pobrań i kontrolą dostępu.
+- [Zarządzanie modułem Send](https://docs.dubas.pro/pl/extensions/send/send/): Opis pól, konfiguracji opcji dostępu oraz cyklu życia rekordu Send w EspoCRM.
+- [Ustawienia Rozszerzenia (Send Settings)](https://docs.dubas.pro/pl/extensions/send/settings/): Konfiguracja globalna rozszerzenia Dubas Send w panelu administracyjnym EspoCRM.
+- [Publiczna Strona Udostępniania](https://docs.dubas.pro/pl/extensions/send/sharing/): Zachowanie strony udostępniania plików, logika przekierowań oraz obsługa wymogów logowania.
+- [Integracja z Szablonami E-mail (`TemplateHelper`)](https://docs.dubas.pro/pl/extensions/send/template-helper/): Wykorzystanie pomocnika szablonów {{dubasSend}} do automatycznego udostępniania załączników w wiadomościach e-mail.
+
+## Time Tracker
+
+- [Dashlety](https://docs.dubas.pro/pl/extensions/time-tracker/dashlets/)
+- [Dubas Time Tracker](https://docs.dubas.pro/pl/extensions/time-tracker/): Dubas Time Tracker dla EspoCRM: włączaj i zatrzymuj pomiar czasu w Sprawach, Zadaniach i Szansach, przeglądaj zapisy czasu i sumy czasu dla każdego rekordu.
+- [Ustawienia Time Tracker](https://docs.dubas.pro/pl/extensions/time-tracker/settings/)
+- [Time Entries](https://docs.dubas.pro/pl/extensions/time-tracker/time-entries/)
+- [Time Sessions](https://docs.dubas.pro/pl/extensions/time-tracker/time-sessions/)
+- [Rejestry czasu](https://docs.dubas.pro/pl/extensions/time-tracker/time-trackers/)
+
+## Vies
+
+- [Integracja VAT/VIES firmy Dubas dla EspoCRM](https://docs.dubas.pro/pl/extensions/vies/)

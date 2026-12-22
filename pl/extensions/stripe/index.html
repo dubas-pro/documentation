@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Check out how to use the plugins for EspoCRM. Documentation contains detailed description of plugins prepared by dubas s.c. for EspoCRM.">
+        <meta name="description" content="Dubas Stripe Integration for EspoCRM: let customers pay Sales Pack invoices by card or digital wallet through Stripe, and track transactions and payouts.">
       
       
         <meta name="author" content="dubas s.c.">
@@ -26,7 +26,7 @@
     
     
       
-        <title>Dubas Stripe Integration for EspoCRM - Documentation</title>
+        <title>Dubas Stripe Integration for EspoCRM - Dokumentacja dubas s.c.</title>
       
     
     
@@ -61,6 +61,20 @@
     
     
     
+  
+  
+  <meta name="robots" content="noindex, follow">
+  
+  
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Dokumentacja dubas s.c.">
+  <meta property="og:title" content="Dubas Stripe Integration for EspoCRM">
+  <meta property="og:url" content="https://docs.dubas.pro/pl/extensions/stripe/">
+  <meta property="og:image" content="https://docs.dubas.pro/images/og-card.png">
+  <meta property="og:description" content="Dubas Stripe Integration for EspoCRM: let customers pay Sales Pack invoices by card or digital wallet through Stripe, and track transactions and payouts.">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "dateModified": "2023-12-29", "headline": "Dubas Stripe Integration for EspoCRM", "inLanguage": "pl", "publisher": {"@id": "https://dubas.pro/#organization", "@type": "Organization", "name": "dubas s.c.", "url": "https://dubas.pro/"}, "url": "https://docs.dubas.pro/pl/extensions/stripe/"}</script>
+  
+
   </head>
   
   
@@ -96,7 +110,7 @@
 
 <header class="md-header md-header--shadow" data-md-component="header">
   <nav class="md-header__inner md-grid" aria-label="Nagłówek">
-    <a href="../../" title="Documentation" class="md-header__button md-logo" aria-label="Documentation" data-md-component="logo">
+    <a href="../../" title="Dokumentacja dubas s.c." class="md-header__button md-logo" aria-label="Dokumentacja dubas s.c." data-md-component="logo">
       
   <img src="../../../images/logo.png" alt="logo">
 
@@ -109,7 +123,7 @@
       <div class="md-header__ellipsis">
         <div class="md-header__topic">
           <span class="md-ellipsis">
-            Documentation
+            Dokumentacja dubas s.c.
           </span>
         </div>
         <div class="md-header__topic" data-md-component="header-topic">
@@ -267,12 +281,12 @@
 
 <nav class="md-nav md-nav--primary" aria-label="Nawigacja" data-md-level="0">
   <label class="md-nav__title" for="__drawer">
-    <a href="../../" title="Documentation" class="md-nav__button md-logo" aria-label="Documentation" data-md-component="logo">
+    <a href="../../" title="Dokumentacja dubas s.c." class="md-nav__button md-logo" aria-label="Dokumentacja dubas s.c." data-md-component="logo">
       
   <img src="../../../images/logo.png" alt="logo">
 
     </a>
-    Documentation
+    Dokumentacja dubas s.c.
   </label>
   
     <div class="md-nav__source">
@@ -3927,12 +3941,12 @@
 
 
 <div><h1 id="dubas-stripe-integration-for-espocrm">Dubas Stripe Integration for EspoCRM<a class="headerlink" href="#dubas-stripe-integration-for-espocrm" title="Permanent link">¶</a></h1>
+<div class="admonition tip">
+<p class="admonition-title">Buy, pricing and demo</p>
+<p><a href="https://devcrm.it/product/stripe/?ref=docs">Stripe Integration on devcrm.it</a> · Requires EspoCRM 7.0.0+</p>
+</div>
 <p><img alt="Stripe" src="../../../images/stripe.png"></p>
 <p>Stripe is a reputable payment processing platform known for its security and flexibility. With our integration, you can easily incorporate Stripe's payment processing capabilities into your own systems or applications. Our experienced team is dedicated to providing seamless and efficient integration services that meet your unique business needs.</p>
-<div class="admonition tip">
-<p class="admonition-title">Order Now</p>
-<p>You can purchase this extension in our <a href="https://devcrm.it/stripe">marketplace</a>.</p>
-</div>
 <h2 id="demo-instance"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 24 24"><path d="M17 22v-2h3v-3h2v3.5c0 .39-.16.74-.46 1.04-.3.3-.65.46-1.04.46H17M7 22H3.5c-.39 0-.74-.16-1.04-.46-.3-.3-.46-.65-.46-1.04V17h2v3h3v2M17 2h3.5c.39 0 .74.16 1.04.46.3.3.46.65.46 1.04V7h-2V4h-3V2M7 2v2H4v3H2V3.5c0-.39.16-.74.46-1.04.3-.3.65-.46 1.04-.46H7m6 15.25 4-2.3v-4.59l-4 2.3v4.59m-1-6.33 4-2.29-4-2.35-4 2.35 4 2.29m-5 4.03 4 2.3v-4.59l-4-2.3v4.59m11.23-7.36c.5.32.77.75.77 1.32v6.32c0 .57-.27 1-.77 1.32l-5.48 3.18c-.5.32-1 .32-1.5 0l-5.48-3.18c-.5-.32-.77-.75-.77-1.32V8.91c0-.57.27-1 .77-1.32l5.48-3.18c.25-.13.5-.19.75-.19s.5.06.75.19l5.48 3.18Z"></path></svg></span> Demo instance<a class="headerlink" href="#demo-instance" title="Permanent link">¶</a></h2>
 <p>You can check few features of this extension on our public demo. Go to <a href="https://demo.devcrm.it">demo.devcrm.it</a> and login:</p>
 <p>Username: <strong>stripe</strong>
@@ -3965,7 +3979,11 @@ Password: <strong>dubas</strong></p>
 <li>Create new webhook. Add name, choose events which you want to use (currently supported are <code>checkout.session.async_payment_failed</code>, <code>checkout.session.completed</code>, <code>checkout.session.async_payment_succeeded</code>, <code>payout.canceled</code>, <code>payout.created</code>, <code>payout.failed</code>, <code>payout.paid</code>), choose status <strong>Register</strong>, and field URL leave empty.</li>
 <li>Save webhook.</li>
 </ol>
-<p>Now you can start using Stripe in your EspoCRM. You can add Stripe entities to your menu.</p></div>
+<p>Now you can start using Stripe in your EspoCRM. You can add Stripe entities to your menu.</p>
+<div class="admonition tip">
+<p class="admonition-title">Buy, pricing and demo</p>
+<p><a href="https://devcrm.it/product/stripe/?ref=docs">Stripe Integration on devcrm.it</a> · Requires EspoCRM 7.0.0+</p>
+</div></div>
 
 
 
@@ -4020,19 +4038,64 @@ Password: <strong>dubas</strong></p>
 <script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
         </div>
         
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12Z"/></svg>
+  Powrót do góry
+</button>
+        
       </main>
       
         <footer class="md-footer">
   
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Stopka" >
+        
+          
+          <a href="../send/settings/" class="md-footer__link md-footer__link--prev" aria-label="Poprzednia strona: Ustawienia">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11h12Z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Poprzednia strona
+              </span>
+              <div class="md-ellipsis">
+                Ustawienia
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="transactions/" class="md-footer__link md-footer__link--next" aria-label="Następna strona: Transactions">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Następna strona
+              </span>
+              <div class="md-ellipsis">
+                Transactions
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11H4Z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
   <div class="md-footer-meta md-typeset">
     <div class="md-footer-meta__inner md-grid">
       <div class="md-copyright">
-  
-    <div class="md-copyright__highlight">
-      Copyright &copy; 2016 - <script>document.write(new Date().getFullYear())</script> dubas s.c. <br /> <a href="#__consent">Change cookie settings</a>
-    </div>
-  
-  
+  <div class="md-copyright__highlight">
+    Copyright &copy; 2016–2026 <a href="https://dubas.pro/">dubas s.c.</a> · <a href="https://devcrm.it/marketplace/">devcrm.it Marketplace</a>
+    <br>
+    <a href="#__consent">Change cookie settings</a>
+  </div>
 </div>
       
         <div class="md-social">
@@ -4073,8 +4136,6 @@ Password: <strong>dubas</strong></p>
 
 
   
-    
-  
 
 
 
@@ -4084,6 +4145,32 @@ Password: <strong>dubas</strong></p>
 <input class="md-toggle" type="checkbox" id="__settings" >
 <div class="md-consent__settings">
   <ul class="task-list">
+    
+      
+      
+        
+        
+      
+      <li class="task-list-item">
+        <label class="task-list-control">
+          <input type="checkbox" name="analytics" checked>
+          <span class="task-list-indicator"></span>
+          Matomo
+        </label>
+      </li>
+    
+      
+      
+        
+        
+      
+      <li class="task-list-item">
+        <label class="task-list-control">
+          <input type="checkbox" name="chat" checked>
+          <span class="task-list-indicator"></span>
+          Live chat
+        </label>
+      </li>
     
       
       
@@ -4126,7 +4213,7 @@ Password: <strong>dubas</strong></p>
       </div>
       <script>var consent=__md_get("__consent");if(consent)for(var input of document.forms.consent.elements)input.name&&(input.checked=consent[input.name]||!1);else"file:"!==location.protocol&&setTimeout(function(){document.querySelector("[data-md-component=consent]").hidden=!1},250);var action,form=document.forms.consent;for(action of["submit","reset"])form.addEventListener(action,function(e){if(e.preventDefault(),"reset"===e.type)for(var n of document.forms.consent.elements)n.name&&(n.checked=!1);__md_set("__consent",Object.fromEntries(Array.from(new FormData(form).keys()).map(function(e){return[e,!0]}))),location.hash="",location.reload()})</script>
     
-    <script id="__config" type="application/json">{"base": "../../..", "features": ["navigation.tracking", "content.tabs.link", "search.suggest", "search.highlight", "search.share"], "search": "../../../assets/javascripts/workers/search.f886a092.min.js", "translations": {"clipboard.copied": "Skopiowano do schowka", "clipboard.copy": "Kopiuj do schowka", "search.result.more.one": "1 wi\u0119cej na tej stronie", "search.result.more.other": "# wi\u0119cej na tej stronie", "search.result.none": "Brak wynik\u00f3w wyszukiwania", "search.result.one": "Wyniki wyszukiwania: 1", "search.result.other": "Wyniki wyszukiwania: #", "search.result.placeholder": "Zacznij pisa\u0107, aby szuka\u0107", "search.result.term.missing": "Brak", "select.version": "Wybierz wersj\u0119"}}</script>
+    <script id="__config" type="application/json">{"base": "../../..", "features": ["navigation.tracking", "navigation.footer", "navigation.top", "content.code.copy", "toc.follow", "content.tabs.link", "search.suggest", "search.highlight", "search.share"], "search": "../../../assets/javascripts/workers/search.f886a092.min.js", "translations": {"clipboard.copied": "Skopiowano do schowka", "clipboard.copy": "Kopiuj do schowka", "search.result.more.one": "1 wi\u0119cej na tej stronie", "search.result.more.other": "# wi\u0119cej na tej stronie", "search.result.none": "Brak wynik\u00f3w wyszukiwania", "search.result.one": "Wyniki wyszukiwania: 1", "search.result.other": "Wyniki wyszukiwania: #", "search.result.placeholder": "Zacznij pisa\u0107, aby szuka\u0107", "search.result.term.missing": "Brak", "select.version": "Wybierz wersj\u0119"}}</script>
     
     
   
@@ -4135,7 +4222,18 @@ Password: <strong>dubas</strong></p>
         <script src="../../../js/matomo.js"></script>
       
     
-  <script src="https://crm.dubas.pro/client/custom/modules/dubas-chat/widget/loader.js" data-key="6828a41aa56eba43d79dc56af58ee7bb" async></script>
+  <script>
+    (function () {
+      var consent = typeof __md_get === "function" ? __md_get("__consent") : null;
+      if (consent && consent.chat) {
+        var s = document.createElement("script");
+        s.src = "https://crm.dubas.pro/client/custom/modules/dubas-chat/widget/loader.js";
+        s.setAttribute("data-key", "6828a41aa56eba43d79dc56af58ee7bb");
+        s.async = true;
+        document.body.appendChild(s);
+      }
+    })();
+  </script>
 
   </body>
 </html>

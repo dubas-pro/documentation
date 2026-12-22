@@ -26,7 +26,7 @@
     
     
       
-        <title>Einstellungen – Dubas Booking - Documentation</title>
+        <title>Einstellungen – Dubas Booking - dubas s.c. Dokumentation</title>
       
     
     
@@ -61,6 +61,27 @@
     
     
     
+  
+  
+  
+  <link rel="alternate" hreflang="en" href="https://docs.dubas.pro/extensions/booking/settings/">
+  
+  <link rel="alternate" hreflang="pl" href="https://docs.dubas.pro/pl/extensions/booking/settings/">
+  
+  <link rel="alternate" hreflang="de" href="https://docs.dubas.pro/de/extensions/booking/settings/">
+  
+  <link rel="alternate" hreflang="x-default" href="https://docs.dubas.pro/extensions/booking/settings/">
+  
+  
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="dubas s.c. Dokumentation">
+  <meta property="og:title" content="Einstellungen – Dubas Booking">
+  <meta property="og:url" content="https://docs.dubas.pro/de/extensions/booking/settings/">
+  <meta property="og:image" content="https://docs.dubas.pro/images/og-card.png">
+  <meta property="og:description" content="Globale Einstellungen von Dubas Booking in data/config.php, Ratenbegrenzungen und Übersetzungen.">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "dateModified": "2026-12-19", "headline": "Einstellungen \u2013 Dubas Booking", "inLanguage": "de", "publisher": {"@id": "https://dubas.pro/#organization", "@type": "Organization", "name": "dubas s.c.", "url": "https://dubas.pro/"}, "url": "https://docs.dubas.pro/de/extensions/booking/settings/"}</script>
+  
+
   </head>
   
   
@@ -96,7 +117,7 @@
 
 <header class="md-header md-header--shadow" data-md-component="header">
   <nav class="md-header__inner md-grid" aria-label="Kopfzeile">
-    <a href="../../../" title="Documentation" class="md-header__button md-logo" aria-label="Documentation" data-md-component="logo">
+    <a href="../../../" title="dubas s.c. Dokumentation" class="md-header__button md-logo" aria-label="dubas s.c. Dokumentation" data-md-component="logo">
       
   <img src="../../../../images/logo.png" alt="logo">
 
@@ -109,7 +130,7 @@
       <div class="md-header__ellipsis">
         <div class="md-header__topic">
           <span class="md-ellipsis">
-            Documentation
+            dubas s.c. Dokumentation
           </span>
         </div>
         <div class="md-header__topic" data-md-component="header-topic">
@@ -267,12 +288,12 @@
 
 <nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
   <label class="md-nav__title" for="__drawer">
-    <a href="../../../" title="Documentation" class="md-nav__button md-logo" aria-label="Documentation" data-md-component="logo">
+    <a href="../../../" title="dubas s.c. Dokumentation" class="md-nav__button md-logo" aria-label="dubas s.c. Dokumentation" data-md-component="logo">
       
   <img src="../../../../images/logo.png" alt="logo">
 
     </a>
-    Documentation
+    dubas s.c. Dokumentation
   </label>
   
     <div class="md-nav__source">
@@ -3927,13 +3948,7 @@
 
 
 <div><h1 id="einstellungen">Einstellungen<a class="headerlink" href="#einstellungen" title="Permanent link">¶</a></h1>
-<p>Globale Einstellungen werden unter dem Schlüssel <code>dubasBooking</code> in <code>data/config.php</code> festgelegt. Ergänzen Sie nur die Schlüssel, die Sie ändern möchten:</p>
-<div class="highlight"><pre><span></span><code><span class="x">'dubasBooking' =&gt; [</span>
-<span class="x">    'termsUrl' =&gt; 'https://example.com/terms',</span>
-<span class="x">    'privacyUrl' =&gt; 'https://example.com/privacy-policy',</span>
-<span class="x">    'publicBaseUrl' =&gt; 'https://book.example.com',</span>
-<span class="x">],</span>
-</code></pre></div>
+<p>Globale Einstellungen werden unter dem Schlüssel <code>dubasBooking</code> in <code>data/config.php</code> festgelegt. Ergänzen Sie nur die Schlüssel, die Sie ändern möchten. Alle Schlüssel finden Sie in den Tabellen unten.</p>
 <p>Änderungen werden sofort wirksam.</p>
 <h2 id="allgemeine-einstellungen"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 24 24"><path d="M3 17v2h6v-2H3M3 5v2h10V5H3m10 16v-2h8v-2h-8v-2h-2v6h2M7 9v2H3v2h4v2h2V9H7m14 4v-2H11v2h10m-6-4h2V7h4V5h-4V3h-2v6Z"></path></svg></span> Allgemeine Einstellungen<a class="headerlink" href="#allgemeine-einstellungen" title="Permanent link">¶</a></h2>
 <table>
@@ -4013,16 +4028,13 @@
 <tr>
 <td><code>captcha</code></td>
 <td>integriert</td>
-<td>Captcha-Anbieter für alle Formulare, z. B. <code>['provider' =&gt; 'turnstile', 'siteKey' =&gt; '…', 'secretKey' =&gt; '…']</code>.</td>
+<td>Captcha-Anbieter für alle Formulare, z. B. Turnstile, mit <code>provider</code>, <code>siteKey</code> und <code>secretKey</code>.</td>
 </tr>
 </tbody>
 </table>
-<p>Die Arbeitszeiten stammen aus dem <strong>Arbeitszeitkalender</strong> von EspoCRM. Wenn Sie ihn nicht verwenden, setzen Sie <code>workHours</code>, z. B. <code>1 =&gt; ['08:00', '16:00']</code> für Montag.</p>
+<p>Die Arbeitszeiten stammen aus dem <strong>Arbeitszeitkalender</strong> von EspoCRM. Wenn Sie ihn nicht verwenden, setzen Sie <code>workHours</code> mit Beginn und Ende für jeden Wochentag (1 = Montag).</p>
 <h2 id="client-ip-behind-a-proxy"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 24 24"><path d="M15 20a1 1 0 0 0-1-1h-1v-2h4a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h4v2h-1a1 1 0 0 0-1 1H2v2h7a1 1 0 0 0 1 1h4a1 1 0 0 0 1-1h7v-2h-7m-8-5V5h10v10H7m3-9H8v8h2V6m4 0h-3v8h2v-2h1a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2m0 4h-1V8h1v2Z"></path></svg></span> Client-IP hinter einem Proxy<a class="headerlink" href="#client-ip-behind-a-proxy" title="Permanent link">¶</a></h2>
-<p>Läuft EspoCRM hinter einem Reverse Proxy oder Cloudflare, teilen Sie der Erweiterung mit, wo sie die tatsächliche IP-Adresse des Kunden findet:</p>
-<div class="highlight"><pre><span></span><code><span class="x">'ipHeader' =&gt; 'X-Forwarded-For',</span>
-<span class="x">'trustedProxies' =&gt; ['203.0.113.10'],</span>
-</code></pre></div>
+<p>Läuft EspoCRM hinter einem Reverse Proxy oder Cloudflare, teilen Sie der Erweiterung mit, wo sie die tatsächliche IP-Adresse des Kunden findet: Setzen Sie <code>ipHeader</code> auf den Header mit der Client-Adresse (z. B. <code>X-Forwarded-For</code>) und tragen Sie die Adressen Ihrer Proxys in <code>trustedProxies</code> ein.</p>
 <p>Ohne diese Einstellung teilen sich alle Kunden die IP-Adresse des Proxys und damit auch dessen Ratenbegrenzung. Fügen Sie hinter Cloudflare die IP-Bereiche von Cloudflare zu <code>trustedProxies</code> hinzu.</p>
 <h2 id="rate-limits"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 24 24"><path d="M12 16a3 3 0 0 1-3-3c0-1.12.61-2.1 1.5-2.61l9.71-5.62-5.53 9.58c-.5.98-1.51 1.65-2.68 1.65m0-13c1.81 0 3.5.5 4.97 1.32l-2.1 1.21C14 5.19 13 5 12 5a8 8 0 0 0-8 8c0 2.21.89 4.21 2.34 5.65h.01c.39.39.39 1.02 0 1.41-.39.39-1.03.39-1.42.01A9.969 9.969 0 0 1 2 13 10 10 0 0 1 12 3m10 10c0 2.76-1.12 5.26-2.93 7.07-.39.38-1.02.38-1.41-.01a.996.996 0 0 1 0-1.41A7.95 7.95 0 0 0 20 13c0-1-.19-2-.54-2.9L20.67 8C21.5 9.5 22 11.18 22 13Z"></path></svg></span> Ratenbegrenzungen<a class="headerlink" href="#rate-limits" title="Permanent link">¶</a></h2>
 <p>Öffentliche Seiten sind vor Missbrauch geschützt:</p>
@@ -4139,19 +4151,64 @@
 <script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
         </div>
         
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12Z"/></svg>
+  Zurück zum Seitenanfang
+</button>
+        
       </main>
       
         <footer class="md-footer">
   
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Fußzeile" >
+        
+          
+          <a href="../automation/" class="md-footer__link md-footer__link--prev" aria-label="Zurück: Automatisierung">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11h12Z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Zurück
+              </span>
+              <div class="md-ellipsis">
+                Automatisierung
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../troubleshooting/" class="md-footer__link md-footer__link--next" aria-label="Weiter: Sicherheit und Fehlerbehebung">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Weiter
+              </span>
+              <div class="md-ellipsis">
+                Sicherheit und Fehlerbehebung
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11H4Z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
   <div class="md-footer-meta md-typeset">
     <div class="md-footer-meta__inner md-grid">
       <div class="md-copyright">
-  
-    <div class="md-copyright__highlight">
-      Copyright &copy; 2016 - <script>document.write(new Date().getFullYear())</script> dubas s.c. <br /> <a href="#__consent">Change cookie settings</a>
-    </div>
-  
-  
+  <div class="md-copyright__highlight">
+    Copyright &copy; 2016–2026 <a href="https://dubas.pro/">dubas s.c.</a> · <a href="https://devcrm.it/marketplace/">devcrm.it Marketplace</a>
+    <br>
+    <a href="#__consent">Change cookie settings</a>
+  </div>
 </div>
       
         <div class="md-social">
@@ -4192,8 +4249,6 @@
 
 
   
-    
-  
 
 
 
@@ -4203,6 +4258,32 @@
 <input class="md-toggle" type="checkbox" id="__settings" >
 <div class="md-consent__settings">
   <ul class="task-list">
+    
+      
+      
+        
+        
+      
+      <li class="task-list-item">
+        <label class="task-list-control">
+          <input type="checkbox" name="analytics" checked>
+          <span class="task-list-indicator"></span>
+          Matomo
+        </label>
+      </li>
+    
+      
+      
+        
+        
+      
+      <li class="task-list-item">
+        <label class="task-list-control">
+          <input type="checkbox" name="chat" checked>
+          <span class="task-list-indicator"></span>
+          Live chat
+        </label>
+      </li>
     
       
       
@@ -4245,7 +4326,7 @@
       </div>
       <script>var consent=__md_get("__consent");if(consent)for(var input of document.forms.consent.elements)input.name&&(input.checked=consent[input.name]||!1);else"file:"!==location.protocol&&setTimeout(function(){document.querySelector("[data-md-component=consent]").hidden=!1},250);var action,form=document.forms.consent;for(action of["submit","reset"])form.addEventListener(action,function(e){if(e.preventDefault(),"reset"===e.type)for(var n of document.forms.consent.elements)n.name&&(n.checked=!1);__md_set("__consent",Object.fromEntries(Array.from(new FormData(form).keys()).map(function(e){return[e,!0]}))),location.hash="",location.reload()})</script>
     
-    <script id="__config" type="application/json">{"base": "../../../..", "features": ["navigation.tracking", "content.tabs.link", "search.suggest", "search.highlight", "search.share"], "search": "../../../../assets/javascripts/workers/search.f886a092.min.js", "translations": {"clipboard.copied": "In Zwischenablage kopiert", "clipboard.copy": "In Zwischenablage kopieren", "search.result.more.one": "1 weiteres Suchergebnis auf dieser Seite", "search.result.more.other": "# weitere Suchergebnisse auf dieser Seite", "search.result.none": "Keine Suchergebnisse", "search.result.one": "1 Suchergebnis", "search.result.other": "# Suchergebnisse", "search.result.placeholder": "Suchbegriff eingeben", "search.result.term.missing": "Es fehlt", "select.version": "Version ausw\u00e4hlen"}}</script>
+    <script id="__config" type="application/json">{"base": "../../../..", "features": ["navigation.tracking", "navigation.footer", "navigation.top", "content.code.copy", "toc.follow", "content.tabs.link", "search.suggest", "search.highlight", "search.share"], "search": "../../../../assets/javascripts/workers/search.f886a092.min.js", "translations": {"clipboard.copied": "In Zwischenablage kopiert", "clipboard.copy": "In Zwischenablage kopieren", "search.result.more.one": "1 weiteres Suchergebnis auf dieser Seite", "search.result.more.other": "# weitere Suchergebnisse auf dieser Seite", "search.result.none": "Keine Suchergebnisse", "search.result.one": "1 Suchergebnis", "search.result.other": "# Suchergebnisse", "search.result.placeholder": "Suchbegriff eingeben", "search.result.term.missing": "Es fehlt", "select.version": "Version ausw\u00e4hlen"}}</script>
     
     
   
@@ -4254,7 +4335,18 @@
         <script src="../../../../js/matomo.js"></script>
       
     
-  <script src="https://crm.dubas.pro/client/custom/modules/dubas-chat/widget/loader.js" data-key="6828a41aa56eba43d79dc56af58ee7bb" async></script>
+  <script>
+    (function () {
+      var consent = typeof __md_get === "function" ? __md_get("__consent") : null;
+      if (consent && consent.chat) {
+        var s = document.createElement("script");
+        s.src = "https://crm.dubas.pro/client/custom/modules/dubas-chat/widget/loader.js";
+        s.setAttribute("data-key", "6828a41aa56eba43d79dc56af58ee7bb");
+        s.async = true;
+        document.body.appendChild(s);
+      }
+    })();
+  </script>
 
   </body>
 </html>
