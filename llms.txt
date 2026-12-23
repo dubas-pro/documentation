@@ -12,6 +12,7 @@ All public EspoCRM extensions by dubas s.c. Prices and license terms are on each
 - DAV Integration (paid, price on the product page): [documentation](https://docs.dubas.pro/extensions/dav/), [product page](https://devcrm.it/product/dav/)
 - GUS Integration (paid, price on request): [documentation](https://docs.dubas.pro/extensions/gus/), [product page](https://devcrm.it/product/gus/)
 - KSeF Integration (paid, price on request): [documentation](https://docs.dubas.pro/extensions/ksef/), [product page](https://devcrm.it/product/ksef/)
+- Open Banking (paid, price on request): [documentation](https://docs.dubas.pro/extensions/open-banking/), [contact](https://dubas.pro/form/contact)
 - PayPal Integration (paid, price on the product page): [documentation](https://docs.dubas.pro/extensions/paypal/), [product page](https://devcrm.it/product/paypal/)
 - QuickBooks Online Integration (paid, price on request): [documentation](https://docs.dubas.pro/extensions/quickbooks/), [product page](https://devcrm.it/product/quickbooks/)
 - Send (paid, price on the product page): [documentation](https://docs.dubas.pro/extensions/send/), [product page](https://devcrm.it/product/send/)
@@ -127,6 +128,18 @@ All public EspoCRM extensions by dubas s.c. Prices and license terms are on each
 - [:material-wifi-off: Offline mode](https://docs.dubas.pro/extensions/ksef/offline/)
 - [:material-tools: KSeF Profiles](https://docs.dubas.pro/extensions/ksef/profiles/)
 - [Purchase Documents](https://docs.dubas.pro/extensions/ksef/purchases/)
+
+## Open Banking
+
+- [Access and Security](https://docs.dubas.pro/extensions/open-banking/access/): Configure role-based access to bank transactions in EspoCRM and learn how Dubas Open Banking protects bank credentials, private keys and financial data.
+- [Allocating Transactions](https://docs.dubas.pro/extensions/open-banking/allocation/): Allocate bank transactions to invoices, bills and other records in EspoCRM, split payments, handle partial payments and create Sales Pack payments.
+- [Document Types](https://docs.dubas.pro/extensions/open-banking/document-types/): Allocate bank transactions to any EspoCRM entity, such as charges, subscriptions or orders, by configuring document types in Dubas Open Banking.
+- [Dubas Open Banking for EspoCRM](https://docs.dubas.pro/extensions/open-banking/): Import bank transactions into EspoCRM via Enable Banking (PSD2) and match them with invoices, bills and other records. Read-only, 30 EEA countries.
+- [Automatic Matching](https://docs.dubas.pro/extensions/open-banking/matching/): How Dubas Open Banking matches bank transactions with invoices by document number, counterparty and amount, and how to enable automatic booking.
+- [Setup](https://docs.dubas.pro/extensions/open-banking/setup/): Register an Enable Banking application, add its credentials to EspoCRM, connect your bank and manage consent renewal in Dubas Open Banking.
+- [Supported Countries and Banks](https://docs.dubas.pro/extensions/open-banking/supported-banks/): Dubas Open Banking supports banks in 30 EEA countries through Enable Banking. Check whether your bank supports AISP and production access.
+- [Bank Transactions](https://docs.dubas.pro/extensions/open-banking/transactions/): How Dubas Open Banking imports bank transactions and balances into EspoCRM, with sync schedule, bank request limits, transaction fields and statuses.
+- [Troubleshooting](https://docs.dubas.pro/extensions/open-banking/troubleshooting/): Solutions to common Dubas Open Banking issues with Enable Banking setup, bank authorization, missing transactions, request limits and booking errors.
 
 ## Paypal
 

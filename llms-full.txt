@@ -12,6 +12,7 @@ All public EspoCRM extensions by dubas s.c. Prices and license terms are on each
 - DAV Integration (paid, price on the product page): [documentation](https://docs.dubas.pro/extensions/dav/), [product page](https://devcrm.it/product/dav/)
 - GUS Integration (paid, price on request): [documentation](https://docs.dubas.pro/extensions/gus/), [product page](https://devcrm.it/product/gus/)
 - KSeF Integration (paid, price on request): [documentation](https://docs.dubas.pro/extensions/ksef/), [product page](https://devcrm.it/product/ksef/)
+- Open Banking (paid, price on request): [documentation](https://docs.dubas.pro/extensions/open-banking/), [contact](https://dubas.pro/form/contact)
 - PayPal Integration (paid, price on the product page): [documentation](https://docs.dubas.pro/extensions/paypal/), [product page](https://devcrm.it/product/paypal/)
 - QuickBooks Online Integration (paid, price on request): [documentation](https://docs.dubas.pro/extensions/quickbooks/), [product page](https://devcrm.it/product/quickbooks/)
 - Send (paid, price on the product page): [documentation](https://docs.dubas.pro/extensions/send/), [product page](https://devcrm.it/product/send/)
@@ -4123,6 +4124,564 @@ When an expense cannot be moved, it is marked with **Move to Bills Failed** and 
 
 ---
 
+# Access and Security
+
+Source: https://docs.dubas.pro/extensions/open-banking/access/
+
+# Access and Security
+
+## :material-account-key-outline: Roles
+
+Administrators have full access. For other users, configure access at **Administration → Roles**.
+
+| Action | Required permissions |
+| --- | --- |
+| View transactions | *Read* access to Bank Transactions and Bank Accounts |
+| View allocations | *Read* access to Transaction Allocations |
+| Allocate transactions and undo allocations | *Edit* access to Bank Transactions and to the records being paid |
+| Book Sales Pack invoices and bills | Additionally, *Create* access to Payments |
+| Sync, connect and disconnect a bank | *Edit* access to Bank Connections |
+
+Enable Banking Applications and Document Types are available to administrators only. We recommend that bank connections are also created by administrators.
+
+!!! warning
+    Access to bank transactions cannot be restricted to specific accounts. A user with *Read* access sees the transactions of all connected bank accounts.
+
+## :material-shield-lock-outline: Security
+
+- The extension can only read account information. It cannot make payments.
+- You log in on the website of your bank or Enable Banking. Bank login credentials are never entered into or stored in EspoCRM.
+- The private key is stored encrypted and is not exposed through the API.
+- Each company uses its own Enable Banking application. Data flows directly from Enable Banking to your EspoCRM.
+- You can revoke access at any time with **Disconnect**, or in your bank if it provides a list of consents.
+
+Imported transactions contain personal and financial data. Grant access only to users who need it, and include this data in your privacy documentation (e.g. your GDPR records of processing).
+
+---
+
+# Allocating Transactions
+
+Source: https://docs.dubas.pro/extensions/open-banking/allocation/
+
+# Allocating Transactions
+
+Allocation determines what a transaction paid for. A transaction can be allocated to a single record or split between several records, including records of different types.
+
+## :material-check-decagram-outline: Confirming a Suggested Match
+
+If the status is **Suggested**, review the **Document** and **Matched By** fields. To accept the match, select **Book Suggested Match** from the menu next to the **Edit** button. The available amount is allocated, up to the amount due.
+
+## :material-hand-pointing-right: Allocating Manually
+
+1. Open a transaction and click **Allocate**.
+2. Click the button of a document type, for example **Invoices**, and select one or more records. If a match was suggested, the record is already on the list.
+3. Adjust the amounts. By default, each record receives the remaining available amount, up to its amount due.
+4. Click **Book**.
+
+![Splitting a bank transaction between an invoice and a charge](images/allocate.png)
+
+The following rules apply:
+
+- An allocated amount cannot exceed the amount due of the record.
+- The total cannot exceed the transaction amount.
+- The record must be in the same currency as the transaction.
+- The transaction does not have to be allocated in full. The remainder is shown in **Unallocated Amount**.
+
+After booking, the result is shown in the **Allocations** panel.
+
+![A booked bank transaction with its allocations](images/booked.png)
+
+!!! note
+    A booked transaction cannot be allocated further. To change the allocation or use the remaining amount, undo the allocation first and then allocate the transaction again.
+
+## :material-cash-multiple: Partial Payments
+
+If only part of the amount due is paid, the status of the record does not change. The record can be settled with further transactions. Once nothing remains to be paid, the record is marked as paid.
+
+## :material-receipt-text-outline: Sales Pack Payments
+
+When a transaction is allocated to Sales Pack invoices or bills, a payment is created in Sales Pack. Inbound transactions can be allocated to invoices, and outbound transactions to bills.
+
+Before the first booking, set the **Payment Method** on the bank connection. The method must allow inbound payments and, if you intend to book bills, outbound payments as well.
+
+- All invoices in one transaction must belong to the same customer, and all bills to the same supplier.
+- The payment includes the unallocated amount, but not the amounts allocated to other record types.
+
+For example, a transaction of 1,050 is split into 1,000 for an invoice and 40 for a charge. The Sales Pack payment amounts to 1,010, of which 10 remains unallocated.
+
+## :material-undo: Undoing an Allocation
+
+- **Without a Sales Pack payment:** select **Undo Allocation** from the menu. The records revert to their previous statuses.
+- **With a Sales Pack payment:** delete the payment in Sales Pack. The allocation is undone automatically, including amounts allocated to other record types. Afterwards, check the status of the invoice or bill, as it is managed by Sales Pack.
+
+The transaction is then set to **Ignored**, so that it is not booked again automatically. You can still allocate it again manually.
+
+---
+
+# Document Types
+
+Source: https://docs.dubas.pro/extensions/open-banking/document-types/
+
+# Document Types
+
+Sales Pack invoices and bills are supported out of the box. To allocate transactions to other records, such as charges, subscriptions or orders, an administrator must add the corresponding entity type.
+
+## :material-database-cog-outline: Preparing an Entity Type
+
+The entity type requires a **Currency** field containing the total amount to be paid. The following fields are optional but recommended:
+
+| Field | Type | Purpose |
+| --- | --- | --- |
+| Number | Varchar, Number, Auto-increment or Integer | Finding the record by payment details. Required for automatic booking. |
+| Account | Link to Account | Improved matching by amount. |
+| Status | Enum | Excluding records that should not be paid and marking paid records. |
+
+You can add fields at **Administration → Entity Manager**.
+
+## :material-plus-box-outline: Adding a Document Type
+
+1. Go to **Administration → Document Types** and click **Create Document Type**.
+2. Select the **Entity Type**. Only entity types with a currency field are listed.
+3. In **Transactions**, specify whether records are paid with inbound transactions, outbound transactions or both.
+4. Select the fields and statuses described below.
+5. Save the record.
+
+![A document type configured for charges](images/document-type.png)
+
+| Setting | Description |
+| --- | --- |
+| Amount Field | The total amount to be paid. |
+| Number Field | The number searched for in the payment details. |
+| Account Field | A link to the account that pays or is paid. |
+| Status Field | The status of the record. |
+| Open Statuses | Only records with these statuses can be paid. If empty, all records except paid ones. |
+| Paid Status | Set when the full amount has been paid. |
+
+Each entity type can be added only once. To stop using it, clear the **Active** checkbox.
+
+## :material-calculator-variant-outline: How the Amount Due Is Calculated
+
+The amount due equals the value of the amount field minus all bank transaction allocations. Payments recorded elsewhere, for example cash payments, are not known to the extension. In such cases, change the status of the record to the paid status so that it is no longer suggested.
+
+---
+
+# Dubas Open Banking for EspoCRM
+
+Source: https://docs.dubas.pro/extensions/open-banking/
+
+# Dubas Open Banking for EspoCRM
+
+!!! tip "Purchase and pricing"
+    [Contact us for a quote](https://dubas.pro/form/contact) · Requires EspoCRM 10.0+, PHP 8.3+
+
+## :material-information-outline: General Information
+
+**Dubas Open Banking** imports bank transactions into EspoCRM and helps you reconcile them with invoices, bills and any other records that can be paid. Bank access is provided by [Enable Banking](https://enablebanking.com/), a licensed account information service provider (AISP) under PSD2.
+
+The extension is strictly read-only. It cannot initiate payments or make any changes to your bank account.
+
+![A bank transaction imported into EspoCRM with a suggested invoice match](images/transaction.png)
+
+## :material-star-outline: Features
+
+- **Automatic import** of inbound and outbound transactions, four times a day by default or on demand.
+- **Account balances** – booked and available balances of each bank account.
+- **Suggested matches** based on the document number, the counterparty and the amount.
+- **Automatic booking** of exact matches (optional).
+- **Split allocation** – one transaction can be divided between multiple records, with a separate amount for each.
+- **Sales Pack support** – invoices and bills, including automatic creation of payments.
+- **Any entity type** – including custom ones. Sales Pack is not required.
+- **Multilingual interface** in English, Polish and German.
+
+## :material-playlist-check: Requirements
+
+- EspoCRM **10.0** or later.
+- PHP **8.3** or later.
+- Configured EspoCRM [scheduled jobs](https://docs.espocrm.com/administration/server-configuration/#setting-up-crontab) (cron or daemon).
+- A bank supported by Enable Banking. See [Supported Countries and Banks](supported-banks.md).
+- Your own Enable Banking account. See [Setup](setup.md).
+- Sales Pack – only if you want to book payments for its invoices and bills.
+
+!!! note "Enable Banking fees"
+    Enable Banking is a separate service with its own contract and pricing. Its fees are not included in the price of the extension. Please check the current terms directly with Enable Banking.
+
+## :material-download: Installation
+
+1. Log in to EspoCRM as an administrator.
+2. Go to **Administration → Extensions**.
+3. Upload the extension package and click **Install**.
+4. Refresh the page.
+
+Then continue with the [Setup](setup.md) guide.
+
+## :material-book-open-variant: Terminology
+
+| Term | Meaning |
+| --- | --- |
+| **Enable Banking Application** | API credentials obtained from Enable Banking. |
+| **Bank Connection** | A connection to a single bank, based on the consent you give in that bank. |
+| **Bank Account** | An account available through a connection. Created automatically. |
+| **Bank Transaction** | A transaction imported from a bank account. |
+| **Transaction Allocation** | A portion of a transaction assigned to a specific record. |
+| **Document Type** | An entity type to which transactions can be allocated. |
+
+## :material-book-multiple-outline: Documentation
+
+- [Setup](setup.md) – registering an Enable Banking application and connecting your bank.
+- [Supported Countries and Banks](supported-banks.md)
+- [Bank Transactions](transactions.md) – import, balances, fields and statuses.
+- [Automatic Matching](matching.md) – matching rules and automatic booking.
+- [Allocating Transactions](allocation.md) – manual allocation, partial payments and Sales Pack payments.
+- [Document Types](document-types.md) – using custom entity types.
+- [Access and Security](access.md)
+- [Troubleshooting](troubleshooting.md)
+
+!!! tip "Purchase and pricing"
+    [Contact us for a quote](https://dubas.pro/form/contact) · Requires EspoCRM 10.0+, PHP 8.3+
+
+---
+
+# Automatic Matching
+
+Source: https://docs.dubas.pro/extensions/open-banking/matching/
+
+# Automatic Matching
+
+After each sync, transactions with the status *Unmatched* or *Suggested* are compared with open records. Transactions from the last 90 days are re-checked, so a record created after the payment can still be matched.
+
+## :material-format-list-checks: Matching Rules
+
+| Condition | Matched By | Result |
+| --- | --- | --- |
+| The number is found in the payment details and the amount equals the amount due | Document number | Booked automatically if enabled, otherwise suggested. |
+| The number is found in the payment details, but the amount differs | Document number | Suggested |
+| No number, but exactly one record of the same account has the same amount due | Account and amount | Suggested |
+| No number and the account is unknown, but exactly one record has the same amount due | Amount only | Suggested |
+| Multiple possible records | – | Left for manual allocation |
+
+Separators in numbers are ignored. For example, `INV/12/2026` is also recognized as `INV 12 2026` or `inv-12-2026`. For Sales Pack bills, the **Reference** field, which holds the supplier's invoice number, is used.
+
+!!! tip
+    Use numbers with a prefix, such as `CH-1042`. Numbers with fewer than 4 letters and digits are never booked automatically, as they may appear in payment details by coincidence.
+
+## :material-robot-outline: Automatic Booking
+
+Automatic booking is disabled by default. You can enable it on a bank connection, separately for each direction:
+
+- **Book Inbound Automatically**
+- **Book Outbound Automatically**
+
+Only exact matches are booked: the number is found and the amount equals the amount due. A match based on the amount alone always requires confirmation.
+
+If automatic booking fails, the transaction remains *Suggested* and the reason is shown in **Booking Error**.
+
+We recommend working with suggestions for a while before enabling automatic booking.
+
+---
+
+# Setup
+
+Source: https://docs.dubas.pro/extensions/open-banking/setup/
+
+# Setup
+
+The setup is performed once by an administrator. It consists of registering an application in Enable Banking, adding its credentials to EspoCRM and connecting your bank.
+
+## :material-numeric-1-circle-outline: Check the Site URL
+
+Go to **Administration → Settings** and make sure that **Site URL** is exactly the address you use to open EspoCRM, for example `https://crm.example.com`. After authorization, the bank redirects you back to this address.
+
+Your redirect URL is the Site URL followed by `/api/v1/OpenBanking/callback`:
+
+```text
+https://crm.example.com/api/v1/OpenBanking/callback
+```
+
+## :material-numeric-2-circle-outline: Register an Application in Enable Banking
+
+1. Sign in to [Enable Banking](https://enablebanking.com/sign-in/). An account is created on your first sign-in.
+2. Open **API applications** and add a new application.
+3. Select an environment:
+    - **Sandbox** – access to test banks only. Use it to try the extension without real data.
+    - **Production** – access to real banks. See [Production access](#production-access).
+4. Keep the default option for generating a private key.
+5. Enter the application name. It is displayed when you give consent.
+6. Add the redirect URL from step 1.
+7. Complete the remaining fields and register the application.
+
+Your browser downloads a `.pem` file containing the private key. The file name is the application ID.
+
+!!! warning
+    Keep the private key confidential. Never send it by e-mail or chat. If it is lost or disclosed, register a new application.
+
+### Production Access
+
+A new production application is inactive. It can be activated in one of two ways:
+
+- **Restricted mode.** Click **Activate by linking accounts** in the Enable Banking control panel and link your own bank accounts. Only the linked accounts are available. This mode is intended for evaluation and individual, non-commercial use. See the [Enable Banking instructions](https://enablebanking.com/docs/api/linked-accounts/).
+- **Full access.** Requires a contract with Enable Banking and business verification (KYB). It is required for regular use within a company.
+
+Linking an account does not connect it to EspoCRM. You still need to complete the steps below.
+
+### Moving from Sandbox to Production
+
+Sandbox and production applications are separate and have different IDs and private keys. Once testing is complete:
+
+1. Register a production application with the same redirect URL.
+2. Add it in EspoCRM as a new Enable Banking Application.
+3. Create a new bank connection that uses it.
+4. Disconnect and delete the test connection.
+
+Transactions imported from the sandbox are not removed automatically. We recommend testing on a separate EspoCRM instance.
+
+## :material-numeric-3-circle-outline: Add the Credentials to EspoCRM
+
+1. Go to **Administration → Enable Banking Applications** and click **Create Application**.
+2. Enter a name.
+3. In **Application ID**, enter the ID from Enable Banking.
+4. In **Private Key**, paste the entire contents of the `.pem` file. Open the file in a text editor to copy it.
+5. Save the record.
+
+The private key is stored encrypted and is never displayed again. The **Redirect URL** field shows the address that must be registered in Enable Banking. Compare the two if authorization fails.
+
+## :material-numeric-4-circle-outline: Create a Bank Connection
+
+1. Open **Bank Connections** and create a new record. If the tab is not in the menu, add it at **Administration → User Interface**.
+2. Select the application, the country and the account type (*Business* or *Personal*).
+3. Select your bank from the list.
+4. Optionally, set **Import From** – the date from which transactions are imported for the first time. If left empty, the last 30 days are imported. Banks may limit the available history.
+5. If you use Sales Pack, select a **Payment Method**. See [Sales Pack payments](allocation.md#sales-pack-payments).
+6. Save the record.
+
+!!! note
+    The application, the country, the account type and the bank cannot be changed later. To use a different bank, create another connection.
+
+## :material-numeric-5-circle-outline: Connect the Bank
+
+1. Open the connection and click **Connect Bank**.
+2. Log in to your bank and give your consent.
+3. You are redirected back to EspoCRM. The status changes to **Active** and your bank accounts appear below.
+4. To import transactions immediately, select **Sync Now** from the menu next to the **Edit** button.
+
+Complete the authorization within one hour, in the same browser and as the same EspoCRM user.
+
+![An active bank connection in EspoCRM with linked bank accounts](images/connection.png)
+
+## :material-autorenew: Renewing Consent
+
+Bank consent is valid for a limited period, usually up to 180 days. The expiry date is shown in **Consent Valid Until**.
+
+The user who created the connection receives a notification 14 days before the consent expires. To renew it, open the same connection and click **Connect Bank** again. Existing accounts and transactions are preserved, and transactions are not duplicated.
+
+## :material-link-off: Disconnecting a Bank
+
+Select **Disconnect** from the menu on the connection. The consent is revoked and the import stops. Imported transactions are retained. Deleting the connection also revokes the consent.
+
+---
+
+# Supported Countries and Banks
+
+Source: https://docs.dubas.pro/extensions/open-banking/supported-banks/
+
+# Supported Countries and Banks
+
+The extension supports banks in 30 countries of the European Economic Area. Bank connections are provided and maintained by Enable Banking.
+
+## :material-bank-check: Checking Your Bank
+
+Before you begin, search for your bank in the [list of banks supported by Enable Banking](https://enablebanking.com/open-banking-apis). You can filter the list by country. Make sure that:
+
+- The integrated APIs include **AISP** – the account information access used by the extension. **PISP** (payment initiation) is not required.
+- The integrated environments include **Production**.
+- Your account type (business or personal) is supported.
+
+When you create a bank connection in EspoCRM, the **Bank** field lists the banks currently available for the selected country and account type.
+
+## :material-earth: Countries
+
+The linked pages describe the major banks in each country, the authorization method and any limitations of specific banks.
+
+| Country | Code | Enable Banking documentation |
+| --- | --- | --- |
+| Austria | AT | [Banks and details](https://enablebanking.com/docs/markets/at/) |
+| Belgium | BE | [Banks and details](https://enablebanking.com/docs/markets/be/) |
+| Bulgaria | BG | [Banks and details](https://enablebanking.com/docs/markets/bg/) |
+| Croatia | HR | [Banks and details](https://enablebanking.com/docs/markets/hr/) |
+| Cyprus | CY | [Banks and details](https://enablebanking.com/docs/markets/cy/) |
+| Czechia | CZ | [Banks and details](https://enablebanking.com/docs/markets/cz/) |
+| Denmark | DK | [Banks and details](https://enablebanking.com/docs/markets/dk/) |
+| Estonia | EE | [Banks and details](https://enablebanking.com/docs/markets/ee/) |
+| Finland | FI | [Banks and details](https://enablebanking.com/docs/markets/fi/) |
+| France | FR | [Banks and details](https://enablebanking.com/docs/markets/fr/) |
+| Germany | DE | [Banks and details](https://enablebanking.com/docs/markets/de/) |
+| Greece | GR | [Banks and details](https://enablebanking.com/docs/markets/gr/) |
+| Hungary | HU | [Banks and details](https://enablebanking.com/docs/markets/hu/) |
+| Iceland | IS | [Banks and details](https://enablebanking.com/docs/markets/is/) |
+| Ireland | IE | [Banks and details](https://enablebanking.com/docs/markets/ie/) |
+| Italy | IT | [Banks and details](https://enablebanking.com/docs/markets/it/) |
+| Latvia | LV | [Banks and details](https://enablebanking.com/docs/markets/lv/) |
+| Liechtenstein | LI | [Banks and details](https://enablebanking.com/docs/markets/li/) |
+| Lithuania | LT | [Banks and details](https://enablebanking.com/docs/markets/lt/) |
+| Luxembourg | LU | [Banks and details](https://enablebanking.com/docs/markets/lu/) |
+| Malta | MT | [Banks and details](https://enablebanking.com/docs/markets/mt/) |
+| Netherlands | NL | [Banks and details](https://enablebanking.com/docs/markets/nl/) |
+| Norway | NO | [Banks and details](https://enablebanking.com/docs/markets/no/) |
+| Poland | PL | [Banks and details](https://enablebanking.com/docs/markets/pl/) |
+| Portugal | PT | [Banks and details](https://enablebanking.com/docs/markets/pt/) |
+| Romania | RO | [Banks and details](https://enablebanking.com/docs/markets/ro/) |
+| Slovakia | SK | [Banks and details](https://enablebanking.com/docs/markets/sk/) |
+| Slovenia | SI | [Banks and details](https://enablebanking.com/docs/markets/si/) |
+| Spain | ES | [Banks and details](https://enablebanking.com/docs/markets/es/) |
+| Sweden | SE | [Banks and details](https://enablebanking.com/docs/markets/se/) |
+
+!!! note
+    The list of banks is managed by Enable Banking and may change. If your bank is missing or does not work, please contact Enable Banking.
+
+## :material-link-variant: Useful Links
+
+- [List of supported banks](https://enablebanking.com/open-banking-apis)
+- [Country-specific information](https://enablebanking.com/docs/markets/)
+- [Activating a production application with your own accounts](https://enablebanking.com/docs/api/linked-accounts/)
+- [Frequently asked questions](https://enablebanking.com/docs/faq/)
+
+---
+
+# Bank Transactions
+
+Source: https://docs.dubas.pro/extensions/open-banking/transactions/
+
+# Bank Transactions
+
+Imported transactions are available in two places:
+
+- The **Bank Transactions** list, containing transactions from all accounts.
+- The **Bank Transactions** panel on each bank account.
+
+![Bank account in EspoCRM with its imported transactions](images/bank-account.png)
+
+## :material-sync: When Transactions Are Imported
+
+The *Sync Open Banking Transactions* scheduled job runs four times a day, every 6 hours. You can also select **Sync Now** on a bank connection.
+
+A transaction appears in EspoCRM once the bank has booked it. Pending transactions are not imported, as their details may still change. How quickly a transaction is booked depends on the bank.
+
+!!! note "Request limits"
+    Many banks allow only about four automated requests per day. **Sync Now** counts towards the same limit. When the limit is reached, the account is paused for 6 hours, as shown in its **Paused Until** field. Running the job more frequently is not recommended.
+
+Each sync also re-checks the 7 days preceding the previous sync, so transactions booked late by the bank are not missed. A transaction that has already been imported is never imported again, even if you delete it in EspoCRM.
+
+## :material-scale-balance: Account Balances
+
+Each sync also updates the bank account balances:
+
+- **Booked Balance** includes booked transactions only.
+- **Available Balance** is the amount available to spend. Depending on the bank, it may include pending transactions and an overdraft limit.
+
+**Balance Updated At** shows when the balances were received. They are not real-time and may differ from the current balance in your bank.
+
+!!! note
+    Not all banks provide both balances. If a balance is empty after a sync, either the bank does not provide it or the consent was given before balances were supported. In the latter case, click **Connect Bank** on the bank connection to renew the consent.
+
+## :material-form-select: Fields
+
+Data received from the bank is read-only.
+
+| Field | Description |
+| --- | --- |
+| Title | A short description of the transaction. |
+| Direction | *Inbound* for money received, *Outbound* for money sent. |
+| Amount | The transaction amount and currency. |
+| Booking Date, Value Date | Dates provided by the bank. |
+| Counterparty, Counterparty IBAN | The other party to the transaction, as provided by the bank. If no IBAN is available, a local account number is used. |
+| Counterparty Account | The corresponding account in EspoCRM. Editable. |
+| Payment Details | The remittance information entered by the payer. |
+| Transaction Type | The bank's name for the operation, for example a transfer or a fee, if provided. |
+| Reference Number, Bank Reference | Additional identifiers, if provided by the bank. |
+
+### Counterparty Account
+
+This field links a transaction to an EspoCRM account. Once it is set, subsequent transactions with the same IBAN are recognized automatically. If it is empty when the transaction is booked, it is populated from the paid record.
+
+When the account is known, records belonging to other accounts are not suggested based on the amount alone.
+
+## :material-list-status: Booking Statuses
+
+| Status | Meaning |
+| --- | --- |
+| Unmatched | No matching record was found. |
+| Suggested | A matching record was found and is awaiting your confirmation. |
+| Booked | The transaction is allocated to one or more records. |
+| Ignored | The transaction is excluded from automatic matching. It can still be allocated manually. |
+
+Use **Ignore** from the menu for transactions that do not require booking, such as bank fees or internal transfers.
+
+---
+
+# Troubleshooting
+
+Source: https://docs.dubas.pro/extensions/open-banking/troubleshooting/
+
+# Troubleshooting
+
+Start by checking the **Last Error** field on the bank connection. Further details may be available at **Administration → Log**.
+
+## :material-connection: Setup and Connection
+
+### The private key could not be read
+
+Copy the entire contents of the `.pem` file, including the `BEGIN` and `END` lines. Do not paste the file name, the application ID or a certificate.
+
+### Enable Banking does not accept the redirect URL
+
+Use the address ending with `/api/v1/OpenBanking/callback`. It must not contain a question mark or query parameters.
+
+### Authorization fails after returning from the bank
+
+- Compare the **Redirect URL** on the Enable Banking Application record with the one registered in Enable Banking. They must be identical, including `http` or `https` and the port.
+- Complete the authorization within one hour, as the same EspoCRM user who started it.
+- Click **Connect Bank** again. Each authorization attempt can be used only once.
+- Errors such as `server_error` originate from the bank or Enable Banking. Try again later. In the sandbox, use the *Mock ASPSP* test bank, as test environments of real banks may be unavailable.
+
+### The bank returned no accounts
+
+In restricted mode, first link your accounts to the application in the Enable Banking control panel. Then click **Connect Bank** again.
+
+### My bank is not on the list
+
+Check the country and the account type, and look for your bank in the [list of supported banks](supported-banks.md#checking-your-bank). Some banks support only business or only personal accounts. In the sandbox, only test banks are available.
+
+## :material-bank-transfer: Transactions
+
+### No new transactions
+
+1. Make sure the connection status is **Active**. If it is **Expired**, click **Connect Bank** to renew the consent.
+2. Check **Last Sync** and **Last Error**.
+3. Make sure the *Sync Open Banking Transactions* job is active at **Administration → Scheduled Jobs** and that cron is running.
+4. Check in your bank whether the transaction has already been booked. Pending transactions are not imported.
+
+### The bank's request limit has been reached
+
+The bank limits the number of requests per day. The import resumes automatically after the time shown in **Paused Until** on the bank account.
+
+### A transaction is not matched
+
+- The record must be open, have an amount due and be in the same currency.
+- For custom entity types, check the [document type](document-types.md) settings, especially **Open Statuses** and **Transactions**.
+- If several records qualify, the transaction is left for [manual allocation](allocation.md#allocating-manually).
+
+## :material-alert-circle-outline: Booking Errors
+
+| Message | Solution |
+| --- | --- |
+| Set a payment method in the bank connection first. | Select a **Payment Method** on the bank connection. |
+| No document types are available. | Install Sales Pack or add a [document type](document-types.md). Also check your access rights to the records. |
+| The document currency differs from the transaction currency. | Transactions can be allocated only to records in the same currency. |
+| The document has no amount due. | The record has already been paid, or its status is not one of the open statuses. |
+| All invoices must belong to the same customer or supplier. | Allocate the transaction to invoices of a single customer only. |
+| Delete the payment in Sales Pack. | Delete the related payment. The allocation is undone automatically. |
+
+---
+
 # Dubas PayPal Integration for EspoCRM
 
 Source: https://docs.dubas.pro/extensions/paypal/
@@ -6546,6 +7105,7 @@ The following extensions are available for purchase at [DevCRM Marketplace](http
 - [DAV Integration](./extensions/dav/index.md)
 - [GUS Integration - Database of companies](./extensions/gus/index.md)
 - [KSeF Integration - Invoices management for Polish companies](./extensions/ksef/index.md)
+- [Open Banking - Bank transactions and payment reconciliation](./extensions/open-banking/index.md)
 - [PayPal Integration](./extensions/paypal/index.md)
 - [QuickBooks Integration](./extensions/quickbooks/index.md)
 - [Send](./extensions/send/index.md)

@@ -12,6 +12,7 @@ Alle öffentlichen EspoCRM-Erweiterungen von dubas s.c. Preise und Lizenzbedingu
 - DAV Integration (kostenpflichtig, Preis auf der Produktseite): [Dokumentation](https://docs.dubas.pro/extensions/dav/), [Produktseite](https://devcrm.it/product/dav/)
 - GUS Integration (kostenpflichtig, Preis auf Anfrage): [Dokumentation](https://docs.dubas.pro/de/extensions/gus/), [Produktseite](https://devcrm.it/product/gus/)
 - KSeF Integration (kostenpflichtig, Preis auf Anfrage): [Dokumentation](https://docs.dubas.pro/de/extensions/ksef/), [Produktseite](https://devcrm.it/product/ksef/)
+- Open Banking (kostenpflichtig, Preis auf Anfrage): [Dokumentation](https://docs.dubas.pro/extensions/open-banking/), [Kontakt](https://dubas.pro/form/contact)
 - PayPal Integration (kostenpflichtig, Preis auf der Produktseite): [Dokumentation](https://docs.dubas.pro/de/extensions/paypal/), [Produktseite](https://devcrm.it/product/paypal/)
 - QuickBooks Online Integration (kostenpflichtig, Preis auf Anfrage): [Dokumentation](https://docs.dubas.pro/de/extensions/quickbooks/), [Produktseite](https://devcrm.it/product/quickbooks/)
 - Send (kostenpflichtig, Preis auf der Produktseite): [Dokumentation](https://docs.dubas.pro/de/extensions/send/), [Produktseite](https://devcrm.it/product/send/)

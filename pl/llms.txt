@@ -12,6 +12,7 @@ Wszystkie publiczne rozszerzenia EspoCRM od dubas s.c. Ceny i warunki licencji s
 - DAV Integration (płatne, cena na stronie produktu): [dokumentacja](https://docs.dubas.pro/extensions/dav/), [strona produktu](https://devcrm.it/pl/product/dav/)
 - GUS Integration (płatne, cena do wyceny): [dokumentacja](https://docs.dubas.pro/pl/extensions/gus/), [strona produktu](https://devcrm.it/pl/product/gus/)
 - KSeF Integration (płatne, cena do wyceny): [dokumentacja](https://docs.dubas.pro/pl/extensions/ksef/), [strona produktu](https://devcrm.it/pl/product/ksef/)
+- Open Banking (płatne, cena do wyceny): [dokumentacja](https://docs.dubas.pro/pl/extensions/open-banking/), [kontakt](https://dubas.pro/form/contact)
 - PayPal Integration (płatne, cena na stronie produktu): [dokumentacja](https://docs.dubas.pro/pl/extensions/paypal/), [strona produktu](https://devcrm.it/pl/product/paypal/)
 - QuickBooks Online Integration (płatne, cena do wyceny): [dokumentacja](https://docs.dubas.pro/pl/extensions/quickbooks/), [strona produktu](https://devcrm.it/pl/product/quickbooks/)
 - Send (płatne, cena na stronie produktu): [dokumentacja](https://docs.dubas.pro/pl/extensions/send/), [strona produktu](https://devcrm.it/pl/product/send/)
@@ -111,6 +112,18 @@ Wszystkie publiczne rozszerzenia EspoCRM od dubas s.c. Ceny i warunki licencji s
 - [:material-wifi-off: Tryb offline](https://docs.dubas.pro/pl/extensions/ksef/offline/)
 - [:material-tools: Profile KSeF](https://docs.dubas.pro/pl/extensions/ksef/profiles/)
 - [Dokumenty zakupowe](https://docs.dubas.pro/pl/extensions/ksef/purchases/)
+
+## Open Banking
+
+- [Dostęp i bezpieczeństwo](https://docs.dubas.pro/pl/extensions/open-banking/access/): Konfiguracja uprawnień do transakcji bankowych w EspoCRM oraz sposób, w jaki Dubas Open Banking chroni dane logowania, klucze prywatne i dane finansowe.
+- [Przypisywanie transakcji](https://docs.dubas.pro/pl/extensions/open-banking/allocation/): Przypisywanie transakcji bankowych do faktur, rachunków i innych rekordów w EspoCRM, podział płatności, płatności częściowe i płatności Sales Pack.
+- [Typy dokumentów](https://docs.dubas.pro/pl/extensions/open-banking/document-types/): Przypisywanie transakcji bankowych do dowolnych encji EspoCRM, np. opłat, subskrypcji lub zamówień, przez konfigurację typów dokumentów w Dubas Open Banking.
+- [Dubas Open Banking dla EspoCRM](https://docs.dubas.pro/pl/extensions/open-banking/): Import transakcji bankowych do EspoCRM przez Enable Banking (PSD2) i dopasowanie ich do faktur, rachunków i innych rekordów. Tylko odczyt, 30 krajów EOG.
+- [Automatyczne dopasowanie](https://docs.dubas.pro/pl/extensions/open-banking/matching/): Jak Dubas Open Banking dopasowuje transakcje bankowe do faktur według numeru dokumentu, kontrahenta i kwoty oraz jak włączyć automatyczne księgowanie.
+- [Konfiguracja](https://docs.dubas.pro/pl/extensions/open-banking/setup/): Rejestracja aplikacji w Enable Banking, dodanie danych do EspoCRM, połączenie z bankiem i odnawianie zgody w rozszerzeniu Dubas Open Banking.
+- [Obsługiwane kraje i banki](https://docs.dubas.pro/pl/extensions/open-banking/supported-banks/): Dubas Open Banking obsługuje banki z 30 krajów EOG za pośrednictwem Enable Banking. Sprawdź, czy Twój bank udostępnia AISP i środowisko produkcyjne.
+- [Transakcje bankowe](https://docs.dubas.pro/pl/extensions/open-banking/transactions/): Jak Dubas Open Banking importuje transakcje i salda do EspoCRM: harmonogram synchronizacji, limity zapytań banków, pola i statusy transakcji.
+- [Rozwiązywanie problemów](https://docs.dubas.pro/pl/extensions/open-banking/troubleshooting/): Rozwiązania typowych problemów z Dubas Open Banking: konfiguracja Enable Banking, autoryzacja w banku, brakujące transakcje, limity zapytań i błędy księgowania.
 
 ## Paypal
 

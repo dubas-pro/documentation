@@ -12,6 +12,7 @@ Wszystkie publiczne rozszerzenia EspoCRM od dubas s.c. Ceny i warunki licencji s
 - DAV Integration (płatne, cena na stronie produktu): [dokumentacja](https://docs.dubas.pro/extensions/dav/), [strona produktu](https://devcrm.it/pl/product/dav/)
 - GUS Integration (płatne, cena do wyceny): [dokumentacja](https://docs.dubas.pro/pl/extensions/gus/), [strona produktu](https://devcrm.it/pl/product/gus/)
 - KSeF Integration (płatne, cena do wyceny): [dokumentacja](https://docs.dubas.pro/pl/extensions/ksef/), [strona produktu](https://devcrm.it/pl/product/ksef/)
+- Open Banking (płatne, cena do wyceny): [dokumentacja](https://docs.dubas.pro/pl/extensions/open-banking/), [kontakt](https://dubas.pro/form/contact)
 - PayPal Integration (płatne, cena na stronie produktu): [dokumentacja](https://docs.dubas.pro/pl/extensions/paypal/), [strona produktu](https://devcrm.it/pl/product/paypal/)
 - QuickBooks Online Integration (płatne, cena do wyceny): [dokumentacja](https://docs.dubas.pro/pl/extensions/quickbooks/), [strona produktu](https://devcrm.it/pl/product/quickbooks/)
 - Send (płatne, cena na stronie produktu): [dokumentacja](https://docs.dubas.pro/pl/extensions/send/), [strona produktu](https://devcrm.it/pl/product/send/)
@@ -3396,6 +3397,564 @@ Gdy wydatku nie da się przenieść, zostaje oznaczony polem **Błąd przeniesie
 
 ---
 
+# Dostęp i bezpieczeństwo
+
+Source: https://docs.dubas.pro/pl/extensions/open-banking/access/
+
+# Dostęp i bezpieczeństwo
+
+## :material-account-key-outline: Role
+
+Administratorzy mają pełny dostęp. Dla pozostałych użytkowników uprawnienia ustawia się w **Administracja → Role**.
+
+| Czynność | Wymagane uprawnienia |
+| --- | --- |
+| Przeglądanie transakcji | *Odczyt* Transakcji bankowych i Rachunków bankowych |
+| Przeglądanie alokacji | *Odczyt* Alokacji transakcji |
+| Przypisywanie transakcji i cofanie przypisań | *Edycja* Transakcji bankowych oraz opłacanych rekordów |
+| Księgowanie faktur i rachunków Sales Pack | Dodatkowo *tworzenie* Płatności |
+| Synchronizacja, łączenie i rozłączanie banku | *Edycja* Połączeń bankowych |
+
+Aplikacje Enable Banking i Typy dokumentów są dostępne wyłącznie dla administratorów. Zalecamy, aby połączenia bankowe również tworzyli administratorzy.
+
+!!! warning
+    Dostępu do transakcji bankowych nie można ograniczyć do wybranych rachunków. Użytkownik z uprawnieniem *odczytu* widzi transakcje wszystkich połączonych rachunków bankowych.
+
+## :material-shield-lock-outline: Bezpieczeństwo
+
+- Rozszerzenie może jedynie odczytywać informacje o rachunku. Nie może realizować płatności.
+- Logujesz się na stronie swojego banku lub Enable Banking. Dane logowania do banku nigdy nie są wpisywane ani przechowywane w EspoCRM.
+- Klucz prywatny jest przechowywany w postaci zaszyfrowanej i nie jest dostępny przez API.
+- Każda firma korzysta z własnej aplikacji Enable Banking. Dane trafiają bezpośrednio z Enable Banking do Twojego EspoCRM.
+- Dostęp możesz w każdej chwili zakończyć przyciskiem **Rozłącz** lub w swoim banku, jeśli udostępnia on listę udzielonych zgód.
+
+Zaimportowane transakcje zawierają dane osobowe i finansowe. Nadawaj dostęp tylko użytkownikom, którzy go potrzebują, i uwzględnij te dane w dokumentacji RODO (np. w rejestrze czynności przetwarzania).
+
+---
+
+# Przypisywanie transakcji
+
+Source: https://docs.dubas.pro/pl/extensions/open-banking/allocation/
+
+# Przypisywanie transakcji
+
+Przypisanie (alokacja) określa, za co zapłacono daną transakcją. Transakcję można przypisać do jednego rekordu lub rozdzielić na kilka rekordów, również różnych typów.
+
+## :material-check-decagram-outline: Potwierdzanie sugerowanego dopasowania
+
+Jeśli transakcja ma status **Sugerowana**, sprawdź pola **Dokument** i **Dopasowano według**. Aby zaakceptować dopasowanie, wybierz **Zaksięguj sugerowane dopasowanie** z menu obok przycisku **Edytuj**. Przypisana zostanie dostępna kwota, nie większa niż kwota do zapłaty.
+
+## :material-hand-pointing-right: Przypisywanie ręczne {#allocating-manually}
+
+1. Otwórz transakcję i kliknij **Przypisz**.
+2. Kliknij przycisk typu dokumentu, np. **Faktury**, i wybierz jeden lub kilka rekordów. Jeśli system zasugerował dopasowanie, rekord jest już na liście.
+3. Dostosuj kwoty. Domyślnie każdy rekord otrzymuje pozostałą dostępną kwotę, nie większą niż jego kwota do zapłaty.
+4. Kliknij **Zaksięguj**.
+
+![Podział transakcji bankowej między fakturę i opłatę](images/allocate.png)
+
+Obowiązują następujące zasady:
+
+- Przypisana kwota nie może przekroczyć kwoty do zapłaty rekordu.
+- Suma nie może przekroczyć kwoty transakcji.
+- Rekord musi być w tej samej walucie co transakcja.
+- Nie trzeba przypisywać całej transakcji. Pozostała część jest widoczna w polu **Kwota nieprzypisana**.
+
+Po zaksięgowaniu wynik jest widoczny w panelu **Alokacje**.
+
+![Zaksięgowana transakcja bankowa wraz z alokacjami](images/booked.png)
+
+!!! note
+    Zaksięgowanej transakcji nie można dalej przypisywać. Aby zmienić przypisanie lub wykorzystać pozostałą kwotę, najpierw cofnij przypisanie, a następnie przypisz transakcję ponownie.
+
+## :material-cash-multiple: Płatności częściowe
+
+Jeśli opłacono tylko część kwoty do zapłaty, status rekordu się nie zmienia. Rekord można rozliczyć kolejnymi transakcjami. Gdy nie pozostaje już nic do zapłaty, rekord zostaje oznaczony jako opłacony.
+
+## :material-receipt-text-outline: Płatności Sales Pack {#sales-pack-payments}
+
+Gdy transakcja zostanie przypisana do faktur lub rachunków Sales Pack, w Sales Pack tworzona jest płatność. Transakcje przychodzące można przypisywać do faktur, a wychodzące do rachunków.
+
+Przed pierwszym księgowaniem ustaw **Metodę płatności** na połączeniu bankowym. Metoda musi zezwalać na płatności przychodzące, a jeśli chcesz księgować rachunki – również na wychodzące.
+
+- Wszystkie faktury w jednej transakcji muszą należeć do tego samego klienta, a wszystkie rachunki do tego samego dostawcy.
+- Płatność obejmuje kwotę nieprzypisaną, ale nie obejmuje kwot przypisanych do rekordów innych typów.
+
+Przykład: transakcja na kwotę 1050 zostaje podzielona na 1000 dla faktury i 40 dla opłaty. Płatność Sales Pack wynosi 1010, z czego 10 pozostaje nieprzypisane.
+
+## :material-undo: Cofanie przypisania
+
+- **Bez płatności Sales Pack:** wybierz z menu **Cofnij przypisanie**. Rekordy wracają do poprzednich statusów.
+- **Z płatnością Sales Pack:** usuń płatność w Sales Pack. Przypisanie zostanie cofnięte automatycznie, łącznie z kwotami przypisanymi do rekordów innych typów. Następnie sprawdź status faktury lub rachunku, ponieważ zarządza nim Sales Pack.
+
+Transakcja otrzymuje wtedy status **Ignorowana**, aby nie została ponownie zaksięgowana automatycznie. Nadal możesz przypisać ją ręcznie.
+
+---
+
+# Typy dokumentów
+
+Source: https://docs.dubas.pro/pl/extensions/open-banking/document-types/
+
+# Typy dokumentów
+
+Faktury i rachunki Sales Pack są obsługiwane bez dodatkowej konfiguracji. Aby przypisywać transakcje do innych rekordów, np. opłat, subskrypcji lub zamówień, administrator musi dodać odpowiedni typ encji.
+
+## :material-database-cog-outline: Przygotowanie typu encji
+
+Typ encji musi mieć pole typu **Waluta** (Currency) z łączną kwotą do zapłaty. Poniższe pola są opcjonalne, ale zalecane:
+
+| Pole | Typ | Przeznaczenie |
+| --- | --- | --- |
+| Numer | Varchar, Number, Auto-increment lub Integer | Wyszukiwanie rekordu w szczegółach płatności. Wymagane do automatycznego księgowania. |
+| Konto | Powiązanie z Kontem (Account) | Lepsze dopasowanie według kwoty. |
+| Status | Enum | Pomijanie rekordów, które nie powinny być opłacane, i oznaczanie opłaconych. |
+
+Pola można dodać w **Administracja → Menedżer encji**.
+
+## :material-plus-box-outline: Dodawanie typu dokumentu
+
+1. Przejdź do **Administracja → Typy dokumentów** i kliknij **Utwórz typ dokumentu**.
+2. Wybierz **Typ encji**. Na liście są tylko typy encji z polem walutowym.
+3. W polu **Transakcje** określ, czy rekordy są opłacane transakcjami przychodzącymi, wychodzącymi, czy obydwoma rodzajami.
+4. Wybierz pola i statusy opisane poniżej.
+5. Zapisz rekord.
+
+![Typ dokumentu skonfigurowany dla opłat](images/document-type.png)
+
+| Ustawienie | Opis |
+| --- | --- |
+| Pole kwoty | Łączna kwota do zapłaty. |
+| Pole numeru | Numer wyszukiwany w szczegółach płatności. |
+| Pole konta | Powiązanie z kontem, które płaci lub otrzymuje płatność. |
+| Pole statusu | Status rekordu. |
+| Statusy otwarte | Opłacać można tylko rekordy z tymi statusami. Jeśli puste – wszystkie rekordy z wyjątkiem opłaconych. |
+| Status opłacony | Ustawiany po opłaceniu całej kwoty. |
+
+Każdy typ encji można dodać tylko raz. Aby przestać go używać, odznacz pole **Aktywny**.
+
+## :material-calculator-variant-outline: Jak obliczana jest kwota do zapłaty
+
+Kwota do zapłaty to wartość pola kwoty pomniejszona o wszystkie przypisania transakcji bankowych. Rozszerzenie nie zna płatności zarejestrowanych w inny sposób, np. gotówkowych. W takim przypadku zmień status rekordu na status opłacony, aby przestał być sugerowany.
+
+---
+
+# Dubas Open Banking dla EspoCRM
+
+Source: https://docs.dubas.pro/pl/extensions/open-banking/
+
+# Dubas Open Banking dla EspoCRM
+
+!!! tip "Zakup i cena"
+    [Zapytaj o wycenę](https://dubas.pro/form/contact) · Wymaga EspoCRM 10.0+, PHP 8.3+
+
+## :material-information-outline: Informacje ogólne
+
+**Dubas Open Banking** importuje transakcje bankowe do EspoCRM i pomaga uzgadniać je z fakturami, rachunkami oraz innymi rekordami, które można opłacić. Dostęp do banków zapewnia [Enable Banking](https://enablebanking.com/) – licencjonowany dostawca usługi dostępu do informacji o rachunku (AISP) w rozumieniu dyrektywy PSD2.
+
+Rozszerzenie działa wyłącznie w trybie odczytu. Nie może zlecać płatności ani wprowadzać żadnych zmian na Twoim rachunku bankowym.
+
+![Transakcja bankowa zaimportowana do EspoCRM z sugerowanym dopasowaniem faktury](images/transaction.png)
+
+## :material-star-outline: Funkcjonalności
+
+- **Automatyczny import** transakcji przychodzących i wychodzących – domyślnie 4 razy dziennie lub na żądanie.
+- **Salda rachunków** – saldo księgowe i dostępne każdego rachunku bankowego.
+- **Sugerowane dopasowania** na podstawie numeru dokumentu, kontrahenta i kwoty.
+- **Automatyczne księgowanie** dokładnych dopasowań (opcjonalnie).
+- **Podział transakcji** – jedną transakcję można rozdzielić na wiele rekordów, z osobną kwotą dla każdego z nich.
+- **Obsługa Sales Pack** – faktury i rachunki, wraz z automatycznym tworzeniem płatności.
+- **Dowolne typy encji** – również własne. Sales Pack nie jest wymagany.
+- **Interfejs wielojęzyczny** – angielski, polski i niemiecki.
+
+## :material-playlist-check: Wymagania
+
+- EspoCRM **10.0** lub nowszy.
+- PHP **8.3** lub nowszy.
+- Skonfigurowane [zadania zaplanowane](https://docs.espocrm.com/administration/server-configuration/#setting-up-crontab) EspoCRM (cron lub daemon).
+- Bank obsługiwany przez Enable Banking. Zobacz [Obsługiwane kraje i banki](supported-banks.md).
+- Własne konto w Enable Banking. Zobacz [Konfiguracja](setup.md).
+- Sales Pack – tylko jeśli chcesz księgować płatności do jego faktur i rachunków.
+
+!!! note "Opłaty Enable Banking"
+    Enable Banking to odrębna usługa z własną umową i cennikiem. Jej opłaty nie są wliczone w cenę rozszerzenia. Aktualne warunki sprawdź bezpośrednio w Enable Banking.
+
+## :material-download: Instalacja
+
+1. Zaloguj się do EspoCRM jako administrator.
+2. Przejdź do **Administracja → Rozszerzenia**.
+3. Prześlij paczkę rozszerzenia i kliknij **Zainstaluj**.
+4. Odśwież stronę.
+
+Następnie przejdź do instrukcji [Konfiguracja](setup.md).
+
+## :material-book-open-variant: Pojęcia
+
+| Pojęcie | Znaczenie |
+| --- | --- |
+| **Aplikacja Enable Banking** | Dane uwierzytelniające API uzyskane w Enable Banking. |
+| **Połączenie bankowe** | Połączenie z jednym bankiem, oparte na zgodzie udzielonej w tym banku. |
+| **Rachunek bankowy** | Rachunek dostępny w ramach połączenia. Tworzony automatycznie. |
+| **Transakcja bankowa** | Transakcja zaimportowana z rachunku bankowego. |
+| **Alokacja transakcji** | Część transakcji przypisana do konkretnego rekordu. |
+| **Typ dokumentu** | Typ encji, do którego można przypisywać transakcje. |
+
+## :material-book-multiple-outline: Dokumentacja
+
+- [Konfiguracja](setup.md) – rejestracja aplikacji w Enable Banking i połączenie z bankiem.
+- [Obsługiwane kraje i banki](supported-banks.md)
+- [Transakcje bankowe](transactions.md) – import, salda, pola i statusy.
+- [Automatyczne dopasowanie](matching.md) – reguły dopasowania i automatyczne księgowanie.
+- [Przypisywanie transakcji](allocation.md) – ręczne przypisywanie, płatności częściowe i płatności Sales Pack.
+- [Typy dokumentów](document-types.md) – własne typy encji.
+- [Dostęp i bezpieczeństwo](access.md)
+- [Rozwiązywanie problemów](troubleshooting.md)
+
+!!! tip "Zakup i cena"
+    [Zapytaj o wycenę](https://dubas.pro/form/contact) · Wymaga EspoCRM 10.0+, PHP 8.3+
+
+---
+
+# Automatyczne dopasowanie
+
+Source: https://docs.dubas.pro/pl/extensions/open-banking/matching/
+
+# Automatyczne dopasowanie
+
+Po każdej synchronizacji transakcje o statusie *Niedopasowana* lub *Sugerowana* są porównywane z otwartymi rekordami. Transakcje z ostatnich 90 dni są sprawdzane wielokrotnie, więc można dopasować również rekord utworzony już po otrzymaniu płatności.
+
+## :material-format-list-checks: Reguły dopasowania
+
+| Warunek | Dopasowano według | Wynik |
+| --- | --- | --- |
+| Numer występuje w szczegółach płatności, a kwota jest równa kwocie do zapłaty | Numer dokumentu | Zaksięgowana automatycznie, jeśli ta opcja jest włączona. W przeciwnym razie sugerowana. |
+| Numer występuje w szczegółach płatności, ale kwota jest inna | Numer dokumentu | Sugerowana |
+| Brak numeru, ale dokładnie jeden rekord tego samego konta ma taką samą kwotę do zapłaty | Konto i kwota | Sugerowana |
+| Brak numeru i konto jest nieznane, ale dokładnie jeden rekord ma taką samą kwotę do zapłaty | Tylko kwota | Sugerowana |
+| Kilka możliwych rekordów | – | Pozostawiona do ręcznego przypisania |
+
+Separatory w numerach są pomijane. Na przykład `FV/12/2026` zostanie rozpoznany również jako `FV 12 2026` lub `fv-12-2026`. W przypadku rachunków Sales Pack używane jest pole **Referencja**, które zawiera numer dokumentu dostawcy.
+
+!!! tip
+    Stosuj numery z prefiksem, np. `CH-1042`. Numery krótsze niż 4 litery i cyfry nigdy nie są księgowane automatycznie, ponieważ mogą przypadkowo pojawić się w tytule przelewu.
+
+## :material-robot-outline: Automatyczne księgowanie
+
+Automatyczne księgowanie jest domyślnie wyłączone. Możesz je włączyć na połączeniu bankowym, osobno dla każdego kierunku:
+
+- **Księguj przychodzące automatycznie**
+- **Księguj wychodzące automatycznie**
+
+Księgowane są wyłącznie dokładne dopasowania: numer został znaleziony, a kwota jest równa kwocie do zapłaty. Dopasowanie oparte tylko na kwocie zawsze wymaga potwierdzenia.
+
+Jeśli automatyczne księgowanie się nie powiedzie, transakcja pozostaje *Sugerowana*, a przyczyna jest widoczna w polu **Błąd księgowania**.
+
+Zalecamy, aby przez pewien czas pracować z sugestiami, zanim włączysz automatyczne księgowanie.
+
+---
+
+# Konfiguracja
+
+Source: https://docs.dubas.pro/pl/extensions/open-banking/setup/
+
+# Konfiguracja
+
+Konfigurację wykonuje jednorazowo administrator. Obejmuje ona rejestrację aplikacji w Enable Banking, dodanie jej danych do EspoCRM oraz połączenie z bankiem.
+
+## :material-numeric-1-circle-outline: Sprawdź adres strony (Site URL)
+
+Przejdź do **Administracja → Ustawienia** i upewnij się, że pole **Site URL** zawiera dokładnie ten adres, pod którym otwierasz EspoCRM, np. `https://crm.example.com`. Po autoryzacji bank przekierowuje Cię z powrotem pod ten adres.
+
+Adres przekierowania (redirect URL) to Site URL z dopisanym `/api/v1/OpenBanking/callback`:
+
+```text
+https://crm.example.com/api/v1/OpenBanking/callback
+```
+
+## :material-numeric-2-circle-outline: Zarejestruj aplikację w Enable Banking
+
+1. Zaloguj się do [Enable Banking](https://enablebanking.com/sign-in/). Konto zostanie utworzone przy pierwszym logowaniu.
+2. Otwórz **API applications** i dodaj nową aplikację.
+3. Wybierz środowisko:
+    - **Sandbox** – dostęp wyłącznie do banków testowych. Pozwala wypróbować rozszerzenie bez prawdziwych danych.
+    - **Production** – dostęp do prawdziwych banków. Zobacz [Dostęp produkcyjny](#production-access).
+4. Pozostaw domyślną opcję generowania klucza prywatnego.
+5. Wpisz nazwę aplikacji. Będzie ona wyświetlana podczas udzielania zgody.
+6. Dodaj adres przekierowania z kroku 1.
+7. Uzupełnij pozostałe pola i zarejestruj aplikację.
+
+Przeglądarka pobierze plik `.pem` z kluczem prywatnym. Nazwa pliku to identyfikator aplikacji.
+
+!!! warning
+    Zachowaj klucz prywatny w tajemnicy. Nigdy nie wysyłaj go e-mailem ani przez komunikator. W razie jego utraty lub ujawnienia zarejestruj nową aplikację.
+
+### Dostęp produkcyjny {#production-access}
+
+Nowa aplikacja produkcyjna jest nieaktywna. Można ją aktywować na dwa sposoby:
+
+- **Tryb ograniczony.** Kliknij **Activate by linking accounts** w panelu Enable Banking i powiąż własne rachunki bankowe. Dostępne będą tylko powiązane rachunki. Ten tryb jest przeznaczony do testów i indywidualnego, niekomercyjnego użytku. Zobacz [instrukcję Enable Banking](https://enablebanking.com/docs/api/linked-accounts/).
+- **Pełny dostęp.** Wymaga umowy z Enable Banking i weryfikacji firmy (KYB). Jest niezbędny do regularnego korzystania w firmie.
+
+Powiązanie rachunku nie łączy go z EspoCRM. Nadal musisz wykonać poniższe kroki.
+
+### Przejście z sandboxa na produkcję
+
+Aplikacje sandbox i produkcyjne są od siebie niezależne i mają różne identyfikatory oraz klucze prywatne. Po zakończeniu testów:
+
+1. Zarejestruj aplikację produkcyjną z tym samym adresem przekierowania.
+2. Dodaj ją w EspoCRM jako nową aplikację Enable Banking.
+3. Utwórz nowe połączenie bankowe, które z niej korzysta.
+4. Rozłącz i usuń połączenie testowe.
+
+Transakcje zaimportowane z sandboxa nie są usuwane automatycznie. Zalecamy testowanie na osobnej instancji EspoCRM.
+
+## :material-numeric-3-circle-outline: Dodaj dane aplikacji do EspoCRM
+
+1. Przejdź do **Administracja → Aplikacje Enable Banking** i kliknij **Utwórz aplikację**.
+2. Wpisz nazwę.
+3. W polu **ID aplikacji** wpisz identyfikator z Enable Banking.
+4. W polu **Klucz prywatny** wklej całą zawartość pliku `.pem`. Aby ją skopiować, otwórz plik w edytorze tekstu.
+5. Zapisz rekord.
+
+Klucz prywatny jest przechowywany w postaci zaszyfrowanej i nie jest już nigdy wyświetlany. Pole **Adres przekierowania** pokazuje adres, który należy zarejestrować w Enable Banking. Jeśli autoryzacja się nie powiedzie, porównaj oba adresy.
+
+## :material-numeric-4-circle-outline: Utwórz połączenie bankowe
+
+1. Otwórz **Połączenia bankowe** i utwórz nowy rekord. Jeśli tej zakładki nie ma w menu, dodaj ją w **Administracja → Interfejs użytkownika**.
+2. Wybierz aplikację, kraj i rodzaj rachunku (*Firmowy* lub *Osobisty*).
+3. Wybierz swój bank z listy.
+4. Opcjonalnie ustaw pole **Importuj od** – datę, od której transakcje zostaną zaimportowane przy pierwszej synchronizacji. Jeśli pole pozostanie puste, zaimportowane zostaną transakcje z ostatnich 30 dni. Banki mogą ograniczać dostępną historię.
+5. Jeśli korzystasz z Sales Pack, wybierz **Metodę płatności**. Zobacz [Płatności Sales Pack](allocation.md#sales-pack-payments).
+6. Zapisz rekord.
+
+!!! note
+    Aplikacji, kraju, rodzaju rachunku i banku nie można później zmienić. Aby korzystać z innego banku, utwórz kolejne połączenie.
+
+## :material-numeric-5-circle-outline: Połącz bank
+
+1. Otwórz połączenie i kliknij **Połącz bank**.
+2. Zaloguj się do banku i udziel zgody.
+3. Nastąpi przekierowanie z powrotem do EspoCRM. Status zmieni się na **Aktywne**, a poniżej pojawią się Twoje rachunki bankowe.
+4. Aby od razu zaimportować transakcje, wybierz **Synchronizuj teraz** z menu obok przycisku **Edytuj**.
+
+Autoryzację należy zakończyć w ciągu godziny, w tej samej przeglądarce i jako ten sam użytkownik EspoCRM.
+
+![Aktywne połączenie bankowe w EspoCRM z powiązanymi rachunkami](images/connection.png)
+
+## :material-autorenew: Odnawianie zgody
+
+Zgoda bankowa jest ważna przez ograniczony czas, zazwyczaj do 180 dni. Data wygaśnięcia jest widoczna w polu **Zgoda ważna do**.
+
+Użytkownik, który utworzył połączenie, otrzymuje powiadomienie 14 dni przed wygaśnięciem zgody. Aby ją odnowić, otwórz to samo połączenie i ponownie kliknij **Połącz bank**. Istniejące rachunki i transakcje zostają zachowane, a transakcje nie są duplikowane.
+
+## :material-link-off: Rozłączanie banku
+
+Wybierz **Rozłącz** z menu połączenia. Zgoda zostanie wycofana, a import zatrzymany. Zaimportowane transakcje pozostają w systemie. Usunięcie połączenia również wycofuje zgodę.
+
+---
+
+# Obsługiwane kraje i banki
+
+Source: https://docs.dubas.pro/pl/extensions/open-banking/supported-banks/
+
+# Obsługiwane kraje i banki
+
+Rozszerzenie obsługuje banki z 30 krajów Europejskiego Obszaru Gospodarczego. Połączenia z bankami zapewnia i utrzymuje Enable Banking.
+
+## :material-bank-check: Jak sprawdzić swój bank {#checking-your-bank}
+
+Przed rozpoczęciem wyszukaj swój bank na [liście banków obsługiwanych przez Enable Banking](https://enablebanking.com/open-banking-apis). Listę można filtrować według kraju. Upewnij się, że:
+
+- Wśród zintegrowanych interfejsów API jest **AISP** – dostęp do informacji o rachunku, z którego korzysta rozszerzenie. **PISP** (inicjowanie płatności) nie jest wymagany.
+- Wśród zintegrowanych środowisk jest **Production**.
+- Twój rodzaj rachunku (firmowy lub osobisty) jest obsługiwany.
+
+Podczas tworzenia połączenia bankowego w EspoCRM pole **Bank** zawiera banki dostępne obecnie dla wybranego kraju i rodzaju rachunku.
+
+## :material-earth: Kraje
+
+Strony w tabeli opisują najważniejsze banki w danym kraju, sposób autoryzacji dostępu oraz ewentualne ograniczenia poszczególnych banków.
+
+| Kraj | Kod | Dokumentacja Enable Banking |
+| --- | --- | --- |
+| Austria | AT | [Banki i szczegóły](https://enablebanking.com/docs/markets/at/) |
+| Belgia | BE | [Banki i szczegóły](https://enablebanking.com/docs/markets/be/) |
+| Bułgaria | BG | [Banki i szczegóły](https://enablebanking.com/docs/markets/bg/) |
+| Chorwacja | HR | [Banki i szczegóły](https://enablebanking.com/docs/markets/hr/) |
+| Cypr | CY | [Banki i szczegóły](https://enablebanking.com/docs/markets/cy/) |
+| Czechy | CZ | [Banki i szczegóły](https://enablebanking.com/docs/markets/cz/) |
+| Dania | DK | [Banki i szczegóły](https://enablebanking.com/docs/markets/dk/) |
+| Estonia | EE | [Banki i szczegóły](https://enablebanking.com/docs/markets/ee/) |
+| Finlandia | FI | [Banki i szczegóły](https://enablebanking.com/docs/markets/fi/) |
+| Francja | FR | [Banki i szczegóły](https://enablebanking.com/docs/markets/fr/) |
+| Grecja | GR | [Banki i szczegóły](https://enablebanking.com/docs/markets/gr/) |
+| Hiszpania | ES | [Banki i szczegóły](https://enablebanking.com/docs/markets/es/) |
+| Holandia | NL | [Banki i szczegóły](https://enablebanking.com/docs/markets/nl/) |
+| Irlandia | IE | [Banki i szczegóły](https://enablebanking.com/docs/markets/ie/) |
+| Islandia | IS | [Banki i szczegóły](https://enablebanking.com/docs/markets/is/) |
+| Liechtenstein | LI | [Banki i szczegóły](https://enablebanking.com/docs/markets/li/) |
+| Litwa | LT | [Banki i szczegóły](https://enablebanking.com/docs/markets/lt/) |
+| Luksemburg | LU | [Banki i szczegóły](https://enablebanking.com/docs/markets/lu/) |
+| Łotwa | LV | [Banki i szczegóły](https://enablebanking.com/docs/markets/lv/) |
+| Malta | MT | [Banki i szczegóły](https://enablebanking.com/docs/markets/mt/) |
+| Niemcy | DE | [Banki i szczegóły](https://enablebanking.com/docs/markets/de/) |
+| Norwegia | NO | [Banki i szczegóły](https://enablebanking.com/docs/markets/no/) |
+| Polska | PL | [Banki i szczegóły](https://enablebanking.com/docs/markets/pl/) |
+| Portugalia | PT | [Banki i szczegóły](https://enablebanking.com/docs/markets/pt/) |
+| Rumunia | RO | [Banki i szczegóły](https://enablebanking.com/docs/markets/ro/) |
+| Szwecja | SE | [Banki i szczegóły](https://enablebanking.com/docs/markets/se/) |
+| Słowacja | SK | [Banki i szczegóły](https://enablebanking.com/docs/markets/sk/) |
+| Słowenia | SI | [Banki i szczegóły](https://enablebanking.com/docs/markets/si/) |
+| Węgry | HU | [Banki i szczegóły](https://enablebanking.com/docs/markets/hu/) |
+| Włochy | IT | [Banki i szczegóły](https://enablebanking.com/docs/markets/it/) |
+
+!!! note
+    Listą banków zarządza Enable Banking i może ona ulegać zmianom. Jeśli Twojego banku brakuje na liście lub połączenie nie działa, skontaktuj się z Enable Banking.
+
+## :material-link-variant: Przydatne linki
+
+- [Lista obsługiwanych banków](https://enablebanking.com/open-banking-apis)
+- [Informacje dla poszczególnych krajów](https://enablebanking.com/docs/markets/)
+- [Aktywacja aplikacji produkcyjnej z własnymi rachunkami](https://enablebanking.com/docs/api/linked-accounts/)
+- [Najczęściej zadawane pytania](https://enablebanking.com/docs/faq/)
+
+---
+
+# Transakcje bankowe
+
+Source: https://docs.dubas.pro/pl/extensions/open-banking/transactions/
+
+# Transakcje bankowe
+
+Zaimportowane transakcje są dostępne w dwóch miejscach:
+
+- Na liście **Transakcje bankowe**, która zawiera transakcje ze wszystkich rachunków.
+- W panelu **Transakcje bankowe** na każdym rachunku bankowym.
+
+![Rachunek bankowy w EspoCRM z zaimportowanymi transakcjami](images/bank-account.png)
+
+## :material-sync: Kiedy transakcje są importowane
+
+Zadanie zaplanowane *Sync Open Banking Transactions* uruchamia się 4 razy dziennie, co 6 godzin. Możesz też wybrać **Synchronizuj teraz** na połączeniu bankowym.
+
+Transakcja pojawia się w EspoCRM dopiero po zaksięgowaniu jej przez bank. Transakcje oczekujące nie są importowane, ponieważ ich szczegóły mogą się jeszcze zmienić. Czas księgowania zależy od banku.
+
+!!! note "Limity zapytań"
+    Wiele banków pozwala na około 4 automatyczne zapytania dziennie. **Synchronizuj teraz** wlicza się do tego samego limitu. Po jego przekroczeniu rachunek zostaje wstrzymany na 6 godzin, co widać w polu **Wstrzymane do**. Nie zalecamy częstszego uruchamiania zadania.
+
+Każda synchronizacja sprawdza dodatkowo 7 dni poprzedzających poprzednią synchronizację, dzięki czemu nie zostaną pominięte transakcje zaksięgowane przez bank z opóźnieniem. Raz zaimportowana transakcja nie jest importowana ponownie, nawet jeśli usuniesz ją w EspoCRM.
+
+## :material-scale-balance: Salda rachunków
+
+Każda synchronizacja aktualizuje również salda rachunku bankowego:
+
+- **Saldo księgowe** obejmuje wyłącznie zaksięgowane transakcje.
+- **Saldo dostępne** to kwota, którą można wydać. W zależności od banku może uwzględniać transakcje oczekujące i limit kredytowy.
+
+Pole **Saldo zaktualizowano** pokazuje, kiedy salda zostały pobrane. Nie są to dane w czasie rzeczywistym i mogą się różnić od bieżącego salda w banku.
+
+!!! note
+    Nie wszystkie banki udostępniają oba salda. Jeśli po synchronizacji saldo jest puste, bank go nie udostępnia albo zgoda została udzielona, zanim rozszerzenie zaczęło obsługiwać salda. W drugim przypadku kliknij **Połącz bank** na połączeniu bankowym, aby odnowić zgodę.
+
+## :material-form-select: Pola
+
+Danych otrzymanych z banku nie można edytować.
+
+| Pole | Opis |
+| --- | --- |
+| Tytuł | Krótki opis transakcji. |
+| Kierunek | *Przychodząca* dla wpływów, *Wychodząca* dla wydatków. |
+| Kwota | Kwota i waluta transakcji. |
+| Data księgowania, Data waluty | Daty przekazane przez bank. |
+| Kontrahent, IBAN kontrahenta | Druga strona transakcji według danych banku. Jeśli brak numeru IBAN, używany jest krajowy numer rachunku. |
+| Konto kontrahenta | Odpowiadające mu konto (Account) w EspoCRM. Można je edytować. |
+| Szczegóły płatności | Tytuł przelewu wpisany przez płatnika. |
+| Rodzaj transakcji | Nazwa operacji nadana przez bank, np. przelew lub opłata, jeśli jest dostępna. |
+| Numer referencyjny, Referencja banku | Dodatkowe identyfikatory, jeśli bank je przekazuje. |
+
+### Konto kontrahenta
+
+To pole łączy transakcję z kontem w EspoCRM. Wystarczy ustawić je raz, a kolejne transakcje z tym samym numerem IBAN zostaną rozpoznane automatycznie. Jeśli w chwili księgowania pole jest puste, zostanie uzupełnione na podstawie opłaconego rekordu.
+
+Gdy konto jest znane, rekordy innych kont nie są sugerowane wyłącznie na podstawie kwoty.
+
+## :material-list-status: Statusy księgowania
+
+| Status | Znaczenie |
+| --- | --- |
+| Niedopasowana | Nie znaleziono pasującego rekordu. |
+| Sugerowana | Znaleziono pasujący rekord, który czeka na Twoje potwierdzenie. |
+| Zaksięgowana | Transakcja jest przypisana do jednego lub kilku rekordów. |
+| Ignorowana | Transakcja jest pomijana przy automatycznym dopasowaniu. Nadal można ją przypisać ręcznie. |
+
+Dla transakcji, które nie wymagają księgowania, takich jak opłaty bankowe czy przelewy wewnętrzne, wybierz z menu **Ignoruj**.
+
+---
+
+# Rozwiązywanie problemów
+
+Source: https://docs.dubas.pro/pl/extensions/open-banking/troubleshooting/
+
+# Rozwiązywanie problemów
+
+Zacznij od sprawdzenia pola **Ostatni błąd** na połączeniu bankowym. Więcej szczegółów może być dostępnych w **Administracja → Log**.
+
+## :material-connection: Konfiguracja i łączenie
+
+### Nie udało się odczytać klucza prywatnego
+
+Skopiuj całą zawartość pliku `.pem`, łącznie z wierszami `BEGIN` i `END`. Nie wklejaj nazwy pliku, identyfikatora aplikacji ani certyfikatu.
+
+### Enable Banking nie akceptuje adresu przekierowania
+
+Użyj adresu kończącego się na `/api/v1/OpenBanking/callback`. Nie może on zawierać znaku zapytania ani parametrów.
+
+### Autoryzacja kończy się błędem po powrocie z banku
+
+- Porównaj **Adres przekierowania** w rekordzie aplikacji Enable Banking z adresem zarejestrowanym w Enable Banking. Muszą być identyczne, łącznie z `http` lub `https` i numerem portu.
+- Zakończ autoryzację w ciągu godziny, jako ten sam użytkownik EspoCRM, który ją rozpoczął.
+- Ponownie kliknij **Połącz bank**. Każdej próby autoryzacji można użyć tylko raz.
+- Błędy takie jak `server_error` pochodzą od banku lub Enable Banking. Spróbuj ponownie później. W sandboxie korzystaj z banku testowego *Mock ASPSP*, ponieważ środowiska testowe prawdziwych banków mogą być niedostępne.
+
+### Bank nie zwrócił żadnych rachunków
+
+W trybie ograniczonym najpierw powiąż swoje rachunki z aplikacją w panelu Enable Banking. Następnie ponownie kliknij **Połącz bank**.
+
+### Mojego banku nie ma na liście
+
+Sprawdź kraj i rodzaj rachunku, a następnie poszukaj banku na [liście obsługiwanych banków](supported-banks.md#checking-your-bank). Niektóre banki obsługują tylko rachunki firmowe albo tylko osobiste. W sandboxie dostępne są wyłącznie banki testowe.
+
+## :material-bank-transfer: Transakcje
+
+### Brak nowych transakcji
+
+1. Sprawdź, czy połączenie ma status **Aktywne**. Jeśli ma status **Wygasłe**, kliknij **Połącz bank**, aby odnowić zgodę.
+2. Sprawdź pola **Ostatnia synchronizacja** i **Ostatni błąd**.
+3. Sprawdź, czy zadanie *Sync Open Banking Transactions* jest aktywne w **Administracja → Zaplanowane zadania** i czy działa cron.
+4. Sprawdź w banku, czy transakcja została już zaksięgowana. Transakcje oczekujące nie są importowane.
+
+### Osiągnięto limit zapytań banku
+
+Bank ogranicza liczbę zapytań dziennie. Import zostanie wznowiony automatycznie po czasie widocznym w polu **Wstrzymane do** na rachunku bankowym.
+
+### Transakcja nie została dopasowana
+
+- Rekord musi być otwarty, mieć kwotę do zapłaty i być w tej samej walucie.
+- W przypadku własnych typów encji sprawdź ustawienia [typu dokumentu](document-types.md), zwłaszcza **Statusy otwarte** i **Transakcje**.
+- Jeśli pasuje kilka rekordów, transakcja pozostaje do [ręcznego przypisania](allocation.md#allocating-manually).
+
+## :material-alert-circle-outline: Błędy księgowania
+
+| Komunikat | Rozwiązanie |
+| --- | --- |
+| Najpierw ustaw metodę płatności w połączeniu bankowym. | Wybierz **Metodę płatności** na połączeniu bankowym. |
+| Brak dostępnych typów dokumentów. | Zainstaluj Sales Pack lub dodaj [typ dokumentu](document-types.md). Sprawdź też swoje uprawnienia do rekordów. |
+| Waluta dokumentu różni się od waluty transakcji. | Transakcje można przypisywać tylko do rekordów w tej samej walucie. |
+| Dokument nie ma kwoty do zapłaty. | Rekord został już opłacony lub jego status nie należy do statusów otwartych. |
+| Wszystkie faktury muszą należeć do tego samego klienta lub dostawcy. | Przypisz transakcję do faktur tylko jednego klienta. |
+| Usuń płatność w Sales Pack. | Usuń powiązaną płatność. Przypisanie zostanie cofnięte automatycznie. |
+
+---
+
 # Integracja PayPal firmy Dubas dla EspoCRM
 
 Source: https://docs.dubas.pro/pl/extensions/paypal/
@@ -4922,6 +5481,7 @@ Poniższe rozszerzenia są dostępne do zakupu w [DevCRM Marketplace](https://de
 - [Integracja DAV](./extensions/dav/index.md)
 - [Integracja z GUS - Baza danych firm](./extensions/gus/index.md)
 - [Integracja z KSeF - Zarządzanie fakturami dla polskich firm](./extensions/ksef/index.md)
+- [Open Banking - Transakcje bankowe i rozliczanie płatności](./extensions/open-banking/index.md)
 - [Integracja z PayPal](./extensions/paypal/index.md)
 - [Integracja z QuickBooks](./extensions/quickbooks/index.md)
 - [Send](./extensions/send/index.md)
