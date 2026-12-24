@@ -23,6 +23,7 @@ PRODUCTS = [
     ("DAV Integration", "extensions/dav/index.md", "dav", PRICED),
     ("GUS Integration", "extensions/gus/index.md", "gus", QUOTE),
     ("KSeF Integration", "extensions/ksef/index.md", "ksef", QUOTE),
+    ("Open Banking", "extensions/open-banking/index.md", None, QUOTE),
     ("PayPal Integration", "extensions/paypal/index.md", "paypal", PRICED),
     ("QuickBooks Online Integration", "extensions/quickbooks/index.md", "quickbooks", QUOTE),
     ("Send", "extensions/send/index.md", "send", PRICED),

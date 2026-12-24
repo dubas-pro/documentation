@@ -16,6 +16,7 @@ Poniższe rozszerzenia są dostępne do zakupu w [DevCRM Marketplace](https://de
 - [Integracja DAV](./extensions/dav/index.md)
 - [Integracja z GUS - Baza danych firm](./extensions/gus/index.md)
 - [Integracja z KSeF - Zarządzanie fakturami dla polskich firm](./extensions/ksef/index.md)
+- [Open Banking - Transakcje bankowe i rozliczanie płatności](./extensions/open-banking/index.md)
 - [Integracja z PayPal](./extensions/paypal/index.md)
 - [Integracja z QuickBooks](./extensions/quickbooks/index.md)
 - [Send](./extensions/send/index.md)

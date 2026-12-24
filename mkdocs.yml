@@ -7,7 +7,7 @@ site_url: https://docs.dubas.pro/
 site_author: dubas s.c.
 site_description: >-
   Documentation of EspoCRM extensions by dubas s.c.: installation, configuration
-  and reference for KSeF, PayPal, Stripe, QuickBooks, DAV, Booking, Chat and more.
+  and reference for KSeF, Open Banking, PayPal, Stripe, QuickBooks, DAV, Booking, Chat and more.
 
 extra_css:
   - css/extra.css
@@ -142,6 +142,16 @@ nav:
             - How to download documents: extensions/ksef/download-documents.md
             - How to manage Accounts: extensions/ksef/accounts.md
             - How to create test profile for KSeF: extensions/ksef/test-profile.md
+        - Open Banking:
+            - Overview: extensions/open-banking/index.md
+            - Setup: extensions/open-banking/setup.md
+            - Supported Countries and Banks: extensions/open-banking/supported-banks.md
+            - Bank Transactions: extensions/open-banking/transactions.md
+            - Automatic Matching: extensions/open-banking/matching.md
+            - Allocating Transactions: extensions/open-banking/allocation.md
+            - Document Types: extensions/open-banking/document-types.md
+            - Access and Security: extensions/open-banking/access.md
+            - Troubleshooting: extensions/open-banking/troubleshooting.md
         - PayPal Integration:
             - Overview: extensions/paypal/index.md
             - Transactions: extensions/paypal/transactions.md
@@ -331,6 +341,14 @@ plugins:
             E-mails and Self-Service: E-maile i samoobsługa klienta
             Automation: Automatyzacja
             Security and Troubleshooting: Bezpieczeństwo i rozwiązywanie problemów
+            Open Banking: Open Banking
+            Setup: Konfiguracja
+            Supported Countries and Banks: Obsługiwane kraje i banki
+            Bank Transactions: Transakcje bankowe
+            Automatic Matching: Automatyczne dopasowanie
+            Allocating Transactions: Przypisywanie transakcji
+            Document Types: Typy dokumentów
+            Access and Security: Dostęp i bezpieczeństwo
 
         - locale: de
           name: Deutsch
@@ -425,6 +443,14 @@ plugins:
             E-mails and Self-Service: E-Mails und Self-Service
             Automation: Automatisierung
             Security and Troubleshooting: Sicherheit und Fehlerbehebung
+            Open Banking: Open Banking
+            Setup: Einrichtung
+            Supported Countries and Banks: Unterstützte Länder und Banken
+            Bank Transactions: Banktransaktionen
+            Automatic Matching: Automatischer Abgleich
+            Allocating Transactions: Transaktionen zuordnen
+            Document Types: Dokumenttypen
+            Access and Security: Zugriff und Sicherheit
 
   - git-revision-date-localized:
       enable_creation_date: true

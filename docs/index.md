@@ -20,6 +20,7 @@ The following extensions are available for purchase at [DevCRM Marketplace](http
 - [DAV Integration](./extensions/dav/index.md)
 - [GUS Integration - Database of companies](./extensions/gus/index.md)
 - [KSeF Integration - Invoices management for Polish companies](./extensions/ksef/index.md)
+- [Open Banking - Bank transactions and payment reconciliation](./extensions/open-banking/index.md)
 - [PayPal Integration](./extensions/paypal/index.md)
 - [QuickBooks Integration](./extensions/quickbooks/index.md)
 - [Send](./extensions/send/index.md)

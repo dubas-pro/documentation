@@ -16,6 +16,7 @@ Die folgenden Erweiterungen sind im [DevCRM Marketplace](https://devcrm.it/marke
 - [DAV Integration](./extensions/dav/index.md)
 - [GUS Integration - Database of companies](./extensions/gus/index.md)
 - [KSeF-Integration - Rechnungsverwaltung für polnische Unternehmen](./extensions/ksef/index.md)
+- [Open Banking - Banktransaktionen und Zahlungsabgleich](./extensions/open-banking/index.md)
 - [PayPal Integration](./extensions/paypal/index.md)
 - [QuickBooks-Integration](./extensions/quickbooks/index.md)
 - [Send](./extensions/send/index.md)
